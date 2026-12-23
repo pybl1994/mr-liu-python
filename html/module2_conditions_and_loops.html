@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>module2_conditions_and_loops</title>
+<title>Notebook</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=339520c9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be3cdcd5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7807,7 +7807,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31dd5d50">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f16b1880">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,17 +7820,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6555352">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=738ca6c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="%E6%9D%A1%E4%BB%B6%EF%BC%9Aif-/-elif-/-else">条件：if / elif / else<a class="anchor-link" href="#%E6%9D%A1%E4%BB%B6%EF%BC%9Aif-/-elif-/-else">¶</a></h2><p>水温低于 0°C 是冰，0 到 100 之间是水，都不对就是水蒸气——这类岔路用 <code>if</code> / <code>elif</code> / <code>else</code> 写。两条规矩说死：条件后加冒号 <code>:</code>；归它管的代码缩进 4 格。Python 靠缩进分清谁归谁管。</p>
+<p><strong>问题：</strong> 温度存在 temp 里：低于 0 打印「冰」，0 到 100 之间打印「液态水」，其余打印「水蒸气」。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24d388ad">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=929c422b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7838,7 +7839,37 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">temp</span> <span class="o">=</span> <span class="mi">25</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：判断水是什么状态</span>
+<span class="c1"># 提示 1：三个分支依次用 if / elif / else</span>
+<span class="c1"># 提示 2：边界想清楚：小于 0 是冰；小于 100 是液态水；剩下的就是水蒸气</span>
+<span class="c1"># 提示 3：条件后加冒号，归它管的 print 缩进 4 格</span>
+<span class="n">temp</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的判断（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1784418a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=186bf4be">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">temp</span> <span class="o">=</span> <span class="mi">25</span>
 <span class="k">if</span> <span class="n">temp</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"冰"</span><span class="p">)</span>
 <span class="k">elif</span> <span class="n">temp</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
@@ -7864,7 +7895,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a29a636">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1fc9c5c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7873,18 +7904,48 @@ a.anchor-link {
 <p>把 <code>temp</code> 改成 <code>-5</code>、<code>100</code>、<code>230</code> 再跑，看输出怎么变。</p>
 <p>比较符号：<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、<code>==</code>（判断相等）、<code>!=</code>（不等于）。组合：<code>and</code> 并且、<code>or</code> 或者、<code>not</code> 取反。</p>
 <p>新手最常犯的错：把 <code>==</code> 写成 <code>=</code>。一个判断，一个赋值。</p>
+<p><strong>问题：</strong> 分数是 86：90 以上是 A，80 以上是 B，60 以上是 C，其余是 D。把等级存进 grade，再打印出来。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7140b038">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7c3c11a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">score</span> <span class="o">=</span> <span class="mi">86</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：给分数定等级</span>
+<span class="c1"># 提示 1：从高往低写：先 if 90 以上，再 elif 80 以上、60 以上，最后 else</span>
+<span class="c1"># 提示 2：每个分支只给 grade 赋值，四条线比完，最后一行统一 print</span>
+<span class="n">score</span> <span class="o">=</span> <span class="mi">86</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的判断（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37753e51">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b64f32a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">score</span> <span class="o">=</span> <span class="mi">86</span>
 <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">:</span>
     <span class="n">grade</span> <span class="o">=</span> <span class="s2">"A"</span>
 <span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">:</span>
@@ -7913,7 +7974,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23ae83f2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=459d050b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7923,15 +7984,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f249c645">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=535cd7dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"这是第 </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> 次举手"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7956,25 +8017,55 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=626a248e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3334c8ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>累加：备个盒子从 0 开始，每轮往里加。下面算 1 + 2 + … + 100：</p>
+<p><strong>问题：</strong> 算 1 + 2 + … + 100，把结果打印出来。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff76b785">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=726f43e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：算 1 + 2 + … + 100</span>
+<span class="c1"># 提示 1：先备一个盒子 total = 0</span>
+<span class="c1"># 提示 2：1 到 100 是 range(1, 101)，别漏了头尾</span>
+<span class="c1"># 提示 3：每轮把 n 加进 total：total = total + n</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=703cc129">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3599b289">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>      <span class="c1"># range(1, 101) 是 1 到 100</span>
     <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">n</span>        <span class="c1"># 每轮把 n 加进 total</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>                 <span class="c1"># 5050 —— 高斯小时候算的就是这道题</span>
@@ -7997,7 +8088,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cbabc58">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1e1712e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8007,15 +8098,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7ccb451">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fda3e1e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>        <span class="c1"># 步长 2：只走偶数</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>        <span class="c1"># 步长 2：只走偶数</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>                          <span class="c1"># 打印一个空行，换行</span>
 
@@ -8042,7 +8133,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c26801f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ed8ff07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8052,15 +8143,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ecb29825">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e47b415">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">planets</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"水星"</span><span class="p">,</span> <span class="s2">"金星"</span><span class="p">,</span> <span class="s2">"地球"</span><span class="p">,</span> <span class="s2">"火星"</span><span class="p">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">planets</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"水星"</span><span class="p">,</span> <span class="s2">"金星"</span><span class="p">,</span> <span class="s2">"地球"</span><span class="p">,</span> <span class="s2">"火星"</span><span class="p">]</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">planets</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"第 </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> 颗：</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># i 从 0 开始，说给人听时 +1</span>
 </pre></div>
@@ -8085,7 +8176,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd11a90e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c03068a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8100,15 +8191,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=76408aaf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=90f5ab4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>          <span class="c1"># 先只算 1 到 5，方便观察</span>
     <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">n</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"加上 </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> 之后，total = </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>   <span class="c1"># ← 调试用的 print，看完可以删掉</span>
@@ -8137,25 +8228,55 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95e306b1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33772cb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="while-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9D%A1%E4%BB%B6%E6%88%90%E7%AB%8B%E5%B0%B1%E4%B8%80%E7%9B%B4%E5%B9%B2">while 循环：条件成立就一直干<a class="anchor-link" href="#while-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9D%A1%E4%BB%B6%E6%88%90%E7%AB%8B%E5%B0%B1%E4%B8%80%E7%9B%B4%E5%B9%B2">¶</a></h2><p><code>for</code> 适合次数已知的重复；<code>while</code> 适合不知道几遍、只知道何时停的情况：</p>
+<p><strong>问题：</strong> 从 3 倒数：每行打印「倒计时 N」，数完最后一行打印「发射！」。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4931d365">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ba027f92">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">countdown</span> <span class="o">=</span> <span class="mi">3</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：倒计时</span>
+<span class="c1"># 提示 1：while 的条件写 countdown &gt; 0</span>
+<span class="c1"># 提示 2：先打印，再让 countdown 减 1；忘了减，条件永远成立，就是死循环</span>
+<span class="n">countdown</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的循环（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1a464a3e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=732af7fb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">countdown</span> <span class="o">=</span> <span class="mi">3</span>
 <span class="k">while</span> <span class="n">countdown</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"倒计时 </span><span class="si">{</span><span class="n">countdown</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">countdown</span> <span class="o">=</span> <span class="n">countdown</span> <span class="o">-</span> <span class="mi">1</span>   <span class="c1"># 别忘了让条件越来越接近不成立！</span>
@@ -8182,7 +8303,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ceccdd5a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d433ccc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8193,15 +8314,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ce283396">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=01b71103">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">continue</span>          <span class="c1"># 能被 3 整除的跳过，不打印</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>    <span class="c1"># end=" " 让打印不换行，并排显示</span>
@@ -8222,15 +8343,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=06bbaf6e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5e921a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># break 示例：找到第一个既能被 3、又能被 7 整除的数就停</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># break 示例：找到第一个既能被 3、又能被 7 整除的数就停</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">7</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"找到了："</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
@@ -8253,15 +8374,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b8865448">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=586b0504">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 1：判断闰年，把 year 换几个年份试试（2000 是闰年，1900 不是，2024 是）</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 1：判断闰年，把 year 换几个年份试试（2000 是闰年，1900 不是，2024 是）</span>
 <span class="c1"># TODO：把 is_leap = False 里的 False 换成闰年判断表达式。规则：</span>
 <span class="c1">#       能被 400 整除 → 是闰年；能被 4 整除但不能被 100 整除 → 也是闰年。</span>
 <span class="c1">#       提示：整除用 %，组合条件用 and / or（本讲前面讲过）</span>
@@ -8286,15 +8407,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8fe3f515">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0dc5562">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">400</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">year</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
@@ -8325,7 +8446,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3c1c277">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=981d6d2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8335,15 +8456,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e70309f9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b374cc2e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 2：星星三角形</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 2：星星三角形</span>
 <span class="c1"># TODO：让每行打印的星星数随 i 增加（提示：文字可以用 * 重复，模块 1 讲过）</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"⭐"</span><span class="p">)</span>               <span class="c1"># ← 改这一行</span>
@@ -8370,7 +8491,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb8408dc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eca7d5b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8380,15 +8501,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a00dfc56">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ce95ace8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 3（挑战）：打印 1 到 20 的偶数</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 3（挑战）：打印 1 到 20 的偶数</span>
 <span class="c1"># TODO：在循环里加 if 判断，只处理偶数：打印它，并把它加进 evens 名单</span>
 <span class="c1">#       （evens.append(n) 的意思是「把 n 加到 evens 名单末尾」，模块 3 会细讲，这里照样子用）</span>
 <span class="c1">#       pass 的意思是「先占个位、什么都不做」，写好判断后把 pass 换掉</span>
@@ -8400,15 +8521,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08280720">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af2319ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">evens</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"evens 现在是 </span><span class="si">{</span><span class="n">evens</span><span class="si">}</span><span class="s2">，应该是 1 到 20 的全部偶数——检查 if 判断是不是只放行偶数、append 有没有写在判断里面"</span>
@@ -8438,7 +8559,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9dff4af2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17e494c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8448,15 +8569,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8402187">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dd0f3895">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 4：倒着打印偶数</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 4：倒着打印偶数</span>
 <span class="c1"># TODO：把 range(0, 0, 1) 换成正确的开始、结束、步长</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>      <span class="c1"># ← 改这一行</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
@@ -8480,7 +8601,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7922ee5f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce521ca0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8490,15 +8611,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=154450ba">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3573f727">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 5：三角形判断</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 5：三角形判断</span>
 <span class="c1"># TODO：把 ok = False 换成判断表达式：三条检查用 and 连起来</span>
 <span class="n">a</span> <span class="o">=</span> <span class="mi">3</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mi">4</span>
@@ -8524,15 +8645,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d613659">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ca0daef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">ok</span> <span class="o">==</span> <span class="p">((</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">b</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">c</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)),</span> <span class="sa">f</span><span class="s2">"ok 现在是 </span><span class="si">{</span><span class="n">ok</span><span class="si">}</span><span class="s2">，和三条边的检查结果对不上——每条边都要比另外两条之和短，三条检查用 and 连起来"</span>
@@ -8562,7 +8683,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf3f84ce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39b34edd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8572,15 +8693,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09c433fc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c950c911">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 6：费马大定理</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 6：费马大定理</span>
 <span class="c1"># TODO：把 equal = False 换成判断表达式：a 的 n 次方加 b 的 n 次方，是不是等于 c 的 n 次方</span>
 <span class="n">a</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mi">3</span>
@@ -8607,15 +8728,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b998af9c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b56b0e76">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">equal</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">**</span> <span class="n">n</span> <span class="o">+</span> <span class="n">b</span> <span class="o">**</span> <span class="n">n</span> <span class="o">==</span> <span class="n">c</span> <span class="o">**</span> <span class="n">n</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"equal 现在是 </span><span class="si">{</span><span class="n">equal</span><span class="si">}</span><span class="s2">，对不上——判断的是 a ** n + b ** n 是不是等于 c ** n"</span>
@@ -8645,7 +8766,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a34463e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=900e52e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8655,15 +8776,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=33df5cb7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d4fab517">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 7：倒计时发射</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 7：倒计时发射</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
     <span class="c1"># TODO 1：在下一行先打印 n，再让 n 减 1（顺序别反）</span>
@@ -8675,7 +8796,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b3480ab">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73e83a9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8690,7 +8811,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3aac862e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e307fcf6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8710,7 +8831,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1108360d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45e83181">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

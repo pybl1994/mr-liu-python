@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>module6_numpy_pandas</title>
-<style type="text/css">
+<title>m6_todo_executed</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7796,7 +7794,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=730a5777">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=078b0ccf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7807,7 +7805,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a897571">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a443182">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7818,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=445accf4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2f9de88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7832,10 +7830,11 @@ a.anchor-link {
 <li><strong>Pandas</strong>：管表格，像 Excel：有行有列，每列有名字。筛选、排序、统计都靠它。</li>
 </ul>
 <p>先看 NumPy：</p>
+<p><strong>问题：</strong> 把一周最高温 [21, 23, 19, 25, 22] 做成 NumPy 数组：整体换算成华氏打印；再打印平均、最高、最低，和超过 22 度的天数。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5612dc3f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8bd26577">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7843,7 +7842,36 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>            <span class="c1"># 约定俗成的简写：把 numpy 请进来，起名 np</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：让一整排数字一起算</span>
+<span class="c1"># 提示 1：先 import numpy as np，再用 np.array([...]) 建数组</span>
+<span class="c1"># 提示 2：换算直接对整个数组写算式：数组 * 9 / 5 + 32</span>
+<span class="c1"># 提示 3：超过 22 度的天数：先得到 (数组 &gt; 22) 这一串 True/False，再 .sum() 数 True</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f36ead54">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f48289f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>            <span class="c1"># 约定俗成的简写：把 numpy 请进来，起名 np</span>
 
 <span class="n">temps_c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">21</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">22</span><span class="p">])</span>   <span class="c1"># 一周最高温（摄氏）</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">temps_c</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)</span>   <span class="c1"># 整个数组一起换算成华氏，一行搞定</span>
@@ -7872,7 +7900,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=122e0852">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8430eb79">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7883,7 +7911,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=132e3f26">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a2c56c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7893,15 +7921,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d1806c3e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef6c51c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">planets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"名字"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"比邻星 b"</span><span class="p">,</span> <span class="s2">"TRAPPIST-1e"</span><span class="p">,</span> <span class="s2">"开普勒-186f"</span><span class="p">,</span> <span class="s2">"开普勒-452b"</span><span class="p">,</span> <span class="s2">"HD 40307 g"</span><span class="p">,</span> <span class="s2">"LHS 1140 b"</span><span class="p">],</span>
@@ -7920,7 +7948,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -7997,7 +8025,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=843d94f9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a8e6b3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8007,15 +8035,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b728761">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb92f7af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>                 <span class="c1"># 看前 3 行</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>                 <span class="c1"># 看前 3 行</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>              <span class="c1"># 一键统计：每列的平均、最大、最小……</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"距离_光年"</span><span class="p">))</span>  <span class="c1"># 按距离从近到远排序</span>
 </pre></div>
@@ -8056,25 +8084,55 @@ max    1400.000000  385.000000  1.700000
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf3c8c3e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=108e1e71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>筛选</strong>：给一个条件，只留下满足条件的行。比如挑半径小于 1.5 倍地球的行星——越接近地球越值得多看：</p>
+<p><strong>问题：</strong> 从 planets 里筛出半径小于 1.5 倍地球的行星，打印出来，再打印它们的平均距离；然后给 planets 加一列「是近邻」：距离小于 50 光年的记 True。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4367d353">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=54a66aa6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="n">small</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.5</span><span class="p">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：筛行星，再加一列</span>
+<span class="c1"># 提示 1：筛选句式：planets[planets["列名"] &lt; 值]</span>
+<span class="c1"># 提示 2：某一列的平均用 .mean()，先取出那一列再算</span>
+<span class="c1"># 提示 3：加列就是给新列名赋值：planets["是近邻"] = planets["距离_光年"] &lt; 50</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26048c17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c9e3573">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">small</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.5</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">small</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"候选者平均距离："</span><span class="p">,</span> <span class="n">small</span><span class="p">[</span><span class="s2">"距离_光年"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"光年"</span><span class="p">)</span>
 
@@ -8102,7 +8160,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8186,7 +8244,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ec4344f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da013fb1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8197,7 +8255,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f33df0a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=438929e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8207,15 +8265,15 @@ max    1400.000000  385.000000  1.700000
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3faf13c0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2b4b733">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># planets["是近邻"] 是上一节刚加的列（距离 &lt; 50 光年为 True）</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># planets["是近邻"] 是上一节刚加的列（距离 &lt; 50 光年为 True）</span>
 <span class="n">grouped</span> <span class="o">=</span> <span class="n">planets</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"是近邻"</span><span class="p">)[</span><span class="s2">"距离_光年"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">grouped</span><span class="p">)</span>
 <span class="c1"># 读法：False 组（远处行星）的平均距离、True 组（近邻）的平均距离，一次算清</span>
@@ -8241,7 +8299,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ff87187">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c843cd12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8252,7 +8310,332 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97a2cb19">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4508aaef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%E7%94%BB%E5%9B%BE%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%8F%98%E6%88%90%E5%9B%BE">画图：把数据变成图<a class="anchor-link" href="#%E7%94%BB%E5%9B%BE%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%8F%98%E6%88%90%E5%9B%BE">¶</a></h2><p>一排数字看不出高低，画成图一眼就明白。画图工具叫 matplotlib，动作就几个：先 <code>import matplotlib.pyplot as plt</code> 请进来；连线用 <code>plt.plot</code>，柱子用 <code>plt.bar</code>，散点用 <code>plt.scatter</code>，显示图片用 <code>plt.imshow</code>；最后 <code>plt.show()</code> 把图亮出来。图上写字三行：<code>plt.title</code> 标题、<code>plt.xlabel</code> 横轴名、<code>plt.ylabel</code> 纵轴名。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1de3774e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>先画折线图。数据还是前面那 5 天的最高温：看数字只能一个个比，画成线，高低起伏自己会说话。</p>
+<p><strong>问题：</strong> 把 5 天的最高温连成折线：横轴是周一到周五，每个点上标个记号；标题写「一周最高温」，纵轴写「温度 (°C)」。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=85610108">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把气温连成折线</span>
+<span class="c1"># 提示 1：先 import matplotlib.pyplot as plt，再写两个列表：days 是周一到周五，temps 是 [21, 23, 19, 25, 22]</span>
+<span class="c1"># 提示 2：连线是 plt.plot(days, temps, marker="o")，marker="o" 是在每个点上标个圈</span>
+<span class="c1"># 提示 3：标题 plt.title("一周最高温")，纵轴名 plt.ylabel("温度 (°C)")，最后 plt.show()</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=577da57c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a96ccdc6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># 让图里的中文正常显示（Colab 自带 Noto Sans CJK 字体）</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"font.sans-serif"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Noto Sans CJK SC"</span><span class="p">,</span> <span class="s2">"WenQuanYi Zen Hei"</span><span class="p">,</span> <span class="s2">"DejaVu Sans"</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"axes.unicode_minus"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"周一"</span><span class="p">,</span> <span class="s2">"周二"</span><span class="p">,</span> <span class="s2">"周三"</span><span class="p">,</span> <span class="s2">"周四"</span><span class="p">,</span> <span class="s2">"周五"</span><span class="p">]</span>
+<span class="n">temps</span> <span class="o">=</span> <span class="p">[</span><span class="mi">21</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">22</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">temps</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"一周最高温"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"温度 (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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JmH06NG45557mn28JltbW7i4uNR6UNOsO5yEBZu1IeaJwYF4bQxDjCE9dWcQ7KyliEspxN+XOSpDDStRqrC3+v/ImIj2IldD9K++ge7wlduhod8MEmhXL/UNdG+1mloUZD788ENs3rwZ9957LwICAuDl5QWFQgFBEFBQUIDZs2fj+PHj6NOnT5OuN3PmTOTk5GDVqlUtOk637tt/kvD67+cBAE/d0Rn/N5ohxtA8nW0xY0AAAN6DiW5u98UsVKo06OzhiO6+jb8ZJGotMqkEC8eFAkCdMKP7eOG40FbdT6ZFQeb111/H5MmTsXfvXhQXF6Nv3776Y59//jnOnTuHTz75BPfff3+j15o1axZiY2OxY8eOencAbuw43bo1hxKxcEt1iLmzM+bd1Y0hxkievKMz7K1lOJtahD2XssUuh0zUVt1qpUiuViLTExPuiy+mR8FHXrt95CO3a/Wl10Az9pEpLy/H5s2bkZiYePMLWllh0aJFGDNmDEaPHn3Tc5csWYLly5eja9eumDJlCioqtJODIiIisG7dukaP06375mAi3tx6AQDwzJAgvDKqK39wGpGHky1m3N4JK/ddx7JdVzGsmxf/vamW4ooq7NO1lbhaiUxUTLgvRoT64Fhivug7+zY5yLz33nvYvHlzk4bDv/vuOwiCgOTkZHTp0qXB88aMGYMePXrUeV438tLYcbo1qw9cx9uxFwEAM4cG4eWRDDGt4cnBnfHd4WTEpxVh98VsDA/1FrskMiG7LmahUq1BkKcjunqzrUSmSyaVYEBQO7HLaPotClQqFaysrDBgwAD06dMHv/32Gzp37gx3d3fs27cPiYmJiImJwYgRI7B7927069cPvr6+mDt3rrH/DjfFWxTUr2aIeW5oMF4a2YUhphW99+clfLnvGsL9XPDHc4P4b096j397HLsuZmNWdAheHNHwG0Gitq6pv7+bPEfGyurfwZtevXohKCgIY8aMwcMPP4w1a9bA0dERALBv3z5s3rwZffv2xb59+27hr0DGsmr/NX2ImTWMIUYMT97RGY42MpxLU2DnhSyxyyEToaiowv4r2t2fx7KtRNQkLZrsGxoaCn9/f9x5550YP348xo8frw86P//8Mzw9PREVFYXz588btFi6dSv3XcO72y4BAGZHh+BFtpNE4e5og4duDwAALOO+MlRt1wVtWynEywld2FYiapIWBZns7GyEhYVBrVajsLAQarUaAPDGG2/A1dUVABASEgJPT0/9MRLfF39fw+I/tSHmheEhmMNha1E9MbgznGytcCFDgR3nOSpD/95baXQER2OImqrZd792cnLCjBkzAGgnAJeXl6OyshIODg5wcXGBn58fevXqhUGDBmHPnj2QyWQGL5qa7/O9CVi64zIAYM7wLpg9vOH7VVHrcHO0wcO3B+CzvQn4ZPdVjAz1hlSEGf9kGorKq7D/KlcrETVXs0dkdu7ciYKCAhQUFKCwsBBKpRKVlZVITU3F0aNH8cEHHyA8PBzr1q1Dt27doFQqjVE3NUPNEPPiCIYYU/L44EA42VrhYoYCf13IFLscEtHOC1moUgvo4s22ElFzGOTu19bW1nBzc0PHjh0xZMgQzJ49G7t378alS5dga2triE9BLbR891V9iHl5ZBfMimaIMSWuDjZ4ZGAAAO1cGY2Gc2Usle7eSrwlAVHzGCTI1Oe9995DRkaGsS5PTfDJrqv4cOcVAMDcUV3x3DCGGFP0+KDOcLa1wqXMYmw/z1EZS1RUVoUDV7WrlcZE+ohcDZF5adYcmePHj0OhUNR5ftCgQZg7dy4uXryof+7MmTMYOnTorVdILbJs1xUs26W9O/krMV3x7JBgkSuihsgdrPHIoEB8uvsqPtl1FTFhPpwrY2F2XMiESiOgm48zgr3YViJqjmYFmVmzZkEikSApKQm+vr5wcXHBqVOncOHCBRw/fhzPP/88/Pz8AADz5883SsF0c4Ig4ONdV/Hpbm2ImXdXNzx9Z5DIVVFjHhsUiDWHEnE5qxjbzmVgbCTbC5ZEt1ppDFcrETVbs1tLGzZswJgxY7BixQrs3bsXoaGh+mOpqalISkpCUlISysrKDFooNU4QBHy884o+xPzfaIYYcyG3t8ZjgwIBaFuCnCtjOQrLKnEoQdtWGs3VSkTNZtA5MgUFBcjNzUVubi4qKysNeWlqhCAI+GjnFXy6JwEA8L/R3fHkHQwx5uSRgYFwsbPC1ewSxMZzfpml+Ot8FlQaAd19XRDk6SR2OURmx6BB5o477kBMTAxiYmLg6elpyEvTTQiCgA/+uozl1SHmtTHd8cQdnUWuippLOyqj/bp9svsq1ByVsQhb43VtJU7yJWqJZm+IdzMrV66Es7N2otq1a9cMeWlqgCAIWLrjMlb8rf33XjA2VN+iIPPzyKAAfH3wOhKyS7D1bDrG9/QTuyQyooLSGm0lzo8hapFmB5mPPvoIp06dwurVq7F9+3akpqbqj73//vsIDtaujrn77rsNVyXVSxAEvL/9Mr7cpw0xC8eF4pGBDDHmzMXOGk8M7owPq+c6jY1sDxlXMLVZO85nQq0REOrrgs5sKxG1SLNaS88++yy8vLwwadIkBAcHw87ODs899xxcXFzg5OSE/v37w8PDAx4eHvjrr7+MVTNBG2Le+/OSPsQsujuMIaaNeHhgAFwdrHEtpxR/xKWLXQ4ZkW4uFG9JQNRyzRqRGTVqFD7//HMsWrSozrE//vgDBw4cwIgRIwAA48aNM0yFVIcgCFj85yWs2n8dAPDm+DDMGBAgblFkMM7VozJLd1zGp7uvYlwPjsq0RXklSvxzLQ8Al10T3Ypmjci88MILte5mXVpaiuHDh+Pq1au4fv06XnrpJURHR+P06dP4+uuv0atXL4MXbOkEQcA7sRf1IeYthpg26aHbtaMy13NLsSUuTexyyAh2nM+CWiMg3M8FAR6OYpdDZLaaHGSuXr2Kv//+G//73//0zz311FNQqVQIDg5GaGgozpw5g6lTpyImJgYvv/wycnJyjFK0pRIEAW9tvYjVBxMBAG/fE44HGWLaJCdbKzwxWLuC6dPdCVCpNSJXRIYWG897KxEZQpODTEhICE6cOAF7e3sAwJUrV/Dnn39i1apVkEi0w95SqRSPPfYYzp8/DxcXF8hkMuNUbYEEQcCbWy/gm0PaEPPuvRGY3r+TyFWRMT10ewDcHKyRmFuK389wrkxbkleixGG2lYgMolmtpfbt/33n0KVLF6SlpaFLly51zvPw8MBnn30GHx/ui2AIgiBg0R8XsOZQEgBg8YQITO3XUdyiyOicbK30mxou33OVozJtyPbzmdAIQGQHOTq2cxC7HCKzdksb4tnZ2RmqDmqAIAh4Y8t5rP0nCRIJ8P59EZjSlyHGUswY0AnujjZIyivDb6c5V6at0N1biXvHEN06g+7sS4YlCAJe//08vj2crA0xEyLxQB+GGEviaGuFp6p3af5sL+fKtAU5xUocuc62EpGhMMiYKI1GwILfz+G7I9Uh5r5ITOrjL3ZZJIIHB3RCO0cbJOeVYRNHZcyerq3Uo4Mc/u5sKxHdKgYZE6TRCHjt93NYf+QGJBJg6cQemHQbQ4ylcrCxwlN3akdllu+5iiqOypi12LPVq5W4CR6RQTDImBiNRsD/Np/DD0e1IeaDiT0wsXcHscsikU3v3wkeTjZIyS/HplOpjb+ATFJ2cQWOJuYD4PwYIkNhkDEhGo2A//stHj8euwGpBPhoUg/cxxBD0I7KPH2nbgVTAipVHJUxR9vPZUIQgJ7+rujgxrYSkSEwyJgIjUbA/E3x+Ol4SnWI6Yl7ezHE0L+m9esEDydbpBaU41eOypilrdWrlcayrURkMAwyJkCjEfDqr2fx8wltiPn4gZ64p5ef2GWRibG3keGZIdpRmc84KmN2shUVOJ6kbSvdxbYSkcEwyIhMrRHwyq9nseFkKqQSYNnkXhjfkyGG6jetX0d4OtsirbAcG09yVMac/FndVorq6Ao/V3uxyyFqMxhkRKTWCJi7MQ4bT6ZCJpXgk8m9cHcP3neFGmZnLcMz1XNlPt/LURlzwk3wiIyDQUYkao2AuRvisOlUGmRSCT6d3AvjGGKoCab26wiv6lGZX06kiF0ONUFmUQWOJ3O1EpExMMiIQK0R8NIvZ7DptDbELJ/Si3tKUJPZWcvw7JB/R2WUKrXIFVFj/jyXAUEAendyQ3u2lYgMikGmlanUGrz4yxlsPpMOK6kEn03pxXdo1GyT+3aEj4sdMooq8MtxjsqYOl1bibckIDI8BplWpA0xcfhdF2KmRnH1ArWInbUMzw7Vjcpc46iMCcsoKseJ5AIAbCsRGQODTCtRqTV44ecz2BKnDTGfT4tCTLiP2GWRGXugjz98XOyQqajAzxyVMVnb4jMBAH0C3OAjtxO5GqK2h0GmFajUGsz++Qy2ns2AtUyCFdOiMCqMIYZuja2VDDOH/jtXpqKKozKmaFs820pExsQgY2RVag1m/3QGsdUh5otpvTGSIYYMZFIff7SX2yFLocRPx26IXQ79R3phOU4mF0Ai4SZ4RMbCIGNEVWoNZv14GrHxGbCRSfHl9N4YHuotdlnUhthayfDs0GAAwIq/r3FUxsToRmP6BLjD24VtJSJjYJAxkiq1Bs//cBp/nsvUhpgHoxDdnSGGDG/Sbf7wc7VHdrESPxzlqIwpiWVbicjoGGSMoFKlwXM/nML289oQs/LB3hjWjSGGjMPGSoqZ1aMyX+zjqIypSC0ow+kbhdq2Eif2ExkNg4yBVao0mPnDKew4nwUbKylWzeiNod28xC6L2riJvTvAz9UeOcVKfM9RGZPwZ/Vqpb4B7vBiW4nIaBhkDKhSpcGz35/CzgvaEPPVjNswpCtDDBmfjZUUzw2rHpX5+xrKKzkqI7at1W2lsdy1m8ioGGQMRKlS49nvT2LXxSzYWkmxesZtuLOLp9hlkQWZ2LsDOrjZI7dEie+PJotdjkVLyS9DXEohpBJgFNtKREYlepCJj4/HggULMGnSJCxduhRKpbLWcaVSiV27dmHatGlYs2aNSFXWptYIOHwtD7+fScPha3koq1ThmfWnsOtitjbEPHQb7mCIoVZmLZPi+epRmS/3XUNZpUrkiiyXbrVSv8B28HJmW4nImKzE/ORbt27Fo48+isceewwxMTH4+OOP8ffffyM2NlZ/zooVK7Bu3TokJCSgY8eOIlartf1cBhb9cQEZRRX652ytpFCqNLCzluLrh/pgYLCHiBWSJZsQ1QGf772GG/llWH8kGU/eESR2SRZJvwke20pERidqkAkLC8OWLVvQv39/AEBQUBCGDBmChIQEBAdr31nOmTMHc+bMwYgRI8QsFYA2xDyz/hSE/zyvVGkAAE/fEcQQQ6Kylmnnyryy8SxW7ruO6f07wcFG1G9zi5OSX4a41CJIJeBtSIhagaitpcDAQH2IAYABAwZAKpUiNTVVxKrqp9YIWPTHhTohpqafT6RArbnZGUTGN6GXHzq1c0BeaSW+O8y5Mq1Nt3fMgKB28HCyFbkaorZP9DkyNSUnJ0Oj0SAkJKTF11AqlVAoFLUehnAsMb9WO6k+GUUVOJaYb5DPR9RSVjIpnqveV2bl/usoVXKuTGuKPasNMrzTNVHrMKkgs27dOkRFRcHPz6/F11i8eDHkcrn+4e/vb5DasotvHmKaex6RMd3byw8B7RyQX1qJdRyVaTXJeaWIT6tuK/GeakStwmSCTHp6OpYtW4YFCxbc0nXmz5+PoqIi/SMlJcUg9TV15QFXKJApsJJJ8fww7cjmqv3XUMJRmVahayvdHuSBdmwrEbUKkwgyVVVVmDRpEkaPHo177rnnlq5la2sLFxeXWg9D6BvoDl+5HSQNHJcA8JXboW+gu0E+H9GtGt+zPQI9HFFQVoVv/0kSuxyLoGsrcbUSUesxiSAzc+ZM5OTkYNWqVWKX0iCZVIKF40IBoE6Y0X28cFwoZNKGog5R67KSSTErWjtX5qsD11FcUSVyRW1bYm4pzqcrIJNKMIptJaJWI3qQmTVrFmJjY7Fjxw7I5XKxy7mpmHBffDE9Cj7y2u0jH7kdvpgehZhwvgsj03J3Dz909nBEYVkV58oY2TZ9W6kd3B1tRK6GyHKIusHEkiVLsHz5cnTt2hVTpkxBRYV2omxERATWrVsHABg8eDAA7Q7Aly5dwsGDBzFhwgTMmTNHlJpjwn0xItQHxxLzkV1cAS9nbTuJIzFkimRSCWZFh+CFn89g1f7rmDGgE5ztrMUuq03StZV4byWi1iVqkBkzZgx69OhR5/maIzOvvfZaneNi7/Ark0owIKidqDUQNdW4Hu2xfM9VXMspxdpDSXg+uuXbG1D9rueU4EKGAlZSCUaGsq1E1JpE39k3LCzspueMGjWqlaohapt0ozKzfzqDrw5cx0MDA+DCURmD0rWVBgZ7wI1tJaJWJfocGSIyvrGR7RHs5QRFhQprDiaJXU6bs1W3Womb4BG1OgYZIgsgk0owu7qltPrgdRSVcwWToSRkl+BSZrG2rRTmLXY5RBaHQYbIQoyJ8EWIlxOKK1RYcyhR7HLaDF1baVCIB1wd2FYiam0MMkQWQiqVYPZw7ajM1wcTOSpjILFsKxGJikGGyIKMDvdFV29nFFeo8PVBjsrcqqtZxbicVQxrGVcrEYmFQYbIgtQclVlzMBFFZRyVuRW6eysNDvGE3IErwYjEwCBDZGFiwnzQzccZxUoVVh+8LnY5Zk03P4ZtJSLxMMgQWRipVIIXdKMyh5JQWFYpckXm6UpWMa5klcBGJsXwUK5WIhILgwyRBRoZ6oPuvi4oUaqw+gDnyrSEbpLvHV08ILdnW4lILAwyRBZIWmNfmTWHElFQylGZ5hAEQT8/ZjTbSkSiYpAhslCjwrwR6uuC0ko1vjrAuTLNcSWrBAnZbCsRmQIGGSILJZH8O1fm23+SkM9RmSaLPZsOALijiyfvW0UkMgYZIgs2ItQb4X7aUZlV+zkq0xSCIGBrdVtpbCTbSkRiY5AhsmASiQQvRHcBAKw7nIS8EqXIFZm+S5nFuJ5TChsrKaK7e4ldDpHFY5AhsnDR3b0Q4SdHWaUaqzhXplG61UpDunjCmW0lItExyBBZuJpzZdb9k4xcjso0SBCEfzfBY1uJyCQwyBARhnXzQo8OcpRXca7MzVzMKMb13FLYWkkR3Z2rlYhMAYMMEVWPyvw7VyanmKMy9YmN165WGtLVE062ViJXQ0QAgwwRVRvS1RM9/V1RUaXByn3XxC7H5AiCoJ8fMyayvcjVEJEOgwwRAag9V2b90WRkF1eIXJFpOZ+uQFJembat1I2rlYhMBYMMEend2aXmqAznytSkuyXBsG5ecGRbichkMMgQkZ5EIsGcEdq5MuuPJCNbwVEZ4L9tJa5WIjIlDDJEVMsdIR6I6ugKpUqDLzhXBgBwLk2BG/llsLOWYhjbSkQmhUGGiGqpOSrz/dEbyOKojL6tFN3NGw42bCsRmRIGGSKqY1CwB27r5IZKlQZf/G3ZozKCIOiXXbOtRGR6GGSIqI6aozI/HLuBzCLLHZWJTytCSn457K1lGNqVbSUiU8MgQ0T1uj2oHfoE6EZlEsQuRzS6Sb7DunvB3kYmcjVE9F8MMkRUL4lEgjnVu/3+eCwFGUXlIlfU+gRBwNbqIDM2gm0lIlPEIENEDRoQ1A59A91RqdZgxV7LmysTl1qEtMJyONjIMIRtJSKTxCBDRA2qOSrz8/EUpBda1qhM7FntJN/o7t5sKxGZKAYZIrqpAUHt0L+zdlTm872WM1em1iZ4bCsRmSwGGSJqlO7O2L+cSEFqQZnI1bSO0ymFSC+qgKONDEO6eopdDhE1gEGGiBrVv3M7DOjcDlVqASssZF+ZbdWjMcNDvWFnzbYSkalikCGiJtHtK7PBAkZlNBoB2+LZViIyBwwyRNQkfQPdMTBYOyrT1ufK6NpKTrZWuKML20pEpoxBhoiaTLeCacOJVKTkt91RGd0k3+HdvdhWIjJxDDJE1GS3BbhjcIgHVBoBn+1pm6MytdpKke1FroaIGsMgQ0TN8sLwEADAxlOpuJHX9kZlTt0oQKaiAs62Vhgc4iF2OUTUCAYZImqW3p20ozJqjYDP9l4VuxyD092SYARXKxGZBQYZImo23QqmX0+lITmvVORqDKd2W4mrlYjMAYMMETVbVEc33NnFE2qNgOVtaK7MieQCZBcr4WxnhUFsKxGZBQYZImoR3ajMb6fTkJTbNkZldKMxI0N9YGvFthKROWCQIaIW6enviqFdtaMyn+4x/7ky6hptpbFsKxGZDdGDTHx8PBYsWIBJkyZh6dKlUCqVdc5ZvXo1pk6dikWLFqG4uFiEKomoPrp7MG0+nYbrOSUiV3NrTiTlI7tYCRc7KwwMZluJyFyIGmS2bt2K6OhoqFQqxMTEYN26dZgwYUKtc1577TV88MEHGDVqFE6ePInRo0dDEASRKiaimnr4u2JYNy9oBJj9vjKxurZSmA9srER/j0dETWQl5icPCwvDli1b0L9/fwBAUFAQhgwZgoSEBAQHB6OkpATLli3Dnj170LdvXzzwwAPo2LEj9u7di2HDholZOhFVe2F4CPZcysbmM2mYOSwYQZ5OYpfUbNq2UiYArlYiMjeivu0IDAzUhxgAGDBgAKRSKVJTUwEAu3btgouLC/r27QsAsLOzw8iRI7F582YxyiWiekR2cMXw7tpRmeW7zXOuzLHEfOSWKCG3t8bAILaViMyJSY2fJicnQ6PRICREu3NoWloaAgMDa50TGBiItLS0Bq+hVCqhUChqPYjIuHRzZbbEpSMh2/zmysTGpwMARoV5s61EZGZM6jt23bp1iIqKgp+fHwAgJycHrq6utc5xd3dHVlZWg9dYvHgx5HK5/uHv72/MkokIQLifHCNCvaERgE/NbFRGpdZg+zldW4n3ViIyNyYTZNLT07Fs2TIsWLBA/5y9vX2dVUwVFRVwdHRs8Drz589HUVGR/pGSkmK0monoX7OjtSOpf5xNx9Us81ldqG0rVcLVwRq3B7UTuxwiaiaTCDJVVVWYNGkSRo8ejXvuuUf/vLe3N3Jzc2udm5ubCx8fnwavZWtrCxcXl1oPIjK+cD85RoZ6QxCAT81oBZNutVJMmA+sZSbxI5GImsEkvmtnzpyJnJwcrFq1qtbzkZGRuHDhQq29Y44cOYLIyMjWLpGImkA3V2br2XRcMYNRmdptJa5WIjJHogeZWbNmITY2Fjt27IBcLq91LCoqCiEhIfjss88AaEPMiRMnMGXKFDFKJaJGhLZ3QUyYDwQB+MQM5socTcxHXmkl3BysMaAz20pE5kjUILNkyRIsX74czs7OmDJlCnr16oVevXphxowZ+nO+//57fPTRR4iMjER0dDS+/PJLtG/PCXlEpmr2cO1cmW3xGbicadqjMlvPVreVwn1gxbYSkVkSdUO8MWPGoEePHnWerzky07NnT6SmpiIuLg4hISFwc3NrzRKJqJm6+7pgdIQPtsVn4pPdV7BiWm+xS6qXtq2kDTJjIvjmiMhcib6zb1hYWKPn2dra6jfFIyLTNzu6C7bFZ2JbfCYuZijQ3df0Jt0fvp6HgrIquDvaoH9nd7HLIaIW4lgqERlcVx9njInQTp411X1lYtlWImoT+N1LREYxe3gIJBLgz3OZuJBuWjtsV6k12H5eu1ppbARXKxGZMwYZIjKKLt7/jsp8svuKyNXUdvhaHgrLquDhZIO+gWwrEZkzBhkiMprZ0dpRmR3ns3A+vUjscvTYViJqO/gdTERGE+LtjHHV9y9atss05srUbCtxtRKR+WOQISKjmlU9KrPzQhbOpYk/KnMoIRdF5VXwcLJlW4moDWCQISKjCvZywt09TGdURtdWuivcBzKpRORqiOhWMcgQkdHNig6BVALsupiF+FTxRmUqVRrsOM97KxG1JQwyRGR0QZ5OGN/TDwCwbJd4K5gOJeRCUaGCp7Mt+gSwrUTUFjDIEFGreH5YMKQSYPelbMSlFIpSg+7eSqPZViJqMxhkiKhVdPZ0wj29xBuVUarU+OuCrq3E1UpEbQWDDBG1mlnDQiCTSrD3cg5O3yho1c99KCEXxRUqeDnb4rZOvPksUVvBIENErSbAwxH3VM+V+aSV78GkbytF+ELKthJRm8EgQ0StalZ0MGRSCf6+nINTrTQqo1SpsfN8FgBgLFcrEbUpDDJE1Ko6tXPEBP1cmdYZlTlwJRfFShV8XOwQ1ZFtJaK2hEGGiFrd88NCYCWVYP+VHJxMNv6oTGx89SZ4ET5sKxG1MQwyRNTqOrZzwH1RHQAYfwVTRZUaOy+wrUTUVjHIEJEonhsWDCupBAeu5uJEUr7RPs/+KzkoUargK7dDL3+2lYjaGgYZIhKFv7sDJvbWjcoYb66Mrq3E1UpEbRODDBGJZuZQ7ajMwYRcHDfCqExFlRq7qttKvLcSUdvEIENEovF3d8D9t/kDAD7eafi5Mvuu5KC0Ug0/V3v08nc1+PWJSHwMMkQkqueGBcNaJsE/1/Jw9HqeQa8dq98EzwcSCdtKRG0RgwwRicrP1R6TdKMyBlzBVFGlxq6LurYS761E1FYxyBCR6GYO1Y7KHLmej8PXDDMq8/flbJRVt5V6dJAb5JpEZHoYZIhIdO1d7fFAH+2ojKH2ldHdW2lMpC/bSkRtGIMMEZmEmUODYSOT4mhiPv65lntL1yqvVGP3xWwAwJgIrlYiassYZIjIJPjK7TG5b/WozM6rEAShxdfaezkb5VVqdHCzRyTbSkRtGoMMEZmMZ4cEw8ZKimNJ+fjnFubKxLKtRGQxGGSIyGT4yO0wtW9HANp9ZVoyKlNWqcLuS9X3VorgaiWito5BhohMyjNDgmBjJcWJ5AIcTGj+XJm9l3JQUaVBR3cHhPu5GKFCIjIlDDJEZFK8Xf4dlVm2q/lzZWLj0wGwrURkKRhkiMjkPDskCLZWUpxMLsCBq00flSlVqrDnElcrEVkSBhkiMjleLnaY1q8TAO1uv00dldlzKRsVVRoEtHNAWHu2lYgsAYMMEZmkp4d0hp21FKdvFGLflZwmvebfeyuxrURkKRhkiMgkeTnbYbp+VKbxuTIlShX2Xq5uK0WyrURkKRhkiMhkPXVnEOyspYhLKcTfl28+KrP7YhaUKg0CPRwR6su2EpGlYJAhIpPl6WyLB/trR2WWNTJXRr8JHttKRBaFQYaITNpTdwbB3lqGuNQifevov0qUKvxdPY+GbSUiy8IgQ0QmzcPJFjMG6EZl6p8rs/tiFipVGnT2dEQ3H+fWLpGIRMQgQ0Qm78k7OsPBRoazqUX6u1rXtLW6rTSWbSUii8MgQ0Qmr52TLWYMCAAALNtde65McUUV9l3WtZV4byUiS8MgQ0RmQTcqcy5NgZ0XsvTP77qYhUq1BsFeTuji7SRihUQkBgYZIjIL7o42eOj2AAC158pwEzwiyyZ6kFEqldi1axemTZuGNWvW1Dmen5+PefPmYerUqVi5cmWzbyBHRG3Hk4M7w9FGhgsZCmw/l4ldF7Ow95K2rXRXuI/I1RGRGEQPMitWrMDcuXOxZcsWXLlypdYxpVKJAQMGIDMzE2PGjME333yDRx99VKRKiUhsbo42eHhgAADg+R9P4/FvT0Bd/ebm0bXHsf1chojVEZEYRA8yc+bMwenTp9G/f/86x3744QfIZDKsWbMG06ZNw/bt27FhwwacO3dOhEqJyBR09nAEAKg0tUdnM4sq8Mz6UwwzRBZG9CBzM/Hx8ejfv7++7+3m5oZRo0Zh48aNIldGRGJQawR88NeVeo/pYs2iPy5ArWELmshSmHSQcXBwQFlZWa3nAgMDcePGjQZfo1QqoVAoaj2IqG04lpiPjKKKBo8LADKKKnAsMb/1iiIiUZl0kOnfvz927NiBjAztUPGpU6fw1VdfITu7/m3KAWDx4sWQy+X6h7+/f2uVS0RGll3ccIhpyXlEZP6sxC7gZsaOHYvx48cjLCwMQUFBsLa2xrhx42Bra9vga+bPn48XX3xR/7FCoWCYIWojvJztDHoeEZk/kw4yALB27VqkpqaioqICwcHBeOCBBxASEtLg+ba2tjcNOkRkvvoGusNXbofMogrUNwtGAsBHboe+ge6tXRoRicSkW0s6HTp0QHBwMJRKJfbu3YuBAweKXRIRiUAmlWDhuFAA2tBSk+7jheNCIZNyYzwiS2HSQaayshJbtmzRf7xw4UL4+flh+PDhIlZFRGKKCffFF9Oj4COv3T7ykdvhi+lRiAn3FakyIhKDRBB5q9zBgwcD0C61dnZ2RkBAACZMmIA5c+YgISEBo0aNgkajgUajgaOjI7Zu3YrOnTs3+foKhQJyuRxFRUVwcXEx1l+DiFqZWiPgWGI+sosr4OWsbSdxJIao7Wjq72/Rg8yOHTvqPNexY0d0794dAKBWq3Hx4kUIgoCwsDBIpc0bRGKQISIiMj9mE2SMjUGGiIjI/DT197dJz5EhIiIiuhkGGSIiIjJbDDJERERkthhkiIiIyGwxyBAREZHZYpAhIiIis8UgQ0RERGaLQYaIiIjMlsnf/fpW6fb7UygUIldCRERETaX7vd3Yvr1tPsgUFxcDAPz9/UWuhIiIiJqruLgYcrm8weNt/hYFGo0G6enpcHZ2hkRiuBvKKRQK+Pv7IyUlhbc+MFP8Gpo/fg3NG79+5s+YX0NBEFBcXIz27dvf9D6LbX5ERiqVokOHDka7vouLC78BzRy/huaPX0Pzxq+f+TPW1/BmIzE6nOxLREREZotBhoiIiMwWg0wL2draYuHChbC1tRW7FGohfg3NH7+G5o1fP/NnCl/DNj/Zl4iIiNoujsgQERGR2WKQISIiIrPFIENERERmq83vI9Mc+fn5jW6FDGjXy1tbW7dCRdQcarUahYWFTTq3Xbt2xi2GWqS8vBxlZWWNnmdtbc19R0yUQqFAVVVVo+c5ODjA3t4eAFBRUQGlUtmk60ulUjg7O99SjXRzeXl5TTrP1dUVMpnMyNU0jpN9a/D19YVarb7pFyYvLw9//vknoqOjW7Eyaoq4uDj07t0bnp6eDZ6j0WiQn59f6wdtVVVVk+7FxV+exvfhhx/i9ddfv+m/c0VFBfr3748///xT/1xGRgYqKysbvb69vT28vLwMUivV76677sKRI0dgZ2fX4DlFRUV466238NJLLwEA5s6dixUrVsDBwQGA9k2lXC6HTCZDXl4e3NzcIJVKUVVVBV9fX1y8eLFV/i6WSiKRwNvb+6a74efk5CAuLg5hYWEAtG9CmnpPQ09Pz5vu1NtcHJH5j+PHj6NTp04AgC+//BKlpaX6bzYAGDBggFilUROEhITU+iE3ZcoUvPTSS7jtttsAaH+Aenh41HrNnj17EBMT0+i1x44diz/++MOwBVMdjz76KJYvXw5AO8oWFhaGS5cu6Y//+uuvWL16da3XPPjgg4iLi2v02iNHjsT3339v2IKpjrVr12L8+PEAgP379+Pbb7/F119/rT/+zDPP1HnNK6+8goULFwIAvLy8EBcXB19fX3h6eiIhIQFyuRxHjx7Fww8/3Cp/B0uXnJysX1L91ltvoVOnTpgxY4b+eGBgYK3zf/31V8yZM0f/cXl5OSorK+vdmff8+fMGfUPBIFOP3r17o7KyEjk5OdBoNFi7di0AYNu2beIWRk1y4sQJPPLIIwCAxMREHD16FI6OjvD398ePP/5Y5/zhw4ejpKSk0euawhCqpVi+fDlWrVoFQRBw5coVREREAAAmTZqE0NDQOufv2rWrtUukRkybNg1nz55FcXEx8vPzcezYMQDARx991Ohry8rK4OjoaOwS6SYUCgWGDRsGQDviaWNjg6VLlwKA/mtZ0/Tp0zF9+nT9x2+88QaSk5OxZs0ao9fKIFOPkydPAgDef/99lJSU4K233hK5ImqO2267DfHx8QCAoUOH4u2338bAgQMBaEdk/ksmk/GHpol5/vnn8fzzz0OtVsPJyUn/9QS07/zI9OlGvnbs2IHPPvus1mjmpk2bGnydRqNBeXk5vydF5uLiov++mzNnDoKDgzFz5swmvz4hIUH/BsTYGGRqEAQBlZWV+olOpaWlKCsr03+s69/qVFZWori4uFmfw8nJibtYGoluuldpaSkqKioAaOe/FBYW6r+GnBJm2nRfn4KCAmg0GqhUKgiC0OTJhyQ+QRCgVqv1X7OioqJaP1dtbGxu+vrr16/D19eXI6Aiq6io0I9Ul5eXo6SkRP81bChklpSU6CdtX758GSNGjNC/Rjf/1BgLLRhkalAoFDh58iQ+/PDDWs/v378fAPDkk0/Wev63337D5MmTm/U51q5di4ceeujWCqV6KRQK2Nra4tNPP631ju+NN97Q//njjz8WoTJqKt3X8NFHH0VqaioAICIiQj+Hyd7eHrNnz673tRkZGdBoNA1e28HBAW5uboYvmmpRKBQoLCysM+9M9/Gdd95509efPXu21d7JU126Cbs7d+7E+++/r3/+5MmT2LhxIwBg/vz59b52/vz5+Omnn/RvPl588UW8/PLLALRhaNCgQdi+fbvBa2aQqaZUKlFeXo677roLY8eOrbMU0MrKCnK5HN98843+uQkTJjR5ua/Of0d1yHAKCgpgb2+P+fPn46mnnqoz+uLg4NCklS0knoKCAri6umLjxo31fm/J5XL8/vvv9b52+PDhyM7ObvDa06dPZ5BtBQUFBQgKCsKBAwdQWlpa53i7du3qneyr8/nnn+snCgPaEZykpCT4+flxZK4VFBQUwM7ODhMnTsTIkSPrLKW3sbGBs7NzrUUwOsuXL8fy5cuRlpaGgIAAZGZm6rcq+fDDD3H69Gmj1MwgU033xZPL5XjkkUdw6NAh/RBYSUkJXF1dceDAgVqvsba2rndGNomjoKAAPj4+AICwsDD4+/vrh6dTU1Px9NNP47nnnhOzRGpEQUEBunXrhkuXLqF///4IDw/XH7tw4QL++uuvBl97/vz51iiRGqH7Ply5ciWWLl0Kf39/ANqW0/nz5xtsx6vVarz++utISEioNfo9b948PPbYY1Cr1foVpWQ8NX+OPvDAA7hx44Z+O4SCggJERERgw4YNN73GxYsXERwcXGu/tdzcXKPt38UgUy07O1v/DQcAixcvxn333QdAO6T2wgsviFQZNdV/v4Z79+7V93LfeecdscqiZqj5NQwPD8fhw4f1x4YOHSpWWdREKpUKBQUF6NChAwDgkUce0S+WUKvVcHV1bfC1WVlZyMnJweHDh2vtQaOb+A2Ay69bwX9/jq5atUq/WCI2Nla/ivdmLl68iK5du9a5bnBwsEFr1WGQqXbkyBH9XiNkno4cOYJ77rmnWa9p6k6yOlKplPMsjESj0eD48ePo3bt3s1u2ZBpOnTqFoKCgFq04cnV1xbvvvgug4Z1l+f/C+AzxuzA+Pl6/UZ5OZmYmBg0adEvXbQiDTLVdu3bV2q13zpw5+kmiVVVVRkuSZBiVlZXYv39/rTkQffr00beWSkpK9O/qalqxYoV+MlpTBAQEIDEx8dYLpjpOnDgBDw8P+Pn5obCwEHFxcbUmfebn58PKqu6PrLy8vCbtA6Tj5ubGHZqNZNeuXbUm865cuRKbN28GoG0t3ay18Omnn2LVqlU3vb5KpdKP9pBx7Nq1q9b8lwcffFAfTCsqKjB48OA6r/nv7uinT5/GY489ViuQpqWlwc7OTv+cu7v7TXcObg4GGWh3MNTtdQBol0h//vnnGDduHADtO8Xi4mIoFAqUlJTwPksmaP369ejWrZu+h+7u7o5jx47pvwGVSiWUSmWtyWeAdofRmps4NYZLQo1n2bJlmDZtGgDtv/Mdd9xRa4VDaWkpNBoNTp48Wetr+Pbbb2P9+vVN/jwLFizArFmzDFc4AdC+mVixYoV+00k7OzvMmTOn1gqXoqIiFBcXo6ioqM7P0Xnz5ul39m0IW0vGdfLkSVy6dAkjRowAoN1L5scff0S/fv0AaNuDpaWlKCwsRHl5uf5ruG/fPtx77721rjV37lzMnTu31nM15z4lJSUZbs6MQMK+ffuE+fPnN3hcpVIJXbp0Edq3by+MGjVKKCoqasXqqCnefvttYdu2bQ0eP378uODl5SUEBAQIL7/8citWRk01btw4IS8vr8HjH3zwgeDt7S10795d+Pnnn1uxMmqK5ORkYcqUKTc95+677xZ8fHyEfv36CZcuXar12tTU1EY/R1VVlVBQUHCrpVIDNm3aJHzwwQcNHlcoFIKfn5/QoUMHYcKECUJlZWUrVtcw3jSSiIiIzJbhbj9JRERE1MoYZIiIiMhsMcgQERGR2WKQISIiIrPFIENERERmi0GGiIiIzBaDDBEREZktBhkiIiIyWwwyREREZLb+H8tGHd81ShaNAAAAAElFTkSuQmCC"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c367b0d8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>柱状图比大小。<code>planets</code> 里 6 颗行星的半径只差零点几，光看数字没感觉；一根根柱子立起来，谁大谁小不用算。</p>
+<p><strong>问题：</strong> 把 6 颗行星的半径画成柱状图：横轴是行星名字，柱子高度是半径（地球倍）；标题写「行星半径对比」，纵轴写「半径（地球倍）」。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=160a6ab9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把行星半径画成柱子</span>
+<span class="c1"># 提示 1：柱子是 plt.bar(横轴, 高度)，横轴给 planets["名字"]，高度给 planets["半径_地球倍"]</span>
+<span class="c1"># 提示 2：名字挤在一起就加一行 plt.xticks(rotation=30)，把名字斜过来</span>
+<span class="c1"># 提示 3：标题和纵轴名各一行，最后 plt.show()</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17845f0a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b34f4a5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">planets</span><span class="p">[</span><span class="s2">"名字"</span><span class="p">],</span> <span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"行星半径对比"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"半径（地球倍）"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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+SWioqKytD4iIiLKPfQaaj526cjV1TXFY7w9m4iIiD6Ua27pJiIiIkoNQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREamC3kONRqPB33//jUuXLqWp/+3bt7Fjxw48fvw4awsjIiKiXEWvoWbVqlVwdnZGixYtsHnz5lT7BgcHo0aNGmjcuDHmzZsHDw8P/PLLL9lUKREREeV0eg01zZs3x4EDB1CjRo2P9j169Cjq16+Px48f49ChQ/j5558xbNgwhIaGZkOlRERElNPpNdQULlwYnp6esLKy+mhfX19fzJw5U3neoUMHJCQk4Nq1a1lZIhEREeUSep9Tk1EajQYajQaOjo76LoWIiIhyAGN9F5BRBw8ehL29PUqXLp1in/j4eMTHxyvPIyIisqM0IiIi0oNcGWo0Gg2mTp2KIUOGwMTEJMV+/v7+mDJlSjZWRpQ9io/ere8S9OLRzJb6LoGIcrBceflp8uTJiI2NxZAhQ1LtN2bMGISHhyuPoKCg7CmQiIiIsl2uG6nZuXMnfvjhB/zzzz+wsbFJta+pqSlMTU2zqTIiIiLSpxw9UnPz5k2tOTGHDx9G165dsXLlSlSvXl2PlREREVFOo9eRmqVLlwIAnjx5AiMjIyxduhSenp6oU6cOnjx5gnLlymH8+PH4/vvv8c8//6BVq1aoVq0awsLCMHv2bACAk5MT/Pz89Pk2iIiIKAfQa6g5fvw4AMDb21t5bm5ujjp16sDJyQljxoxBhw4dAAB3795F+/btAQCnT59WXiMyMjKbqyYiIqKcSK+hZu3atSkeMzIywowZM5TnvXv3Ru/evbOjLCIiIsqFcvScGiIiIqK0YqghIiIiVWCoISIiIlVgqCEiIiJVYKghIiIiVWCoISIiIlVgqCEiIiJVYKghIiIiVWCoISIiIlVgqCEiIiJVYKghIiIiVWCoISIiIlVgqCEiIiJV0Osu3WpSfPRufZegF49mttR3CURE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PIG3tzecnZ1RpEgRnV3A/5eIYNKkSbC3t0fhwoXh4eGB48ePZ1O1RERElJPpNdR07twZNWrUQFhYGBYsWIC2bdvizZs3KfafOXMmtmzZgjNnziAmJgZTpkyBiYlJNlZMREREOZXeQs3t27dx+vRpTJkyBUZGRujQoQNKly6NTZs2Jds/JiYGc+bMwYIFC+Dh4QFDQ0N07twZ1atXz+bKiYiIKCfSW6g5e/YsypUrB0dHR6XNx8cH586dS7b/lStXkJCQgEaNGkFEkJSUlF2lEhERUS6gt1ATHByMAgUKaLUVLFgQL168SLZ/YGAgihUrhnnz5sHNzQ12dnbw8/NDdHR0ij8jPj4eERERWg8iIiJSJ72FmsjISFhYWGi1WVhYpHgnVEhICG7duoWnT5/ixo0bePToES5duoSffvopxZ/h7+8PW1tb5cHNNomIiNRLb6Emf/78OgEmLCwMBQsWTLZ/wYIFUapUKfz0008wMzODo6Mj+vbtiwMHDqT4M8aMGYPw8HDlERQUlKnvgYiIiHKOTN2lOz0KFy6sEzKePHmCwoULJ9vf2dlZ59KUtbU1Xr16leLPMDU1hamp6X8vloiIiHI8vY3UNGjQAM+ePcOtW7cAvFtQ78CBA2jevLnSR0SU/65WrRrMzc3xzz//KG1Hjx5FmTJlsq9oIiIiyrH0FmocHR3RvXt39OnTBydPnsTAgQNhbm6uhJpXr16hYMGCWLx4MQDAxMQEo0ePxldffYUTJ05g165d2LFjB4YMGaKvt0BEREQ5iN4uPwHAkiVLMHbsWAwYMABlypTBwYMHlcX0zMzMULZsWTg5OSn9Bw0aBDMzM4wePRqGhoZYs2YNGjRooK/yiYiIKAfRa6gxMTFJ8e4lKysrrUtN73311Vf46quvsro0IiIiymVyxIaWRERERP8VQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpAkMNERERqQJDDREREakCQw0RERGpgt5Dza+//go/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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2af3cbff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>散点图看关系。两个量有没有关系，数字看不出来：一个量画横轴、一个量画纵轴，一组数据一个点，点往哪边斜，关系就往哪边走。拿一周天气试：最高温和最低温是一起涨的吗？</p>
+<p><strong>问题：</strong> 画散点图：横轴是 7 天的最高温，纵轴是当天的最低温；标题写「最高温和最低温」，两个轴分别写「最高温 (°C)」「最低温 (°C)」。画完看一眼：点往右上斜，还是乱成一团？</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bb1f13b8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：画散点看关系</span>
+<span class="c1"># 数据已备好：一周 7 天的最高温和最低温（模块 7 的项目里还会再见到这组天气）</span>
+<span class="n">highs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">]</span>
+<span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="c1"># 提示 1：散点是 plt.scatter(横轴, 纵轴)，横轴给 highs，纵轴给 lows</span>
+<span class="c1"># 提示 2：标题和两个轴的名字各写一行，最后 plt.show()</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b30bd8b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f5ec944">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">highs</span><span class="p">,</span> <span class="n">lows</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"最高温和最低温"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"最高温 (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"最低温 (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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X9W/f3917NhRZ86c0YULF2S323XmzJlK9xk7dqzCwsIkSUOHDtXw4cO1cePGStvPmTNHVqvVuWRkZLj9ewAAgIbBo1dsPv30U50/f16dO3eWJF24cEElJSXq3Lmzjh8/Ln9//yseIyIiQpmZmZVu9/HxkY+Pj9tqBgAADZdHr9gcP35cOTk5zuXxxx9XbGyscnJyKgw1OTk5Kisrc1mXnJysrl271lfJAACgAfP44OGq5OXlKSoqSitWrJB06bbS4MGDFR8fr/3792vGjBlKS0vTjBkzPFwpAABoCBpUsPHz83N5nYLZbFZQUJD8/PwkSUuXLtVtt92mJUuWaOTIkcrMzNTOnTvVpk0bT5UMAAAaEJPD4XB4uoj6ZLPZZLFYZLVaFRgY6OlyAABANVT397tBXbEBAACoDbcEmwsXLigvL6/cwF4AAID6dFXB5ujRo5o1a5Z69+6tZs2ayd/fXyEhIWratKnat2+vcePGadOmTWpkd7kAAICH1SjY7N69W2PGjNGAAQPk7++vp59+Wnv27NG5c+dkt9t19OhRrVq1SgMGDNA//vEP/c///I/eeustFRcX11X9AAAATjUaPLx48WK1a9dOd9xxR7Xeqn348GG9+eab+t///d9qTbZXHxg8DADAtae6v988FQUAABq8OnkqqqysTE8++aRyc3Mr3F5aWqoBAwZoz549NasWAADADWoUbFasWKENGzbI19e3wu1ms1l33nmnJkyY4JbiAAAAaqJGwWbz5s2aOHGifvGLX1TaZvLkyTp69KhOnTpV6+IAAABqokbBpri4WCaTqco2TZo0kZeXly5cuFCrwgAAAGqqRsHm5ptv1jvvvKPCwsJK27zzzjsKDAxU+/bta10cAABATdQo2MyYMUOFhYWKjY3V7t27XbZZrVa98MILmjZtmhYtWuTWIgEAAKqjSU0a+/v76+OPP9Yjjzyim266SQEBAWrbtq3y8/OVlZWl0NBQLVmyROPHj6+regEAACpVo2AjSVFRUXrvvff03Xff6dtvv9XRo0fVvHlzdezYUX369JGfn19d1AkAAHBFNQ42RUVFyszMVOfOnXX99dfXRU0AAABXpUbB5vTp0xo+fLhat24tk8mkDRs2XPEpKQAAgPpSo8HDGzZs0GOPPab3339fISEh+v777+uqLgAAgBqrUbDp0KGDPv74Yx04cECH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LTN8+HCVlZVpypQptf8mAAAA1VSjmYdvuukm2e12/epXv3Ku+/nVGJPJpNdff12JiYnKzMxsUFdrAACAsdXoqahevXpVa9K9Nm3a6IYbbtDatWuvujAAAICaqtEVm169emnbtm0uL5E8ffq0RowYUW6SPIfDoaysLJ0+fVqhoaHuqRYAAKAK1Q42WVlZCgwMVFZWlqRLweWyy//+03VFRUVau3Yt89gAAIB6U+1gs2nTJj3yyCMaM2aMpk+frp49e15xn1mzZtWqOAAAgJqo9hibyZMn6+DBgwoODtbgwYNlMplkMpnUtGnTKpePP/64LusHAABwqtHg4bZt2+r5559XRkaG5s6dK39/f/3tb3+T3W5XcXFxhcvlt4EDAADUtRoFm8uaNWumefPmKSkpSevWrdO7777r7roAAABqrEZPRf1ct27ddODAAXfVAgAAUCtXdcXmp/7whz8oNzdXu3bt0rlz55zrMzIyNHTo0NoeHgAAoNqqfcXm9OnTysnJcVn3y1/+UidOnFBpaalmzpypjIwMPfzww3r88ce1YMECtW7d2u0FAwAAVKbaweaVV17RqlWrdPHiRTVr1kznz5/XJ5984txuMpkUHx+v2bNna9u2bdq9e7eSkpLqpGgAAICK1GiMzfr167V161b169dPH330Ubntbdu21eLFi/Xb3/5Wffv2VXR0tNsKBQAAuJJaj7H5qX/84x+aMGGC1q9frxMnTmjfvn3uPDwAAECV3BpsmjZtqt27d+v222/XM888o9mzZ7vz8AAAAFVyS7D5/vvvNWnSJP3+979Xamqq/vjHP+r8+fO68847Xd4fBQAAUJdqNY/NZVOnTlV6erqio6OVlpamtm3b6tNPP1VoaKgmT54sb29vd5wGAACgSm65YrNt2zZ1795d3377rbp37659+/ZpzJgx+vbbbwk1AACg3tQo2GRlZSkvL09ZWVnKz8+vtJ2vr69yc3NrWxsAAECNVPtWVPPmzTVz5kxJ0v/93/9JkiZNmiTp0q2oH374QXfffbfzn3v37q2DcgEAACpnctRydG+fPn00depUtWjRwrnu4sWLuvvuu3XmzBkFBQXVukh3stlsslgsslqtCgwM9HQ5AACgGqr7+13rwcODBw/WqFGjZLFYXNYnJibq3LlzDS7YAAAA46r1FZtrDVdsAAC49lT399utE/QBAAB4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AACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACGQbABAACG0cTTBVxmt9vl4+NzxXY2m03FxcUu6ywWi5o0aTBfBQAAeIhHr9iUlZVp3rx5at++vfz9/dW9e3clJydXuc+oUaMUHBzssuzYsaOeKgYAAA2ZR4PN66+/rs2bN+ujjz5SQUGBfvOb32j06NEqLCysdJ/8/HytXLlSJSUlziUmJqYeqwYAAA2VR4PNlClTtHnzZnXt2lXNmjXTo48+qoyMDB08eLDSffLy8hQeHi6z2excAAAAJA8HG7PZLD8/P+fn1q1by8vLSyUlJZXuk5+fr+DgYNnt9vooEQAAXEMa1FNRe/bskZeXl7p27VrhdofDIavVqsmTJ6t169YKCgpSXFxclce02+2y2WwuCwAAMKYGFWxefPFFjRs3TgEBARVuN5lMWrNmjRITE5Wbm6t///vfevrppxUfH1/pMePi4mSxWJxLZGRkHVUPAAA8zeRwOByeLkKSNm3apDFjxmjfvn3q2LFjtfcbOXKkWrZsqeXLl1e43W63u9y2stlsioyMlNVqVWBgYK3rBgAAdc9ms8lisVzx97tBTP6SlpamCRMmaPHixTUKNZIUERGhzMzMSrf7+PhUa34cAABw7fP4rajs7GwNGzZMo0eP1gMPPFBl25ycHJWVlbmsS05OrnRMDgAAaFw8GmxOnTqlAQMGqFWrVnrsscd06NAhHTp0SEePHpV06dHuqKgorVixQpI0Z84cDR48WPHx8dq/f79mzJihtLQ0zZgxw5NfAwAANBAevRW1YMEC5eTkKCcnR3379nWu79mzpxISEmQ2mxUUFOR8JHzp0qVauHChlixZotTUVHXv3l07d+5UmzZtPPUVAABAA9JgBg/Xl+oOPgIAAA1HdX+/PT7GBgAAwF0INgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAAwDAINgAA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KenS05TvvfeeUlNTNWzYMPXo0UMvvfSSnn76aY0ZM0Zr165VcXGxJKl3794aOXKkByu/tjgcDv3973+XJP34449yOBx67rnndNNNN2ngwIHKzMzU+PHj1a9fP3Xq1EmJiYkqKyvTww8/7OHKrz3/+te/lJOTo6+//lpnz57Vc889p3bt2mnChAmeLo1gUxtNmzbVjh07FB8fr6ysLK1atUq33Xabp8syhPPnzys3N1dBQUF6+OGHlZubK+m/A4eDg4P15Zdfav369Tp//ry+/vpr/fKXv/Rkydcku93u7NvLf8vKzc11zgd0pe2ontLSUmc/TpkyRdKlfiwsLJQkmc1mZ/8WFBQ497sccFA9DofD2c933nmnpEv9fP78eUnSAw88oIEDB2r79u1KSUnRn//8Z9111108FXUV8vLylJubq969e0u61M/NmzevsG2HDh1033331VttJkdFj5gAAABcg5gkAQAAGAbBBgAAGAbBBgAAGAbBBgAAGAbBBgAAGAbBBkCDU1ZWxnu/AFwVHvcG4DbLli3Te++9V2Wb++67T+PHj6+yzR133KGRI0dWOc395fey9e3b96pq/amysrJav0nbHccAUHtM0AfAbVJSUjR8+HD9+c9/rnD7rFmznO+PkaRDhw5V+LLHgoICbd68WU8++WS5bVlZWZKk48ePa9q0aerVq5deffVVDRs2TBkZGS6v1SgtLdXFixddXpj6cxcvXlTfvn2VnJwss9msdevW6cMPP9Qtt9yiadOmubR7+umnlZiYqMzMTPXu3Vvz58/XTTfdpK+++korV67U8uXLr9hHAOoWwQaAWy1fvlxbt26tcNvBgwddZiDt2rWrM6jU1KBBg/T999/r73//u86dOyfp0qs4unbt6mxz5swZdejQocrjrFq1SjfffLPMZrP27Nmjt956S//617/0t7/9TfHx8Ro5cqQuXLigPn36yGQy6X//93/Vrl07bdq0SdOmTdOePXt08803649//KNOnjypVq1aXdX3AeAeBBsAbjVp0qQqr9hUxGazOafAr8xHH30kf39/l3Xe3t6aN2+e8/PIkSNdpse/0qsfysrKtHDhQr3//vuSLr3ItmvXrmrVqpV69uypzMxMSdLChQtltVp18OBB/eIXv5Ak/frXv9bs2bPl5eUlLy8v3XvvvfrnP/+pF154ocpzAqhbBBsAbrV06VJ99NFHFW5LSUlxvivpp4qLi5WUlKSLFy+W22a32+Xr6+sSUgoKCvT555+XC0Px8fE1umKzfft2tWjRwvm252HDhmn9+vXq16+fAgICtGbNGknSkiVL9MQTTzhDzWU/ve11//33q1evXgQbwMMINgDcZtGiRVq0aNFV7VtUVKT+/fuXW1/R01H/+c9/dNddd2ncuHFaunSpfHx8ruqcO3bs0PXXX+/83KRJE/2///f/XNrYbDZlZ2frxhtvrPJY7dq108WLF5WSkqLrrrvuquoBUHsEGwC19sknn+hPf/qTfvzxR7Vr107Spbf/mkymSt/4m5iY6AwALVu2VGlpabXP169fP3377beaPHmyli1bpr/85S8KDQ3VkCFDyrWtasxLSkqKoqKiqjzXiRMnJElhYWFXrCsqKopgA3gYwQZArQ0dOlTHjh1Ts2bNdOzYMUnS008/LV9f3wqfbHI4HDKZTJKkhx56SAkJCdU6z3333ec8XocOHfTFF184b1Ft2rSpxnWfPXtWMTExVba5HIyys7MVHR1dZdv27dvrzJkzNa4DgPsw6QIAt7Hb7erTp4/69OmjlStXSpIiIyNlsVjUvn17tW/fXi1atHAZXJydna3nn39eP/zwQ5XLfffdp9zcXJfzmUwmrVixQgkJCfLx8VFISIiaNGmikJAQNW3aVMHBwWrWrJlef/31Cus1mUy60lRezZs3V0hIiPbs2XPF789cNoDn8X8gALfx8fHRrl27tGvXLt1///2SpJ07d6pdu3Y6cOCADh06pNDQUN17773l9s3JydGtt95abpk8eXKl50tISNArr7wik8mk2NhY5eTk6H/+53+Uk5OjXr166ccff6xy/6CgIJd5dSozZcoUvfzyy7pw4YLL+stPTV127NgxBQUFXfF4AOoOt6IAuM3lKzaSlJGRoenTpysyMlKTJk3So48+Ki8vL/Xp00c9e/Yst29RUZFOnDjhvJUlSUeOHNGECRMqPFdJSYlmzZqlF198UU2aXN0fZZ07d9bhw4ev2O7xxx/XunXr1L9/f82bN0+tW7fWJ598oueee04HDx5U27ZtJV2aNLBz585XVQsA9yDYAKi1/Px87d+/X97e3oqPj1d6eroWLFigl19+WUOHDtXUqVPVoUMH2e12paSkVHqcrKws3Xrrrc7PFy5cqPTWzoIFCxQaGqrY2Fh99tlnV1V33759tW7duiu2CwwM1J49e/TEE0/oL3/5i/OK0CeffOIMNUePHlVgYOAVx+EAqFsEGwC1tn37dk2dOlW33HKLnn32WXXp0kUmk0lTp07Vd999p7vvvlsjRoxQTk6OunTpokceeUTTp093mRemSZMm6tu3r7Zs2VLhOQoLC50DjktKSvT666/rvffe09KlSzVnzhwVFhYqJCREeXl5CgkJUX5+vtq1a6fz58/LbDYrNDRUo0aNcjnmLbfcoosXL2rfvn3q0aNHld8xICBAS5YsqXT78uXLK5yjB0D94iWYAOrE5RDwww8/aPr06erUqZMkacuWLXrnnXf00ksvKSgoSFOnTtWdd96p2NjYCo9TXFysYcOGyeFw6Mknn1S/fv0kSVarVRaLpdZ1rly5Ujt37tQbb7xx1ccoKirSddddp+TkZIWGhta6JgBXj2ADoFErKirSoEGD9Nlnn8lsNl/VMXbu3Kl169Zd9eSEANyHYAMAAAyDx70BAIBhEGwAAIBhEGwAAIBhEGwAAIBhEGwAAIBhEGwAAIBhEGwAAIBhEGwAAIBhEGwAAIBh/H8KKKW82esOaAAAAABJRU5ErkJggg=="/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b99f24e9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>点从左下往右上走：最高温高的日子，最低温也跟着高。这就叫两个量有关系——散点图就是干这个的。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1c36e12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>最后一件：显示图片。图片存进电脑，就是一个数字方阵，一个数管一个点的亮度。下面这张是手写数字的照片，缩成了 8×8 个数。显微镜拍的细胞照片也是这样一个方阵，只是大得多；模块 9 就要拿这样的图训练电脑认数字，以后认细胞图是同一件事。</p>
+<p>显示图片用 <code>plt.imshow(方阵, cmap="gray")</code>：<code>cmap="gray"</code> 是灰度，数越小越黑、越大越白；不写它会变成假彩色，看亮度反而不方便。图四周的坐标轴没用，<code>plt.axis("off")</code> 关掉。</p>
+<p><strong>问题：</strong> 把备好的 8×8 方阵 <code>img</code> 显示出来：用灰度，关掉坐标轴。显示出来之后看清楚：它画的是哪个数字？</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=dde39513">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把数字方阵显示成图</span>
+<span class="c1"># 数据已备好：img 是 8×8 的数字方阵（load_digits 是把现成数据读进来的工具，模块 9 还会再见到）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<span class="n">digits</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">()</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">digits</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="c1"># 提示 1：显示图片就一行：plt.imshow(img, cmap="gray")</span>
+<span class="c1"># 提示 2：再写一行 plt.axis("off") 关掉坐标轴，最后一行 plt.show()</span>
+<span class="k">pass</span>   <span class="c1"># ← 把 pass 换成你的代码（可以写多行）</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abae51b5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>写完跑一下，再看这个写法：</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=de0985e3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"图里的数字是："</span><span class="p">,</span> <span class="n">digits</span><span class="o">.</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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"/>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>图里的数字是： 0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7daf1546">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8262,15 +8645,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=957057a2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=437fac80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 1：筛选 + 平均</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 1：筛选 + 平均</span>
 <span class="c1"># TODO 1：把 fast = planets 换成筛选结果：只留「公转周期_天」小于 100 的行</span>
 <span class="c1">#         （筛选句式照本讲前面 small 那一格的样子写）</span>
 <span class="c1"># TODO 2：打印 fast，并打印它的平均半径（半径那一列的 .mean()）</span>
@@ -8300,15 +8683,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26596b9d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=646407a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">fast</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">planets</span><span class="p">),</span> <span class="s2">"fast 还是整张表——筛选条件还没加上，看看 TODO 1"</span>
@@ -8340,7 +8723,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31d31b37">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe5feea3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8350,15 +8733,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=00cbff28">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8b363fb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 2：NumPy 数组统计</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 2：NumPy 数组统计</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">lows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">])</span>
 <span class="n">avg_low</span> <span class="o">=</span> <span class="mi">0</span>        <span class="c1"># ← 改成 lows 的平均值（数组的 .mean() 本讲用过）</span>
@@ -8384,15 +8767,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48830a68">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e422d8ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 2 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 2 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_low</span> <span class="o">-</span> <span class="mf">14.5714</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_low 现在是 </span><span class="si">{</span><span class="n">avg_low</span><span class="si">}</span><span class="s2">，应约为 14.57——检查是不是对 lows 求了平均"</span>
@@ -8423,7 +8806,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e6ee0d0f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9907e5c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8433,15 +8816,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a5b136f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f6f418d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 3：近邻行星</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 3：近邻行星</span>
 <span class="c1"># TODO 1：把 near = planets 换成筛选结果：只留「距离_光年」小于 50 的行</span>
 <span class="c1"># TODO 2：打印近邻有几颗（len），并打印它们的平均公转周期</span>
 <span class="n">near</span> <span class="o">=</span> <span class="n">planets</span>                <span class="c1"># ← 改这一行</span>
@@ -8471,15 +8854,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf9b1542">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=971bb271">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"near 现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span><span class="si">}</span><span class="s2"> 行，应是 4 行——检查筛选条件是不是 距离_光年 &lt; 50"</span>
@@ -8510,7 +8893,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aba60b3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9b673a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8520,15 +8903,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb11d1b8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e22f0de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 4：加一列周期_年</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 4：加一列周期_年</span>
 <span class="c1"># TODO 1：给 planets 加一列「周期_年」= 公转周期_天 / 365（加列的句式照本讲前面「是近邻」那一格）</span>
 <span class="c1"># TODO 2：打印 planets 的「名字」和「周期_年」两列（打印多列的样子：planets[["名字", "周期_年"]]）</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="p">)</span>
@@ -8557,15 +8940,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7edd7766">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dc80ef0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="s1">'周期_年'</span> <span class="ow">in</span> <span class="n">planets</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"还没有「周期_年」这一列——先完成 TODO 1"</span>
@@ -8596,7 +8979,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6321a68">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=435b47a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8606,15 +8989,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df80c81c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=63585042">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 5：气温换华氏</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 5：气温换华氏</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">highs_c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">])</span>
 <span class="n">highs_f</span> <span class="o">=</span> <span class="n">highs_c</span>             <span class="c1"># ← 改成整排换算的算式</span>
@@ -8641,15 +9024,15 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eba4e27d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75906807">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_f</span> <span class="o">-</span> <span class="mf">52.83</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_f 现在是 </span><span class="si">{</span><span class="n">avg_f</span><span class="si">}</span><span class="s2">，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均"</span>
@@ -8679,7 +9062,156 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21f70a2b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02ff849c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>练习 6：画一周最低温。</strong> 数据还是练习 2 的 <code>[14, 15, 12, 16, 13, 15, 17]</code>：画成折线图，再算出平均最低温。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f6450756">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 6：画一周最低温的折线图</span>
+<span class="c1"># TODO 1：把 lows 画成折线图：横轴是 1 到 7（第几天），纵轴是 lows，点上标 marker="o"</span>
+<span class="c1">#         标题写「一周最低温」，最后 plt.show()</span>
+<span class="c1"># TODO 2：算平均最低温，存进 avg_low 并打印（检验：约 14.57）</span>
+<span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>
+<span class="n">avg_low</span> <span class="o">=</span> <span class="mi">0</span>          <span class="c1"># ← 改这一行</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=065d1b69">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对</span>
+<span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
+<span class="c1"># （图画没画对，自检看不出来——画完对照参考答案检查）</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">avg_low</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low"</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_low</span> <span class="o">-</span> <span class="mf">14.57</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"平均最低温是 </span><span class="si">{</span><span class="n">avg_low</span><span class="si">}</span><span class="s2">，应约为 14.57——检查 lows 的数据有没有抄错"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：平均最低温算对了！图再对照一下参考答案。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 6 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>❌ 还差一点： avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2b2e793">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>练习 7（挑战）：认一认这张图。</strong> 下面备好了一个 8×8 的数字方阵 <code>mystery</code>，是某个手写数字的照片。把它显示出来，看它像哪个数字。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f67c104c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 7：把 mystery 显示出来，认它像哪个数字</span>
+<span class="c1"># 数据已备好：mystery 是 8×8 的数字方阵，数越大越白</span>
+<span class="n">mystery</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
+<span class="p">])</span>
+<span class="c1"># TODO 1：用 plt.imshow(mystery, cmap="gray") 显示它，再 plt.axis("off")，最后 plt.show()</span>
+<span class="c1"># TODO 2：看清楚之后，把你认出的数字存进 guess（比如你觉得是 3，就写 guess = 3）</span>
+<span class="n">guess</span> <span class="o">=</span> <span class="kc">None</span>         <span class="c1"># ← 改这一行</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f601859e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 7 后运行这一格，它会帮你检查对不对</span>
+<span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
+<span class="c1"># （图画没画出来，自检看不出来——没看到图就先检查 TODO 1）</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">guess</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess"</span>
+    <span class="k">assert</span> <span class="nb">int</span><span class="p">(</span><span class="n">guess</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"你认的是 </span><span class="si">{</span><span class="n">guess</span><span class="si">}</span><span class="s2">，再看一眼那张图：上头一个尖、底下一条横——是哪个数字？"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：认对了，它就是 1！"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 7 那一格，再回来运行自检。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点：guess 里存数字本身，比如 guess = 1，不要带引号。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 7 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>❌ 还差一点： guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=284cbd51">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8689,12 +9221,13 @@ Name: 距离_光年, dtype: float64
 <li><code>KeyError: '列名'</code>：列名拼错或多带空格。先 <code>print(planets.columns)</code> 看真名。</li>
 <li>筛选多条件没加括号：每个条件加括号，连接用 <code>&amp;</code> 不用 <code>and</code>：<code>(df["a"] &gt; 1) &amp; (df["b"] &lt; 5)</code>。</li>
 <li><code>import</code> 报错：固定写法 <code>import numpy as np</code>、<code>import pandas as pd</code>，别打错。</li>
+<li>图里的中文变方框：中文字体没设上。先跑一遍折线图参考写法开头那两行 <code>plt.rcParams</code>，再画图。</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb9c5fc3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad8c59ed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8706,7 +9239,8 @@ Name: 距离_光年, dtype: float64
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我能用字典建 DataFrame 并查看</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会筛选行、排序、加新列</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我见过 groupby 的句式</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>五个练习做完了</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会画折线图、柱状图、散点图，还会用 imshow 把一张图显示出来</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>七个练习做完了</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）我跑了自检格</li>
 </ul>
 <p>最后一讲：模块 7，小项目。</p>
@@ -8714,7 +9248,7 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43626763">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51b05cd7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8750,6 +9284,22 @@ Name: 距离_光年, dtype: float64
 <div class="highlight"><pre><span></span><span class="n">highs_f</span> <span class="o">=</span> <span class="n">highs_c</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span>
 <span class="n">avg_f</span> <span class="o">=</span> <span class="n">highs_f</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>                  <span class="c1"># 约 52.83</span>
 </pre></div>
+<p><strong>练习 6</strong>：</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">lows</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"一周最低温"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">avg_low</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">lows</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"平均最低温："</span><span class="p">,</span> <span class="n">avg_low</span><span class="p">)</span>          <span class="c1"># 约 14.57</span>
+</pre></div>
+<p><strong>练习 7</strong>：</p>
+<div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">mystery</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">guess</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+<p>方阵里数大的地方亮出来，连起来就是一个 1：上头一个尖，底下一条横。</p>
 </details>
 </div>
 </div>

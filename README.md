@@ -56,7 +56,7 @@
 | 模块 3 | `module3_lists_and_dicts.ipynb` | 列表与字典 | 索引与切片、列表统计、insert/remove/pop、排序、字典、"列表装字典"、元组与集合 |
 | 模块 4 | `module4_functions.ipynb` | 函数 | def、参数与默认值、return 与 print 的区别 |
 | 模块 5 | `module5_strings_and_files.ipynb` | 字符串与文件概念 | 字符串方法、split/join、文件与 CSV 的概念、模拟解析 CSV |
-| 模块 6 | `module6_numpy_pandas.ipynb` | NumPy 与 Pandas 入门 | 数组整体运算、DataFrame、筛选/排序/分组前奏 |
+| 模块 6 | `module6_numpy_pandas.ipynb` | NumPy 与 Pandas 入门 | 数组整体运算、DataFrame、筛选/排序/分组前奏、matplotlib 画图（折线/柱状/散点/显示图片） |
 | 模块 7 | `module7_mini_project.ipynb` | 小项目 | 走完一次完整数据探索：问题→数据→统计→图→结论 |
 
 ## 讲义和速查表
