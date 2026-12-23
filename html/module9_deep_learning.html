@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>module9_deep_learning</title>
-<style type="text/css">
+<title>module9_deep_learning</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -8203,7 +8201,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03687cfe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=396c921a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8213,7 +8211,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=01e65cea">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9a9473b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8246,7 +8244,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30f98103">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=764ee6b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8284,6 +8282,293 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d2cf54f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%E6%9C%80%E5%90%8E%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E5%88%86%E6%95%B0%E6%98%AF%E6%80%8E%E4%B9%88%E8%80%83%E5%87%BA%E6%9D%A5%E7%9A%84">最后一件事：分数是怎么考出来的<a class="anchor-link" href="#%E6%9C%80%E5%90%8E%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E5%88%86%E6%95%B0%E6%98%AF%E6%80%8E%E4%B9%88%E8%80%83%E5%87%BA%E6%9D%A5%E7%9A%84">¶</a></h2><p>先把数据动个手脚。一张原图，当成一个干细胞克隆；把它复制变形几次，当成同一个克隆拍的好几张照片。</p>
+<p><strong>问题：</strong> 同一批照片、同一个模型，换两种拆法各考一次——随机拆一次，按原图拆一次——看两个准确率差多少。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=66e2d1dc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 工具箱代码：把 150 张原图各复制成 10 张"照片"</span>
+<span class="c1"># 复制的办法：整张图挪一格，再撒一点噪点——像同一个克隆换了个位置又拍一张</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">big_X</span><span class="p">,</span> <span class="n">big_y</span><span class="p">,</span> <span class="n">groups</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">150</span><span class="p">):</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">digits</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">big_X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">/</span> <span class="mf">16.0</span><span class="p">)</span>
+        <span class="n">big_y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>          <span class="c1"># 记住每张照片是哪张原图的"家人"</span>
+<span class="n">big_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">big_X</span><span class="p">)</span>
+<span class="n">big_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">big_y</span><span class="p">)</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"原图 150 张，复制后一共"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">big_X</span><span class="p">),</span> <span class="s2">"张"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>原图 150 张，复制后一共 1500 张
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=21fb7c6b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 看一眼"一家人"：第 1 张原图和它的两张复制品</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">big_X</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"original"</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"copy </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"三张是同一个数字："</span><span class="p">,</span> <span class="n">big_y</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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YmLUunVrFRcX13istrGTtXLlSl1//fXVSlNVVZU2bNhwyo+FpiE6OlqJiYknfA/VZ/38+OOP1b52zqm4uLjGdmPGjFFkZKSysrKUnZ2tI0eOaPTo0fV9OkC9Nea1UFlZqdtuu03z58/XtGnTdP/995v2w/9QnGoxYsQI5eXlqbCwMDRWWVmp6dOnq1WrVho4cGC9cjMyMrR48WL99NNPobGysjLNnDnzpOd8vHPPPbfG7Qfee+897d2795QfC03HqFGj9Pnnn2vFihXVxsvLy0Ofiuu6ft56661qX8+bN087duzQiBEjqo23bdtWN910k7Kzs5WVlaXExEQNGjToFD47wK4xrgXnnEaPHq2cnBy9+uqrevDBB+vylPH/+FFdLSZPnqxVq1apb9++mjBhguLj4zV79uzQn2s466yz6pX73HPPafny5brqqqv00EMPKTY2VnPnztXw4cNVUFBgOnNlNXHiRI0bN0733HOPrrrqKuXn52vDhg0aMmSI1q5de8qOg6bliSeeUEFBga677jqNGzdOKSkp2r59u3JycpSVlaXevXvXef2kpKTopptu0tChQ1VcXKxXXnlFw4YNq/V6jfvuu09z5szRnj17NGnSJEVGRprmvWjRIh06dCh0fd/GjRsVDAYlSVdffbXpx+3A3zXGtfD444/r3Xff1cCBA3XeeeeF1sAxQ4YMqfVyElRHcapFixYt9NVXX2nmzJlauXKlioqKlJaWpuzs7GqnTLt06aL09HSdeeaZNTJq+5MpcXFxWrt2rbKysvTtt98qISFB06dP13fffSdJ1batbf9/Ol5cXJzS09N13nnnhcbGjh2r5ORkzZ8/X5999pkuv/xyvfDCC8rMzKz2TYI/7YK6aN68uT7++GMtXrxYS5Ys0bJly9SpUyfNnTtXnTt3lmRfP8fceeedSklJ0Zw5c3TkyBFlZWXp1ltvrfWDRFpamjp16qQff/xRI0eONM/7o48+Ct0oNj09XZI0e/ZsSVLXrl0pTqizxrgWoqKiarz//65///4UJ4MI57hVaLhNnjxZTz75pPbt26e4uLhwTwc4LV566SU98sgj2rNnj+Lj4037/PHHH2rTpo169+6tvLw8zzMETg/WQuPCNU6n2fHXGJWUlOjNN99UWloapQn4Fx9++KFKS0s1bty4cE8FCCvWQvjwo7rT7Prrr1efPn10ySWXaM+ePcrOzlZJSYlee+21cE8NaLC+/vprFRYW6umnn1avXr108803h3tKQFiwFsKPM06n2fLly9W5c2etXr1ahYWFGj16tNavX69u3bqFe2rAaXWiawSPt3r1an366acaOXKkFi1apGbN+K8L/x2shcaFa5wAAACMqKoAAABGFCcAAAAjihMAAICR+bfqTuVdrU+XjIwMb9lTp071krts2TIvudLRu8b6cODAAS+5Pp3MpX0+10JUVJSX3LvuustLriSNHz/eS+7GjRu95Eqq080z66KiosJLriT9+eefXnJPZi34vHFoZWWll9zDhw97yZWO3pTSh2nTpnnJleTt75feeeedXnKl8K8FzjgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMKI4AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAKBDuCfg0depUb9kdO3b0ktuyZUsvuZK0f/9+L7kjRozwkitJubm53rIbotLSUi+5vv7tJWnnzp2NKleSDhw44C27KQkE/H0L2bt3r7dsX84999xwT6HOIiIivOQ2b97cS25DwBknAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMAqEewKS1KNHDy+5HTt29JIrScnJyV5yi4uLveRK0tKlS73k+vr3k6Tc3Fxv2Q3RGWec4SU3MzPTS64kxcXFecl1znnJlaTS0lIvuSNHjvSSK0kLFizwll1fu3btCvcUGpRnnnnGS26HDh285ErS1q1bveT+8MMPXnIladKkSd6yLTjjBAAAYERxAgAAMKI4AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwBoov76669wTwFodALhnoAktWzZ0kvuunXrvORKUnFxsbdsX3y+Hk1JRESEt+zk5GQvuVFRUV5yJen888/3krtz504vuZIUDAa95Hbr1s1LriTNmjXLW3ZDFB8f7yW3TZs2XnIlqUWLFl5yO3fu7CVXknbv3u0lNzc310uuJLVq1cpbtgVnnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMKI4AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMAoEO4JSFLLli295C5btsxLbmPl63U+cOCAl9yGqnnz5t6y27dv7yW3uLjYS64k/frrr96yffE157Zt23rJbYr27t3rJbdnz55eciVp+/btXnK3bNniJdenDRs2eMs+fPiwt2wLzjgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMKI4AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAJqotm3bhnsKQIMQHx9v3jbgcR5mBw4c8JLbo0cPL7k+tWzZ0lu2r9cjNzfXS25DdfbZZ3vLTkpK8pK7YsUKL7mSFBkZ6SW3srLSS64kJSYmesktKSnxkis1vZITFRXlJXfv3r1eciVp0aJF3rJ9iYiI8JIbCPirF3UpOT5wxgkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMKI4AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMAuGegCQVFxd7ye3Ro4eXXEnKyMhoVLk+Pf/88+GewmlVVVXlLfunn37ykjtw4EAvuZJUWVnpJbddu3ZeciXpnHPO8ZJbUFDgJVeS9u3b5y27vqKjo71lHz582EtuUlKSl1xJSk1N9ZIbGxvrJVeS4uPjveSmpaV5yZWkefPmecu24IwTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgBHFCQAAwIjiBAAAYERxAgAAMKI4AQAAGFGcAKCJcs6FewpAg/Dss8+at41wxpUTERFR7wmFy5gxY7xlP/bYY15y161b5yVXkkaMGOEtu7E5mW8YMTExp3Am1UVHR3vJLSoq8pIrSePGjfOSO3ToUC+5kjRkyBAvue3atfOSK0mBQMBLbnl5eb33bdbM32dvX6Wuffv2XnIlKS8vz0vuqFGjvORK0r333uslt02bNl5yJalfv35ecq3vOc44AQAAGFGcAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACMKE4AAABGFCcAAAAjihMAAIARxQkAAMCI4gQAAGBEcQIAADCiOAEAABhRnAAAAIwoTgAAAEYUJwAAACOKEwAAgFGEc86FexIAAACNAWecAAAAjChOAAAARhQnAAAAI4oTAACAEcUJAADAiOIEAABgRHECAAAwojgBAAAYUZwAAACM/g8lIM7TFxZmRQAAAABJRU5ErkJggg=="/>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>三张是同一个数字： 0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a49dc74">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 工具箱代码：考法 A——所有照片混在一起，随机拆</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupShuffleSplit</span>
+
+<span class="n">Xa_train</span><span class="p">,</span> <span class="n">Xa_test</span><span class="p">,</span> <span class="n">ya_train</span><span class="p">,</span> <span class="n">ya_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">big_X</span><span class="p">,</span> <span class="n">big_y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netA</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netA</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xa_train</span><span class="p">,</span> <span class="n">ya_train</span><span class="p">)</span>
+<span class="n">accA</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">ya_test</span><span class="p">,</span> <span class="n">netA</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xa_test</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"考法 A（随机拆）准确率："</span><span class="p">,</span> <span class="n">accA</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>考法 A（随机拆）准确率： 0.9306666666666666
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ef3363b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 工具箱代码：考法 B——按原图拆，同一张原图的照片不许跨界</span>
+<span class="n">gss</span> <span class="o">=</span> <span class="n">GroupShuffleSplit</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">gss</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">big_X</span><span class="p">,</span> <span class="n">big_y</span><span class="p">,</span> <span class="n">groups</span><span class="p">))</span>
+<span class="n">netB</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netB</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">big_X</span><span class="p">[</span><span class="n">train_idx</span><span class="p">],</span> <span class="n">big_y</span><span class="p">[</span><span class="n">train_idx</span><span class="p">])</span>
+<span class="n">accB</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">big_y</span><span class="p">[</span><span class="n">test_idx</span><span class="p">],</span> <span class="n">netB</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">big_X</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]))</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="n">accA</span> <span class="o">-</span> <span class="n">accB</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"考法 B（按原图拆）准确率："</span><span class="p">,</span> <span class="n">accB</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"两个分数差了："</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>考法 B（按原图拆）准确率： 0.8026315789473685
+两个分数差了： 0.128
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2139b9c0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>差出来的这一截，是泄漏的水分。随机拆的时候，考题的"家人"就坐在训练集里，模型不是认出了数字，是认出了熟脸。</p>
+<p>干细胞论文里第一翻车点就是这个：同一个克隆的照片拆到两边，分数再高也是假的。以后看任何分数，先问一句：这是怎么拆的？一个光秃秃的 99%，什么都不说明。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7992e7a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>练习 4：</strong> 把每张原图复制的份数改小，看水分跟着变不变。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30bf1a11">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 4：改复制的份数</span>
+<span class="c1"># 把 copies 改成 4，再运行整格：重新复制、两种考法各跑一遍（要等几秒）</span>
+<span class="c1"># 先猜：份数变少，"家人"变少，差距会变大还是变小？猜完再跑</span>
+<span class="c1"># 提示 1：重点看考法 A 掉了多少</span>
+<span class="c1"># 提示 2：差距 = A − B，和上面那次的差比一比</span>
+<span class="n">copies</span> <span class="o">=</span> <span class="mi">10</span>          <span class="c1"># ← 改成 4</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s_X</span><span class="p">,</span> <span class="n">s_y</span><span class="p">,</span> <span class="n">s_groups</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">150</span><span class="p">):</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">digits</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">copies</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">s_X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">/</span> <span class="mf">16.0</span><span class="p">)</span>
+        <span class="n">s_y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">s_groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="n">s_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s_X</span><span class="p">)</span>
+<span class="n">s_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s_y</span><span class="p">)</span>
+<span class="n">s_groups</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s_groups</span><span class="p">)</span>
+<span class="n">Xa_train</span><span class="p">,</span> <span class="n">Xa_test</span><span class="p">,</span> <span class="n">ya_train</span><span class="p">,</span> <span class="n">ya_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">s_X</span><span class="p">,</span> <span class="n">s_y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netA2</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netA2</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xa_train</span><span class="p">,</span> <span class="n">ya_train</span><span class="p">)</span>
+<span class="n">accA4</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">ya_test</span><span class="p">,</span> <span class="n">netA2</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xa_test</span><span class="p">))</span>
+<span class="n">train_idx</span><span class="p">,</span> <span class="n">test_idx</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">gss</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">s_X</span><span class="p">,</span> <span class="n">s_y</span><span class="p">,</span> <span class="n">s_groups</span><span class="p">))</span>
+<span class="n">netB2</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">netB2</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">s_X</span><span class="p">[</span><span class="n">train_idx</span><span class="p">],</span> <span class="n">s_y</span><span class="p">[</span><span class="n">train_idx</span><span class="p">])</span>
+<span class="n">accB4</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">s_y</span><span class="p">[</span><span class="n">test_idx</span><span class="p">],</span> <span class="n">netB2</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">s_X</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]))</span>
+<span class="n">gap4</span> <span class="o">=</span> <span class="n">accA4</span> <span class="o">-</span> <span class="n">accB4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"份数"</span><span class="p">,</span> <span class="n">copies</span><span class="p">,</span> <span class="s2">"：考法 A 准确率"</span><span class="p">,</span> <span class="n">accA4</span><span class="p">,</span> <span class="s2">"，考法 B 准确率"</span><span class="p">,</span> <span class="n">accB4</span><span class="p">,</span> <span class="s2">"，差距"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>份数 10 ：考法 A 准确率 0.9306666666666666 ，考法 B 准确率 0.8026315789473685 ，差距 0.128
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e4bce87a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">copies</span> <span class="o">==</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">gap4</span> <span class="o">&lt;</span> <span class="n">gap</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：份数改成 </span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">，差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"份数越少，能泄漏的'家人'越少，水分越小。"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ 还差一点：这次差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，没有比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。检查 copies 是不是改成了 4。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>⏳ 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b049e2bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8296,6 +8581,7 @@ a.anchor-link {
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 1 我改了神经元个数，看到了新的准确率</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 2 我挑过一张图，亲眼对过答案</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 3 我试了两层网络，看到了新的准确率</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 4 我改过复制的份数，看到两种考法的差距变小</li>
 </ul>
 <p>五天的内容到这里。先是让电脑算数、做判断、重复做事，再是把数据交给模型，让它自己找规律。顺序别弄反：前面几天的基本功，就是为了今天看得懂模型在干什么。</p>
 </div>
@@ -8313,6 +8599,7 @@ a.anchor-link {
 <p>练习 1 没有唯一答案。老师实测过一组数：神经元 8 个时准确率约 0.96，32 个时约 0.98，100 个时约 0.98，没有再涨，训练时间反而变长——这就是“不是越多越好”的意思。你跑出来的数会和这组略有不同，正常。</p>
 <p>练习 2 没有标准答案。挑到的图如果写得正，模型基本能猜对；写得潦草的，它可能猜错，你的判断是对的、它错了，这很正常。</p>
 <p>练习 3 没有唯一答案。老师实测：两层 (32, 16) 的准确率和一层 32 个的基本一样（都在 0.98 上下），训练还更慢一点。层数是拿来对付更难的问题的，这份数据用不上。</p>
+<p>练习 4 没有唯一答案。老师实测：份数 10 时考法 A 约 0.93、考法 B 约 0.80，差 0.13；份数改成 4，考法 A 约 0.77、考法 B 约 0.78，差距基本没了。份数变少，数据总量也变少，两个分数都会掉，但 A 掉得多得多——A 多掉的那一截，就是原来泄漏的水分。你跑出来的数会略有不同，看趋势就行。</p>
 </details>
 </div>
 </div>

@@ -46,7 +46,7 @@
 4. 练习完成情况：（「自己试试」做了几道、哪道没做出来、自检格是 ✅ 还是 ❌）
 ```
 
-## 8 讲目录
+## 课程目录
 
 | 讲 | 笔记本文件 | 主题 | 内容 |
 |---|---|---|---|
@@ -58,6 +58,10 @@
 | 模块 5 | `module5_strings_and_files.ipynb` | 字符串与文件概念 | 字符串方法、split/join、文件与 CSV 的概念、模拟解析 CSV |
 | 模块 6 | `module6_numpy_pandas.ipynb` | NumPy 与 Pandas 入门 | 数组整体运算、DataFrame、筛选/排序/分组前奏、matplotlib 画图（折线/柱状/散点/显示图片） |
 | 模块 7 | `module7_mini_project.ipynb` | 小项目 | 走完一次完整数据探索：问题→数据→统计→图→结论 |
+| 模块 8 | `module8_machine_learning.ipynb` | 机器学习：鸢尾花决策树 | 训练集与测试集分开、决策树、准确率、改 max_depth 看变化（演示讲） |
+| 模块 9 | `module9_deep_learning.ipynb` | 深度学习：手写数字 | 神经网络（MLP）、隐藏层、看模型认错的图、两种考法：随机拆分与按组拆分（演示讲） |
+
+模块 8、9 是演示讲，由老师带着做，不用自己从头写，不算在前面的 8 讲里。先把 8 讲学完，这两讲上课时跟着老师跑一遍就行。
 
 ## 讲义和速查表
 
@@ -102,6 +106,8 @@ python-tutorial/
 ├── README.md                       学员先看这个
 ├── module0_hello_python.ipynb      模块 0 到 7 的笔记本（Colab / Jupyter 都能打开）
 ├── ... module7_mini_project.ipynb
+├── module8_machine_learning.ipynb  模块 8、9 的演示讲笔记本（老师带着做）
+├── module9_deep_learning.ipynb
 ├── handouts/                       每讲的讲义 PDF 和同名 .md 源文件，另有一页速查表
 ├── html/                           已运行版 HTML，在线阅读用
 ├── make_pdfs.py                    由笔记本重新生成讲义（老师维护用）

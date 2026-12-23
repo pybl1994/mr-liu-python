@@ -161,6 +161,125 @@ except NameError:
     print("⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。")
 ```
 
+## 最后一件事：分数是怎么考出来的
+
+先把数据动个手脚。一张原图，当成一个干细胞克隆；把它复制变形几次，当成同一个克隆拍的好几张照片。
+
+**问题：** 同一批照片、同一个模型，换两种拆法各考一次——随机拆一次，按原图拆一次——看两个准确率差多少。
+
+```python
+# 工具箱代码：把 150 张原图各复制成 10 张"照片"
+# 复制的办法：整张图挪一格，再撒一点噪点——像同一个克隆换了个位置又拍一张
+rng = np.random.default_rng(0)
+big_X, big_y, groups = [], [], []
+for i in range(150):
+    img = digits.images[i].astype(float)
+    for c in range(10):
+        if c == 0:
+            t = img.copy()
+        else:
+            t = np.roll(np.roll(img, int(rng.integers(-1, 2)), axis=0), int(rng.integers(-1, 2)), axis=1)
+            t = t + rng.normal(0, 0.8, t.shape)
+        big_X.append(np.clip(t, 0, 16).ravel() / 16.0)
+        big_y.append(y[i])
+        groups.append(i)          # 记住每张照片是哪张原图的"家人"
+big_X = np.array(big_X)
+big_y = np.array(big_y)
+groups = np.array(groups)
+print("原图 150 张，复制后一共", len(big_X), "张")
+```
+
+```python
+# 看一眼"一家人"：第 1 张原图和它的两张复制品
+plt.figure(figsize=(6, 2.2))
+for j, k in enumerate([0, 1, 2]):
+    plt.subplot(1, 3, j + 1)
+    plt.imshow(big_X[k].reshape(8, 8), cmap="gray")
+    plt.title("original" if k == 0 else f"copy {k}")
+    plt.axis("off")
+plt.tight_layout()
+plt.show()
+print("三张是同一个数字：", big_y[0])
+```
+
+```python
+# 工具箱代码：考法 A——所有照片混在一起，随机拆
+from sklearn.model_selection import GroupShuffleSplit
+
+Xa_train, Xa_test, ya_train, ya_test = train_test_split(big_X, big_y, test_size=0.25, random_state=1)
+netA = MLPClassifier(hidden_layer_sizes=(32,), max_iter=300, random_state=1)
+netA.fit(Xa_train, ya_train)
+accA = accuracy_score(ya_test, netA.predict(Xa_test))
+print("考法 A（随机拆）准确率：", accA)
+```
+
+```python
+# 工具箱代码：考法 B——按原图拆，同一张原图的照片不许跨界
+gss = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=1)
+train_idx, test_idx = next(gss.split(big_X, big_y, groups))
+netB = MLPClassifier(hidden_layer_sizes=(32,), max_iter=300, random_state=1)
+netB.fit(big_X[train_idx], big_y[train_idx])
+accB = accuracy_score(big_y[test_idx], netB.predict(big_X[test_idx]))
+gap = accA - accB
+print("考法 B（按原图拆）准确率：", accB)
+print("两个分数差了：", round(gap, 3))
+```
+
+差出来的这一截，是泄漏的水分。随机拆的时候，考题的"家人"就坐在训练集里，模型不是认出了数字，是认出了熟脸。
+
+干细胞论文里第一翻车点就是这个：同一个克隆的照片拆到两边，分数再高也是假的。以后看任何分数，先问一句：这是怎么拆的？一个光秃秃的 99%，什么都不说明。
+
+**练习 4：** 把每张原图复制的份数改小，看水分跟着变不变。
+
+```python
+# ✏️ 练习 4：改复制的份数
+# 把 copies 改成 4，再运行整格：重新复制、两种考法各跑一遍（要等几秒）
+# 先猜：份数变少，"家人"变少，差距会变大还是变小？猜完再跑
+# 提示 1：重点看考法 A 掉了多少
+# 提示 2：差距 = A − B，和上面那次的差比一比
+copies = 10          # ← 改成 4
+rng = np.random.default_rng(0)
+s_X, s_y, s_groups = [], [], []
+for i in range(150):
+    img = digits.images[i].astype(float)
+    for c in range(copies):
+        if c == 0:
+            t = img.copy()
+        else:
+            t = np.roll(np.roll(img, int(rng.integers(-1, 2)), axis=0), int(rng.integers(-1, 2)), axis=1)
+            t = t + rng.normal(0, 0.8, t.shape)
+        s_X.append(np.clip(t, 0, 16).ravel() / 16.0)
+        s_y.append(y[i])
+        s_groups.append(i)
+s_X = np.array(s_X)
+s_y = np.array(s_y)
+s_groups = np.array(s_groups)
+Xa_train, Xa_test, ya_train, ya_test = train_test_split(s_X, s_y, test_size=0.25, random_state=1)
+netA2 = MLPClassifier(hidden_layer_sizes=(32,), max_iter=300, random_state=1)
+netA2.fit(Xa_train, ya_train)
+accA4 = accuracy_score(ya_test, netA2.predict(Xa_test))
+train_idx, test_idx = next(gss.split(s_X, s_y, s_groups))
+netB2 = MLPClassifier(hidden_layer_sizes=(32,), max_iter=300, random_state=1)
+netB2.fit(s_X[train_idx], s_y[train_idx])
+accB4 = accuracy_score(s_y[test_idx], netB2.predict(s_X[test_idx]))
+gap4 = accA4 - accB4
+print("份数", copies, "：考法 A 准确率", accA4, "，考法 B 准确率", accB4, "，差距", round(gap4, 3))
+```
+
+```python
+# 🧪 自检（选做）：做完练习 4 后运行这一格
+try:
+    if copies == 10:
+        print("⏳ 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。")
+    elif gap4 < gap:
+        print(f"✅ 自检通过：份数改成 {copies}，差距是 {round(gap4, 3)}，比份数 10 时的 {round(gap, 3)} 小。")
+        print("份数越少，能泄漏的'家人'越少，水分越小。")
+    else:
+        print(f"❌ 还差一点：这次差距是 {round(gap4, 3)}，没有比份数 10 时的 {round(gap, 3)} 小。检查 copies 是不是改成了 4。")
+except NameError:
+    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+```
+
 ## 自查清单
 
 - [ ] 我运行过每一格，知道哪几格是工具箱代码
@@ -168,6 +287,7 @@ except NameError:
 - [ ] 练习 1 我改了神经元个数，看到了新的准确率
 - [ ] 练习 2 我挑过一张图，亲眼对过答案
 - [ ] 练习 3 我试了两层网络，看到了新的准确率
+- [ ] 练习 4 我改过复制的份数，看到两种考法的差距变小
 
 五天的内容到这里。先是让电脑算数、做判断、重复做事，再是把数据交给模型，让它自己找规律。顺序别弄反：前面几天的基本功，就是为了今天看得懂模型在干什么。
 
@@ -181,5 +301,7 @@ except NameError:
 练习 2 没有标准答案。挑到的图如果写得正，模型基本能猜对；写得潦草的，它可能猜错，你的判断是对的、它错了，这很正常。
 
 练习 3 没有唯一答案。老师实测：两层 (32, 16) 的准确率和一层 32 个的基本一样（都在 0.98 上下），训练还更慢一点。层数是拿来对付更难的问题的，这份数据用不上。
+
+练习 4 没有唯一答案。老师实测：份数 10 时考法 A 约 0.93、考法 B 约 0.80，差 0.13；份数改成 4，考法 A 约 0.77、考法 B 约 0.78，差距基本没了。份数变少，数据总量也变少，两个分数都会掉，但 A 掉得多得多——A 多掉的那一截，就是原来泄漏的水分。你跑出来的数会略有不同，看趋势就行。
 
 </details>
