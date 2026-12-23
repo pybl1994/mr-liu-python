@@ -147,6 +147,89 @@ except Exception:
     print("⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
 
+**练习 3：切片三连。** 拿 `"astronomy"` 练：取出前 3 个字母、最后 2 个字母、去掉头尾剩下的中间段，分别存进变量再打印。
+
+```python
+# ✏️ 练习 3：切片三连
+word = "astronomy"
+first3 = ""                   # ← 改成切片：前 3 个字母
+last2 = ""                    # ← 改成切片：最后 2 个字母
+mid = ""                      # ← 改成切片：去掉第一个和最后一个
+print(first3, last2, mid)
+# 检验：应得到 ast my stronom
+```
+
+```python
+# 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert first3 == 'ast', f"first3 现在是 '{first3}'，应是 'ast'——前 3 个字母是 word[:3]"
+    assert last2 == 'my', f"last2 现在是 '{last2}'，应是 'my'——最后 2 个字母是 word[-2:]"
+    assert mid == 'stronom', f"mid 现在是 '{mid}'，应是 'stronom'——去掉头尾是 word[1:-1]"
+    print("✅ 自检通过：三段都切对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 4：把词倒过来。** 切片还有第三个位置是步长，负数就是倒着走：`word[::-1]` 把整个字符串倒序。用它把 `"Python"` 倒过来存进变量。
+
+```python
+# ✏️ 练习 4：倒着写
+word = "Python"
+backwards = ""                # ← 改成 word 的倒序切片
+print(backwards)
+# 检验：应得到 nohtyP
+```
+
+```python
+# 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert backwards == 'nohtyP', f"backwards 现在是 '{backwards}'，应是 'nohtyP'——倒序切片是 word[::-1]，三个位置：开始、结束、步长 -1"
+    print("✅ 自检通过：倒过来了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 5（挑战）：凯撒加密。** 把每个字母在字母表里往后挪 n 位，挪出头就绕回开头：a 挪 1 位变 b，z 挪 1 位变 a。两个新工具照样子用：`ord(字母)` 把字母变成编号（`ord("a")` 是 97），`chr(编号)` 变回来。把 `"cheer"` 挪 7 位，应得到 `"jolly"`。
+
+```python
+# ✏️ 练习 5：凯撒加密
+# 做法：字母编号先减 97 变成 0–25，挪 n 位后对 26 取余（绕回开头），再加 97 变回字母
+# TODO：补全 rotate_word：循环 word 的每个字母，逐个挪位、拼进 result
+def rotate_word(word, n):
+    result = ""
+    for ch in word:
+        pass                  # ← 把 pass 换成：算出挪位后的字母，拼到 result 后面
+    return result
+
+print(rotate_word("cheer", 7))    # 检验：应得到 jolly
+print(rotate_word("melon", -10))  # 检验：应得到 cubed
+```
+
+```python
+# 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert rotate_word('cheer', 7) == 'jolly', f"rotate_word('cheer', 7) 现在得到 '{rotate_word('cheer', 7)}'，应是 'jolly'——检查挪位公式：chr((ord(ch) - 97 + n) % 26 + 97)"
+    assert rotate_word('melon', -10) == 'cubed', f"rotate_word('melon', -10) 现在得到 '{rotate_word('melon', -10)}'，应是 'cubed'——负数挪位也要靠 % 26 绕回来"
+    print("✅ 自检通过：加密和绕回都对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
 ## 常见报错
 
 - `ValueError: invalid literal for int()`：把不是数字的文字拿去转数字，比如表头。解析时先跳过表头。
@@ -159,7 +242,7 @@ except Exception:
 - [ ] 我会 strip / replace / split / join
 - [ ] 我知道文件是什么、CSV 长什么样
 - [ ] 我能把模拟 CSV 解析成数字做统计
-- [ ] 两个练习做完了
+- [ ] 五个练习做完了
 - [ ] （选做）我跑了自检格
 
 下一讲：模块 6，NumPy 与 Pandas。
@@ -191,5 +274,32 @@ for line in obs.split("\n")[1:]:
 print("亮度等级：", values)
 print("平均：", sum(values) / len(values))   # 约 1.025
 ```
+
+**练习 3**：
+
+```python
+first3 = word[:3]     # ast
+last2 = word[-2:]     # my
+mid = word[1:-1]      # stronom
+```
+
+**练习 4**：
+
+```python
+backwards = word[::-1]   # nohtyP
+```
+
+**练习 5**：
+
+```python
+def rotate_word(word, n):
+    result = ""
+    for ch in word:
+        new_ch = chr((ord(ch) - 97 + n) % 26 + 97)
+        result = result + new_ch
+    return result
+```
+
+`% 26` 是关键：挪出 z 的范围就绕回 a，n 是负数时也一样绕。
 
 </details>

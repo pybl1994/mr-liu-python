@@ -10,6 +10,7 @@
 | iswbm/python-guide（《Python 中文指南》） | https://github.com/iswbm/python-guide | **未发现许可证**：仓库根目录无 LICENSE 文件，GitHub 未标注 license。按"无授权"处理。 | 仅将其章节划分（数据类型→数据结构→控制流程→函数）作为主题顺序的交叉对照。未复制任何文字与代码。 |
 | mashukui/python-beginner（马哥《Python 入门私教课》） | https://github.com/mashukui/python-beginner | **MIT License（已核实）**：仓库有 LICENSE 文件，GitHub 标注 MIT，README「许可证」一节确认文字、代码、Notebook、PDF 均采用 MIT；**其 B 站视频不在 MIT 授权范围内**，本教程未使用其视频。 | 借鉴其课程**形态**：短讲制、每讲一个可运行 Notebook、配视频与 PDF。本教程文字与代码仍为原创，未直接复制其课件内容；若未来版本复用其 MIT 内容，将在此处注明并保留其版权声明。 |
 | microsoft/ML-For-Beginners | https://github.com/microsoft/ML-For-Beginners | **MIT License（已核实）**：仓库有 LICENSE 文件，GitHub 标注 MIT。 | 本教程（Python 基础阶段）未使用其内容；仅作为学员学完本教程后进入机器学习阶段的候选教材记录在此。 |
+| Allen B. Downey《Think Python 2》 | https://greenteapress.com/thinkpython2/ （Green Tea Press） | **CC BY-NC-SA 3.0（已核实）**：书页与 PDF 均标注 Creative Commons Attribution-NonCommercial-ShareAlike 3.0。 | v7.6 练习扩充的**题型与前提来源**：球体积/跑步时间/书店批发（第 2 章）、费马大定理/三角形判断（第 5 章）、靠右对齐/do_twice/打印网格（第 3 章）、切片练习/rotate_word 凯撒加密（第 8 章）、累计和/取中间段/字母直方图（第 10、11 章）。全部练习均已改写为中文题面、换了数字与情境、配本教程自己的脚手架与参考答案，未复制原文措辞。本教程内容许可证为 CC BY-NC-SA 4.0，与其 ShareAlike 要求相容。 |
 
 ## 数据说明
 

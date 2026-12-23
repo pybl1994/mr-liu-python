@@ -165,6 +165,88 @@ age_now = 0                   # ← 把 age_text 转成整数存进来
 print(f"10 年后你 {0} 岁")    # ← 把 0 换成 age_now + 10
 ```
 
+**练习 4：球的体积。** 球体积公式 `V = 4 / 3 × π × r³`。算半径 3 的球体积，π 取 3.14159。乘方用 `**`。
+
+```python
+# ✏️ 练习 4：球的体积
+# TODO：把 volume = 0 里的 0 换成公式（r 的三次方写 r ** 3）
+r = 3
+pi = 3.14159
+volume = 0                    # ← 改这一行
+print(f"半径 {r} 的球，体积约 {volume:.2f}")
+# 检验：应约为 113.10
+```
+
+```python
+# 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert abs(volume - 113.09724) < 0.01, f"volume 现在是 {volume}，应约为 113.10——公式是 4 / 3 × π × r 的三次方，检查乘方和顺序"
+    print("✅ 自检通过：球体积算对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 5：跑步几点到家。** 早上 6:52 出门跑步：先慢跑 2 公里（每公里 5 分钟），再快跑 3 公里（每公里 4 分钟），最后慢跑 2 公里（每公里 5 分钟）。算几点几分到家。先算总分钟数，再用 `//` 和 `%` 拆成小时和分钟。
+
+```python
+# ✏️ 练习 5：跑步几点到家
+# TODO 1：算总用时（分钟），存进 total
+# TODO 2：出发是 6 点 52 分。把 52 + total 拆成「多出的小时」和「剩下的分钟」
+total = 0                     # ← 改这一行
+extra_hour = 0                # ← (52 + total) 里整小时的部分，用 //
+minute = 0                    # ← 剩下的分钟，用 %
+print(f"到家时间：{6 + extra_hour} 点 {minute} 分")
+# 检验：应得到 7 点 24 分
+```
+
+```python
+# 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert total == 32, f"total 现在是 {total}，应是 32 分钟——三段分别算：2×5、3×4、2×5，再相加"
+    assert extra_hour == 1 and minute == 24, f"到家时间现在是 {6 + extra_hour} 点 {minute} 分，应是 7 点 24 分——extra_hour 用 (52 + total) // 60，minute 用 (52 + total) % 60"
+    print("✅ 自检通过：7 点 24 分到家，算对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 6（挑战）：书店进货算总价。** 一本书定价 45 元，书店进货打六折；运费：第一本 8 元，之后每本 3 元。订 50 本，一共多少钱？
+
+```python
+# ✏️ 练习 6：书店进货总价
+# TODO：分别算书钱和运费，再相加
+price = 45
+copies = 50
+books_cost = 0                # ← 每本 45 × 0.6，再乘 50 本
+shipping = 0                  # ← 第一本 8 元，剩下 49 本每本 3 元
+total = books_cost + shipping
+print(f"订 {copies} 本，一共 {total} 元")
+# 检验：应得到 1505 元
+```
+
+```python
+# 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert abs(total - 1505) < 0.01, f"total 现在是 {total}，应是 1505 元——书钱 45 × 0.6 × 50 = 1350，运费 8 + 3 × 49 = 155，两部分分开算再对照"
+    print("✅ 自检通过：总价 1505 元，算对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
 ## 常见报错
 
 - `TypeError: can only concatenate str ...`：字符串和数字直接相加了。用 f-string，或先 `str()`。
@@ -178,7 +260,7 @@ print(f"10 年后你 {0} 岁")    # ← 把 0 换成 age_now + 10
 - [ ] 我会用 `//`、`%`、`**`
 - [ ] 我会用 f-string 和 `:.1f`
 - [ ] input 拿到的是字符串，我知道
-- [ ] 三个练习做完了
+- [ ] 六个练习做完了
 - [ ] （选做）我跑了自检格
 
 下一讲：模块 2，条件与循环。
@@ -218,5 +300,31 @@ print(f"10 年后你 {age_now + 10} 岁")
 ```
 
 卡点提示：忘了 `int()` 转换时，`age_text + 10` 会报 `TypeError`——这正是本讲贴士里说的类型错误。
+
+**练习 4**：
+
+```python
+r = 3
+pi = 3.14159
+volume = 4 / 3 * pi * r ** 3
+print(f"半径 {r} 的球，体积约 {volume:.2f}")   # 113.10
+```
+
+**练习 5**：
+
+```python
+total = 2 * 5 + 3 * 4 + 2 * 5          # 32 分钟
+extra_hour = (52 + total) // 60        # 1
+minute = (52 + total) % 60             # 24
+print(f"到家时间：{6 + extra_hour} 点 {minute} 分")   # 7 点 24 分
+```
+
+**练习 6**：
+
+```python
+books_cost = 45 * 0.6 * 50             # 1350.0
+shipping = 8 + 3 * 49                  # 155
+total = books_cost + shipping          # 1505.0
+```
 
 </details>

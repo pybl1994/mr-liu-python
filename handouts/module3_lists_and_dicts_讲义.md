@@ -227,6 +227,86 @@ uniq = observed             # ← 改这一行
 print(uniq)
 ```
 
+**练习 4：累计和。** 把 `[1, 2, 3, 4]` 变成「走到每个数为止的总和」：`[1, 3, 6, 10]`。备一个 total 从 0 开始，每轮加一个数、把 total 存进新列表（做法和模块 2 的累加一样，只是这次把每一步的结果都留下来）。
+
+```python
+# ✏️ 练习 4：累计和
+nums = [1, 2, 3, 4]
+running = []
+total = 0
+for n in nums:
+    pass                      # ← 把 pass 换成两行：total 加上 n；把 total append 进 running
+print(running)
+# 检验：应得到 [1, 3, 6, 10]
+```
+
+```python
+# 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert running == [1, 3, 6, 10], f"running 现在是 {running}，应是 [1, 3, 6, 10]——每轮先把 n 加进 total，再把 total 存进 running，顺序反了结果就错"
+    print("✅ 自检通过：累计和算对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 5：取中间一段。** 把列表头尾各去掉一个，只留中间，存进新列表。原列表不能动——用切片，别用 pop（pop 是直接改原列表）。
+
+```python
+# ✏️ 练习 5：取中间一段
+letters = ["a", "b", "c", "d", "e"]
+middle = letters              # ← 改成切片：从第 2 个取到倒数第 2 个（提示：[1:-1]）
+print("中间：", middle)
+print("原列表：", letters)
+# 检验：中间应是 ['b', 'c', 'd']，原列表还是 5 个
+```
+
+```python
+# 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert middle == ['b', 'c', 'd'], f"middle 现在是 {middle}，应是 ['b', 'c', 'd']——切片 [1:-1] 是从编号 1 取到编号 -1 之前"
+    assert len(letters) == 5, f"letters 现在只剩 {len(letters)} 个——原列表被改动了，这道题要用切片，不能用 pop"
+    print("✅ 自检通过：中间段取对了，原列表没动！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 6（挑战）：数字母。** 数 `"exoplanet"` 里每个字母出现几次，存进字典。提示：循环每个字母，用 `.get(字母, 0) + 1` 计数（`.get()` 本讲讲过）。字符串能像列表一样逐个循环，本讲前面见过。
+
+```python
+# ✏️ 练习 6：数字母
+word = "exoplanet"
+counts = {}
+for ch in word:
+    pass                      # ← 把 pass 换成计数那一行（提示：counts[ch] = counts.get(ch, 0) + 1）
+print(counts)
+# 检验：e 应出现 2 次，其余字母各 1 次
+```
+
+```python
+# 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert counts.get('e') == 2, f"counts 里 'e' 现在是 {counts.get('e')}，应是 2——检查计数那行是不是 counts[ch] = counts.get(ch, 0) + 1"
+    assert sum(counts.values()) == 9, f"所有字母次数加起来是 {sum(counts.values())}，应是 9（exoplanet 一共 9 个字母）——是不是漏数了"
+    print("✅ 自检通过：字母数对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
 ## 常见报错
 
 - `IndexError: list index out of range`：编号超了。5 个元素只能用 0 到 4。
@@ -241,7 +321,7 @@ print(uniq)
 - [ ] 我会建字典、按 key 取值、加新键
 - [ ] 「列表装字典」、嵌套取值、`.get()` 我见过
 - [ ] 推导式能看懂；元组不能改、集合去重，我知道
-- [ ] 三个练习做完了
+- [ ] 六个练习做完了
 - [ ] （选做）我跑了自检格
 
 下一讲：模块 4，函数。
@@ -280,5 +360,36 @@ print(uniq)   # 去重并排好序（中文按 Unicode 编码顺序排，和字�
 ```
 
 `set()` 负责去重，`sorted()` 负责排序——两个工具接力，正是这一讲想让你练的组合。
+
+**练习 4**：
+
+```python
+nums = [1, 2, 3, 4]
+running = []
+total = 0
+for n in nums:
+    total = total + n
+    running.append(total)
+print(running)   # [1, 3, 6, 10]
+```
+
+**练习 5**：
+
+```python
+middle = letters[1:-1]
+```
+
+切片生成一个新列表，原列表不动。另一种做法是把头尾直接删掉（有些教材叫 chop）——那样原列表就变了，这道题不要。
+
+**练习 6**：
+
+```python
+counts = {}
+for ch in word:
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)   # {'e': 2, 'x': 1, 'o': 1, 'p': 1, 'l': 1, 'a': 1, 'n': 1, 't': 1}
+```
+
+这种「东西 → 次数」的字典有个名字，叫直方图。模块 5 数词频用的就是它。
 
 </details>

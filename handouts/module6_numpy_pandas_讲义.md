@@ -134,6 +134,84 @@ except Exception:
     print("⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
 
+**练习 3：只看近邻。** 从 `planets` 筛出距离小于 50 光年的行星：有几颗？平均公转周期是多少天？
+
+```python
+# ✏️ 练习 3：近邻行星
+# TODO 1：把 near = planets 换成筛选结果：只留「距离_光年」小于 50 的行
+# TODO 2：打印近邻有几颗（len），并打印它们的平均公转周期
+near = planets                # ← 改这一行
+print(near)
+# 检验：应筛出 4 颗，平均周期约 59.95 天
+```
+
+```python
+# 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert len(near) == 4, f"near 现在有 {len(near)} 行，应是 4 行——检查筛选条件是不是 距离_光年 < 50"
+    assert abs(near['公转周期_天'].mean() - 59.95) < 0.1, f"近邻的平均公转周期现在是 {near['公转周期_天'].mean()}，应约为 59.95 天"
+    print("✅ 自检通过：近邻筛对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 4：加一列「周期_年」。** 公转周期现在是天。加一列：周期除以 365 换成年，再打印名字和周期_年两列。
+
+```python
+# ✏️ 练习 4：加一列周期_年
+# TODO 1：给 planets 加一列「周期_年」= 公转周期_天 / 365（加列的句式照本讲前面「是近邻」那一格）
+# TODO 2：打印 planets 的「名字」和「周期_年」两列（打印多列的样子：planets[["名字", "周期_年"]]）
+print(planets)
+# 检验：比邻星 b 的周期_年应约为 0.031
+```
+
+```python
+# 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert '周期_年' in planets.columns, f"还没有「周期_年」这一列——先完成 TODO 1"
+    assert abs(planets['周期_年'].iloc[0] - 0.0307) < 0.001, f"比邻星 b 的周期_年现在是 {planets['周期_年'].iloc[0]}，应约为 0.031——检查是不是 公转周期_天 / 365"
+    print("✅ 自检通过：新列加对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
+**练习 5（挑战）：一整周气温换华氏。** 一周最高温 `[12, 13, 11, 9, 10, 12, 14]` 做成 NumPy 数组，整体换成华氏（× 9 / 5 + 32，数组能整排一起算），再算华氏平均。
+
+```python
+# ✏️ 练习 5：气温换华氏
+import numpy as np
+highs_c = np.array([12, 13, 11, 9, 10, 12, 14])
+highs_f = highs_c             # ← 改成整排换算的算式
+avg_f = 0                     # ← 改成 highs_f 的平均值
+print("华氏气温：", highs_f)
+print("平均华氏：", avg_f)
+# 检验：平均应约为 52.83
+```
+
+```python
+# 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对
+# 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
+try:
+    assert abs(avg_f - 52.83) < 0.05, f"avg_f 现在是 {avg_f}，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均"
+    print("✅ 自检通过：整排换算做对了！")
+except NameError:
+    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ 还差一点：", e)
+except Exception:
+    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+```
+
 ## 常见报错
 
 - `KeyError: '列名'`：列名拼错或多带空格。先 `print(planets.columns)` 看真名。
@@ -147,7 +225,7 @@ except Exception:
 - [ ] 我能用字典建 DataFrame 并查看
 - [ ] 我会筛选行、排序、加新列
 - [ ] 我见过 groupby 的句式
-- [ ] 两个练习做完了
+- [ ] 五个练习做完了
 - [ ] （选做）我跑了自检格
 
 最后一讲：模块 7，小项目。
@@ -175,6 +253,30 @@ avg_low = lows.mean()
 cold_days = (lows < 14).sum()
 print("平均最低温：", avg_low)        # 约 14.57
 print("低于 14 度的天数：", cold_days)  # 2 天
+```
+
+**练习 3**：
+
+```python
+near = planets[planets["距离_光年"] < 50]
+print(len(near))                        # 4 颗
+print(near["公转周期_天"].mean())       # 约 59.95 天
+```
+
+**练习 4**：
+
+```python
+planets["周期_年"] = planets["公转周期_天"] / 365
+print(planets[["名字", "周期_年"]])
+```
+
+整列一起除，这就是表格工具比手写循环省事的地方。
+
+**练习 5**：
+
+```python
+highs_f = highs_c * 9 / 5 + 32
+avg_f = highs_f.mean()                  # 约 52.83
 ```
 
 </details>

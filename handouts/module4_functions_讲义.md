@@ -142,6 +142,54 @@ def average(numbers):
 print(average([88, 92, 76, 95, 84]))   # 检验：应得到 87.0
 ```
 
+**练习 4：靠右对齐。** 写函数 `right_justify(s)`：打印 s，让它的最后一个字落在第 30 列。办法：先算要补几个空格，`" " * 个数` 拼在前面。用 `"Python"` 试，前面应有 24 个空格。
+
+```python
+# ✏️ 练习 4：靠右对齐
+# TODO：补全函数体：空格个数 = 30 - len(s)，再 print 拼好的字符串
+def right_justify(s):
+    pass                      # ← 把 pass 换成你的一行
+
+right_justify("Python")
+right_justify("astro")
+# 检验：两行文字的右边缘应对齐在同一列
+```
+
+**练习 5：让函数替你重复。** 写 `do_twice(f)`：把传进来的函数调用两次。函数也能当参数传进另一个函数，传的时候只写名字、不带括号。
+
+```python
+# ✏️ 练习 5：重复调用
+def say_hello():
+    print("你好，我是函数。")
+
+def do_twice(f):
+    pass                      # ← 把 pass 换成调用 f 两次（f() 写两行）
+
+do_twice(say_hello)           # 检验：应打印两遍「你好，我是函数。」
+```
+
+**练习 6（挑战）：打印网格。** 用 print 拼出下面这个 2×2 的格子。横线行写一个函数、竖线行写一个函数，按「横、竖、横、竖、横」调用，别一行行手抄。
+
+```
++---+---+
+|   |   |
++---+---+
+|   |   |
++---+---+
+```
+
+```python
+# ✏️ 练习 6：打印网格
+# TODO：补全两个函数，再按「横、竖、横、竖、横」的顺序调用它们
+def print_beam():
+    pass                      # ← 打印 "+---+---+"
+
+def print_post():
+    pass                      # ← 打印 "|   |   |"
+
+# ← 在这里按顺序调用 5 次
+```
+
 ## 常见报错
 
 - 返回 `None`：只 `print` 没 `return`，或忘了写 `return`。
@@ -154,7 +202,7 @@ print(average([88, 92, 76, 95, 84]))   # 检验：应得到 87.0
 - [ ] 我分得清 print 和 return
 - [ ] 我会给参数设默认值
 - [ ] 我在函数里用过 if 和 for
-- [ ] 三个练习做完了
+- [ ] 六个练习做完了
 - [ ] （选做）我跑了自检格
 
 下一讲：模块 5，字符串与文件概念。
@@ -203,6 +251,41 @@ def average(numbers):
     return sum(numbers) / len(numbers)
 
 print(average([88, 92, 76, 95, 84]))   # 87.0
+```
+
+**练习 4**：
+
+```python
+def right_justify(s):
+    print(" " * (30 - len(s)) + s)
+```
+
+**练习 5**：
+
+```python
+def do_twice(f):
+    f()
+    f()
+
+do_twice(say_hello)
+```
+
+注意传函数时只写 `say_hello`，不写括号——带括号是「现在就调用它」，不带括号才是「把函数本身交出去」。
+
+**练习 6**：
+
+```python
+def print_beam():
+    print("+---+---+")
+
+def print_post():
+    print("|   |   |")
+
+print_beam()
+print_post()
+print_beam()
+print_post()
+print_beam()
 ```
 
 </details>
