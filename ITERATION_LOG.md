@@ -5,6 +5,16 @@
 
 ---
 
+## v7.4 补记（2026-12-23）—— 拆独立仓库完成（推送成功、站点改链、删站内重文件）
+
+Binghan 已把 `mr-liu-python` 加入 GitHub App 的仓库授权范围，403 解除，本轮执行到底：
+
+- **推送**：第一次 push-files 在初始化环节报 `failed to get initial commit: 409`，复查发现初始化已落地一个 "Initial commit"（`71ec42ee`，仅含 0 字节空 README.md）；按已有提交仓库流程复核后重推成功，提交 `08e6b2ef`，40 个文件 / 3.44 MiB 一次入仓。远端文件树与清单 40/40 一致，blob SHA 抽查 4/4 与本地一致。仓库主页 README 渲染正常，速查表/笔记本/讲义 blob 页实抓可达。
+- **站点改链**：`data/courses.js` 文档区 18 → 19 条——新增「课程仓库（GitHub）」一条指向新仓主页；8 本 .ipynb、8 份讲义 HTML、速查表共 17 条改指新仓对应 blob 页并全部关预览（`preview:false`，GitHub 禁止 iframe 嵌入）；全集在线版保留站内一份。推送提交 `8e1617cc`，回读 blob SHA 与本地一致。
+- **删站内重文件**：改链验证后用连接器逐个删除 `assets/documents/python/` 下 17 个文件（17 个独立提交），仅留 `tutorial-all-in-one.html`；该目录 3.3 MB → 0.67 MB，远端复查只剩全集版且 SHA 与新仓副本相同。
+- **未验证项（如实）**：站点 Pages 对连续 18 个提交的部署在收尾抓取时（09:24 UTC）尚未刷新，线上抓到的仍是改链前缓存副本；仓库侧状态已逐项核对无误，属部署排队/抓取缓存，待 Binghan 本人浏览器复查。
+- **仍待 Binghan 网页端操作**：Release v7（tag `v7` + 上传 `release/mr-liu-python-v7.zip`）、仓库 Description/Website/Topics 填写——文案成稿在 `RELEASE_NOTES.md`。会话日志：站点仓库 `logs/shell-log-2026-12-23-python-tutorial-repo-split.md`。
+
 ## v7.3 补记（2026-12-23）—— 拆独立仓库（仓库已建，卡在 App 仓库授权范围）
 
 Binghan 已在网页端手动建好空公开仓 `pybl1994/mr-liu-python`（2026-12-23 建，描述暂为 "python tutorial"）。核验：仓库存在、公开、确为空仓（list_branches 返回 []、读提交返回 409 "Git Repository is empty"）。

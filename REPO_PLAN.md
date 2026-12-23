@@ -1,6 +1,6 @@
 # 独立仓库方案（REPO_PLAN）
 
-> 状态：**Binghan 已拍板并已手动建好空仓 `pybl1994/mr-liu-python`（2026-12-23）。推送被 GitHub App 仓库授权范围挡住（403，App 范围未含新仓），等 Binghan 在 App 安装设置里把新仓加入授权范围后重推；Release/topics/描述为网页端粘贴操作，文案见 `RELEASE_NOTES.md`。详见 ITERATION_LOG v7.3 补记。**
+> 状态：**已执行完毕（2026-12-23）——教程本体已推入 `pybl1994/mr-liu-python`（提交 `08e6b2ef`，40 个文件，blob SHA 抽查一致）；站点课程页已改链指向新仓并删掉站内 17 个重文件（仅保留全集在线版）；只剩 Release v7 与仓库 Description/Website/Topics 三件网页端粘贴操作待 Binghan 本人完成，文案见 `RELEASE_NOTES.md`。详见 ITERATION_LOG v7.4 补记。**
 > 日期：2026-12-23。背景：教程从网站仓库（pybl1994.github.io）拆出，建独立公开 repo；本站只留课程展示页 + 链接。
 > 拆分理由（已核实）：① 讲义 PDF 可正常进仓库/Release，不再受快照推送"只收文本"限制；② 独立版本号、Release 打包下载、学生可 clone/fork、issues 收反馈；③ 网站仓库保持干净（教程目前占站点 3.24 MB / 18 个文件）；④ 以他名字命名的教程 repo 本身是个人 IP 资产。
 > 注意：拆 repo **不治 .io 卡顿**——全集页慢是因为单个文件 685 KB，与放在哪个仓库无关；提速要靠全集页按模块拆页，可与迁移一并做。
@@ -68,12 +68,12 @@ GitHub 操作提示：
 
 1. ✅ Binghan 已确认：仓库名 `mr-liu-python` + 双许可证（2026-12-23）。
 2. ✅ Binghan 已在 github.com/new 手动建好空公开仓 `pybl1994/mr-liu-python`（2026-12-23，已核验为空仓）。
-   ⏳ **当前卡点**：Muse GitHub App 的仓库授权范围未包含新仓——推送初始化返回 403 "Resource not accessible by integration"，仓库仍为空。需 Binghan 在 GitHub Settings → Applications → Installed GitHub Apps → Meta Muse AI → Repository access 中加入 `mr-liu-python`（入口 https://github.com/apps/meta-muse-ai/installations/new ）。
-3. ⏳ 推入教程包本体：清单已备（40 个 UTF-8 文本文件、3.44 MiB，含新增 RELEASE_NOTES.md），授权范围补上后立即重推：8 本 .ipynb、讲义 md、速查表、html 预览、README、STYLE_GUIDE、CREDITS、COMPARISON、本方案、LICENSE、LICENSE-CODE 等（连接器快照推送只收 UTF-8 文本，**PDF 无法推入仓库**，改随 Release zip 分发）。
+   ✅ 授权卡点已解除：Binghan 已在 GitHub App 安装设置里把新仓加入 Repository access（2026-12-23），推送随后成功（见第 3 步）。
+3. ✅ 推入教程包本体：2026-12-23 授权范围补上后重推成功（提交 `08e6b2ef`，40 个 UTF-8 文本文件、3.44 MiB，远端文件树 40/40 核对、blob SHA 抽查 4/4 一致）：8 本 .ipynb、讲义 md、速查表、html 预览、README、STYLE_GUIDE、CREDITS、COMPARISON、本方案、LICENSE、LICENSE-CODE 等（连接器快照推送只收 UTF-8 文本，**PDF 无法推入仓库**，改随 Release zip 分发）。
    - ⚠️ 推入前检查：`FEEDBACK.md`、`ITERATION_LOG.md`、`TEACHER_RUNBOOK.md` 含教学内部记录——现在 FEEDBACK 还只有模板和版本日志、无学员数据，可随仓公开；**第一位学员的真实反馈进来后，这三个文件应转回私有存放**，仓库只留公开版 README/CREDITS。
    - 同步把 CREDITS.md 末尾"本教程自身的授权【待确认】"替换为已定许可证。
 4. ⏳ 打第一个 Release（v7）附全套打包下载：连接器无建 Release/打 tag/设 topics 的工具，属 Binghan 网页端操作；标题、正文、Description、Website、Topics 的粘贴文案已全部写入 `RELEASE_NOTES.md`，zip 已备于 `release/mr-liu-python-v7.zip`。
-5. ⏳ 改站点 `data/courses.js`：课程页章节与演示不动，文档区条目改为指向新 repo（全集在线版留站内一份），逐条验证下载/预览打开正常。**须在第 3 步推送成功后执行**——新仓为空时先改链接只会 404。
-6. ⏳ 验证后删除站内 `assets/documents/python/` 的 3.24 MB 旧文件，网站仓库回归展示层（同上，须在推送+改链验证后）。
+5. ✅ 改站点 `data/courses.js`：已完成（提交 `8e1617cc`）——文档区 18 → 19 条，新增仓库主页入口，17 条改指新仓 blob 页并关预览，全集在线版留站内一份；新仓各文件页已逐类实抓验证可达。注：站点 Pages 对本轮连续提交的部署刷新在收尾时尚未在线上抓取中体现（仓库侧 SHA 已核对），待部署完成后复查。
+6. ✅ 验证后删除站内 `assets/documents/python/` 的重文件：已完成（17 个删除提交）——仅保留 `tutorial-all-in-one.html`，该目录 3.3 MB → 0.67 MB，远端复查无误。
 7. （可并行）全集 HTML 按模块拆成 8 个小页治卡顿——这是独立于拆仓的提速动作。
-8. 按惯例写会话日志进站点仓库 `logs/` 并登记。
+8. ✅ 按惯例写会话日志进站点仓库 `logs/` 并登记（`logs/shell-log-2026-12-23-python-tutorial-repo-split.md`，提交 `e1d44539`）。
