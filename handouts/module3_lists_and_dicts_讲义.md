@@ -1,14 +1,14 @@
-# 模块 3：列表与字典
+# Module 3: Lists and Dictionaries
 
-列表按编号存一排数据，字典按标签存。预计用时：约 1.5–2 小时。
+A list （列表） stores a row of data by position; a dictionary stores it by label. Time needed: about 1.5–2 hours.
 
-## 讲解视频
+## Lesson video
 
-> 【视频链接待替换】`［此处粘贴我们的会议/录课链接］`。还没发就跳过这一格往下学。
+> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
 
-## 列表：一排带编号的格子
+## Lists: a row of numbered boxes
 
-**列表**写在方括号里，逗号隔开。每个格子有编号（索引），**从 0 开始**——第一个格子离起点 0 步，就是 0。多数编程语言都这么定。
+A **list** is written inside square brackets, items separated by commas. Every box has a number (an index （索引）), and numbering **starts at 0** — the first box is 0 steps from the start, so it's 0. Most programming languages do it this way.
 
 ```python
 temps = [21, 23, 19, 25, 22]     # 周一到周五的气温
@@ -18,7 +18,7 @@ print(temps[-1])                 # -1 是"最后一个"，很方便
 print(len(temps))                # len() 数一数：一共 5 个
 ```
 
-切片：一次取一小段。`temps[1:3]` 取编号 1、2——含头不含尾，和 `range` 一个规矩：
+Slicing （切片）: take a short section in one go. `temps[1:3]` takes positions 1 and 2 — first included, last excluded, the same rule as `range`:
 
 ```python
 temps = [21, 23, 19, 25, 22]
@@ -27,7 +27,7 @@ print(temps[:2])      # 从头取到编号 2 之前：[21, 23]
 print(temps[3:])      # 从编号 3 取到最后：[25, 22]
 ```
 
-改列表：换某个格子的内容、`append` 在末尾加、`in` 问在不在里面：
+Changing a list: replace what's in a box, `append` adds at the end, `in` asks whether something is in there:
 
 ```python
 planets = ["水星", "金星", "地球"]
@@ -37,7 +37,7 @@ print(planets)
 print("地球" in planets)        # True，在里面
 ```
 
-再三个动作：`insert` 插到指定位置，`remove` 按内容删，`pop` 取出来并删掉：
+Three more moves: `insert` puts something at a chosen position, `remove` deletes by value, `pop` takes something out and deletes it:
 
 ```python
 queue = ["小明", "小红", "小刚"]
@@ -50,9 +50,9 @@ print("先出来的是：", first) # 小明
 print(queue)                 # ['小华', '小刚']
 ```
 
-### sort 和 sorted
+### sort and sorted
 
-别搞混：`列表.sort()` 把原列表改成有序；`sorted(列表)` 生成新列表，原列表不动：
+Don't mix these up: `list.sort()` reorders the original list; `sorted(list)` builds a new list and leaves the original alone:
 
 ```python
 scores = [88, 92, 76, 95, 84]
@@ -64,9 +64,9 @@ print(sorted(names))                 # 文字按字母顺序排：['apple', 'ban
 print(names)                         # 原列表没被动过
 ```
 
-列表配 `for` 循环逐个处理，就能对一整排数据做统计。再记一个：`列表.index(值)` 告诉你某个值在第几个格子，练习 1 要用：
+Pair a list with a `for` loop and you can process a whole row of data and work out statistics. One more to remember: `list.index(value)` tells you which box a value sits in — Exercise 1 needs it:
 
-**问题：** 分数列表 [88, 92, 76, 95, 84]，打印最高分、最低分和平均分。
+**Problem:** Here is a list of scores, [88, 92, 76, 95, 84]. Print the highest score, the lowest score and the average.
 
 ```python
 # ✏️ 先自己试：给一排分数做统计
@@ -76,7 +76,7 @@ scores = [88, 92, 76, 95, 84]
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 scores = [88, 92, 76, 95, 84]
@@ -85,11 +85,11 @@ print("最低分：", min(scores))
 print("平均分：", sum(scores) / len(scores))
 ```
 
-## 字典：按标签存
+## Dictionaries: store by label
 
-有些数据靠名字找：一颗行星有名字、距离、周期，塞进列表分不清哪个数是哪个。**字典**用键 → 值存：键是标签，值是内容，写在大括号里。
+Some data is found by name: a planet has a name, a distance, an orbital period — put those in a list and you can't tell which number is which. A **dictionary （字典）** stores key → value: the key is the label, the value is the content, all inside curly brackets.
 
-**问题：** 把比邻星 b 的名字、距离（4.2 光年）、公转周期（11.2 天）、位于宜居带（True）存进字典 planet；打印名字和距离；再加一对「发现年份：2016」，最后打印整个字典。
+**Problem:** Store Proxima Centauri b in a dictionary `planet`: its name, its distance (4.2 light-years), its orbital period (11.2 days), and whether it's in the habitable zone (True). Print the name and the distance. Then add one more pair, 「发现年份：2016」, and finally print the whole dictionary.
 
 ```python
 # ✏️ 先自己试：把一颗行星存进字典
@@ -99,7 +99,7 @@ print("平均分：", sum(scores) / len(scores))
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 planet = {
@@ -114,9 +114,9 @@ planet["发现年份"] = 2016        # 加一对新标签
 print(planet)
 ```
 
-遍历字典用 `.items()`：`for 键, 值 in 字典.items():`，每轮拿到一对。再看真实数据的形状——「列表里装字典」：一行是一颗行星（字典），很多行排成表（列表）：
+To walk through a dictionary, use `.items()`: `for key, value in dict.items():` hands you one pair per round. Now look at the shape of real data — "dictionaries inside a list": each row is one planet (a dictionary), and many rows line up into a table (a list):
 
-**问题：** 下面空格里备好了一份行星目录 catalog，逐个打印一句话：每颗行星的名字 + 它离我们多少光年。
+**Problem:** A planet catalogue `catalog` is ready in the practice cell below. Print one sentence per planet: its name and how many light-years away it is.
 
 ```python
 # ✏️ 先自己试：逐个介绍目录里的行星
@@ -131,7 +131,7 @@ catalog = [
 pass   # ← 把 pass 换成你的循环（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 catalog = [
@@ -143,9 +143,9 @@ for p in catalog:
     print(f"{p['名字']} 离我们 {p['距离_光年']} 光年")
 ```
 
-## 嵌套和 `.get()`
+## Nesting and `.get()`
 
-字典里还能装字典，取值一层一层往里走：
+A dictionary can hold another dictionary; to get a value, you walk in one layer at a time:
 
 ```python
 planet = {
@@ -162,9 +162,9 @@ print(planet.get("发现年份", "未知"))    # 没有这个键，返回"未知
 # 对比：planet["发现年份"] 会直接报 KeyError
 ```
 
-## 列表推导式（先看懂）
+## List comprehensions (learn to read them first)
 
-把「循环生成列表」压成一行，叫列表推导式。别人的代码里到处都是，先能看懂就行。形状：`[表达式 for 变量 in 序列]`。模块 7 会用它生成 14 天的日期。
+Squeezing "build a list with a loop" into one line is called a list comprehension （列表推导式）. Other people's code is full of them, so first just learn to read one. The shape: `[expression for variable in sequence]`. Module 7 uses one to generate 14 days of dates.
 
 ```python
 # 普通写法：循环 + append
@@ -182,10 +182,10 @@ evens = [n for n in range(10) if n % 2 == 0]
 print(evens)
 ```
 
-## 元组和集合（先混个眼熟）
+## Tuples and sets (just get familiar)
 
-- **元组（tuple）**：圆括号，长得像列表，但建好不能改。装不该被动的数据，比如坐标。
-- **集合（set）**：不许重复的袋子，重复的自动只剩一个，查在不在也快。
+- **Tuple （元组）**: round brackets; looks like a list, but once built it can't be changed. For data that shouldn't be touched, like coordinates.
+- **Set （集合）**: a bag that allows no duplicates — repeats automatically collapse to one, and checking membership is fast.
 
 ```python
 point = (3, 5)               # 元组用圆括号
@@ -206,9 +206,9 @@ print(len(unique))           # 3
 print("地球" in unique)      # True
 ```
 
-## 自己试试
+## Try it yourself
 
-**练习 1：** 7 天的降雨量（毫米）。算总降雨量，找出最湿的是第几天。提示：`rain.index(max(rain))` 找最大值的位置；编号从 0 开始，给人看记得 +1。
+**Exercise 1:** Rainfall for 7 days (in millimetres). Work out the total rainfall, and find which day was the wettest. Hint: `rain.index(max(rain))` finds the position of the largest value; numbering starts at 0, so remember to add 1 when reporting it to a person.
 
 ```python
 # ✏️ 练习 1：降雨统计
@@ -224,16 +224,16 @@ rain = [0, 5, 12, 3, 0, 8, 20]
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert wettest == 7, f"wettest 现在是 {wettest}，应该是 7——最湿的 20 毫米在第 7 天，想想 index() 给的编号要不要 +1"
-    print("✅ 自检通过：降雨统计做对了！")
+    print("✅ Passed — 自检通过：降雨统计做对了！")
 except NameError:
-    print("⏳ 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 2：** 建一个通讯录字典（名字 → 电话号码，号码可以编），新增一位联系人，再用循环打印全部。
+**Exercise 2:** Build a contacts dictionary (name → phone number; you can make the numbers up), add one more contact, then print them all with a loop.
 
 ```python
 # ✏️ 练习 2：通讯录
@@ -248,16 +248,16 @@ contacts = {"小明": "138-0000-0001", "小红": "138-0000-0002"}
 try:
     assert len(contacts) >= 3, f"contacts 现在只有 {len(contacts)} 位联系人——先完成 TODO 1，再加一位"
     assert "小明" in contacts and "小红" in contacts, "原来的两位联系人不见了——新增联系人时不要把整个字典重写覆盖掉"
-    print(f"✅ 自检通过：通讯录里现在有 {len(contacts)} 位联系人！")
+    print(f"✅ Passed — 自检通过：通讯录里现在有 {len(contacts)} 位联系人！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 3：** 观测名单里有重复。用集合和 `sorted()` 去重、排序，打印出来。
+**Exercise 3:** An observation list has duplicates in it. Use a set and `sorted()` to remove the duplicates, sort it, and print it.
 
 ```python
 # ✏️ 练习 3：观测名单去重 + 排序
@@ -268,7 +268,7 @@ uniq = observed             # ← 改这一行
 print(uniq)
 ```
 
-**练习 4：累计和。** 把 `[1, 2, 3, 4]` 变成「走到每个数为止的总和」：`[1, 3, 6, 10]`。备一个 total 从 0 开始，每轮加一个数、把 total 存进新列表（做法和模块 2 的累加一样，只是这次把每一步的结果都留下来）。 循环里补的那两行，各写一句注释，说清在干什么。
+**Exercise 4: running totals.** Turn `[1, 2, 3, 4]` into "the total up to each number": `[1, 3, 6, 10]`. Keep a `total` starting at 0; each round, add one number and store the total into a new list (the same idea as the adding-up in Module 2, except this time you keep every step's result). On each of the two lines you fill in inside the loop, write a comment saying what it's doing.
 
 ```python
 # ✏️ 练习 4：累计和
@@ -286,16 +286,16 @@ print(running)
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert running == [1, 3, 6, 10], f"running 现在是 {running}，应是 [1, 3, 6, 10]——每轮先把 n 加进 total，再把 total 存进 running，顺序反了结果就错"
-    print("✅ 自检通过：累计和算对了！")
+    print("✅ Passed — 自检通过：累计和算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 5：取中间一段。** 把列表头尾各去掉一个，只留中间，存进新列表。原列表不能动——用切片，别用 pop（pop 是直接改原列表）。
+**Exercise 5: take the middle section.** Remove the first and last items of a list and keep only the middle, stored in a new list. The original list must not change — use a slice, not `pop` (`pop` edits the original list directly).
 
 ```python
 # ✏️ 练习 5：取中间一段
@@ -312,16 +312,16 @@ print("原列表：", letters)
 try:
     assert middle == ['b', 'c', 'd'], f"middle 现在是 {middle}，应是 ['b', 'c', 'd']——切片 [1:-1] 是从编号 1 取到编号 -1 之前"
     assert len(letters) == 5, f"letters 现在只剩 {len(letters)} 个——原列表被改动了，这道题要用切片，不能用 pop"
-    print("✅ 自检通过：中间段取对了，原列表没动！")
+    print("✅ Passed — 自检通过：中间段取对了，原列表没动！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 6（挑战）：数字母。** 数 `"exoplanet"` 里每个字母出现几次，存进字典。提示：循环每个字母，用 `.get(字母, 0) + 1` 计数（`.get()` 本讲讲过）。字符串能像列表一样逐个循环，本讲前面见过。
+**Exercise 6 (challenge): count the letters.** Count how many times each letter appears in `"exoplanet"` and store the counts in a dictionary. Hint: loop over the letters and count with `.get(letter, 0) + 1` (`.get()` was covered in this module). A string can be looped over letter by letter just like a list — you saw that earlier in this module.
 
 ```python
 # ✏️ 练习 6：数字母
@@ -339,41 +339,41 @@ print(counts)
 try:
     assert counts.get('e') == 2, f"counts 里 'e' 现在是 {counts.get('e')}，应是 2——检查计数那行是不是 counts[ch] = counts.get(ch, 0) + 1"
     assert sum(counts.values()) == 9, f"所有字母次数加起来是 {sum(counts.values())}，应是 9（exoplanet 一共 9 个字母）——是不是漏数了"
-    print("✅ 自检通过：字母数对了！")
+    print("✅ Passed — 自检通过：字母数对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-## 常见报错
+## Common errors
 
-- `IndexError: list index out of range`：编号超了。5 个元素只能用 0 到 4。
-- `KeyError`：字典里没这个键。先查拼写；拿不准用 `字典.get("键", 默认值)`，取不到不报错。
-- 改一个列表另一个跟着变：复制一份用 `list(原列表)`，原因以后细讲。
+- `IndexError: list index out of range`: the position is past the end. Five items can only use positions 0 to 4.
+- `KeyError`: the dictionary has no such key. Check the spelling first; when unsure, use `dict.get("key", default)` — it doesn't raise an error when the key is missing.
+- You change one list and another changes with it: make a copy with `list(original)`; the reason comes later.
 
-## 自查清单
+## Checklist
 
-- [ ] 索引从 0 开始，我会取元素、切片、append
-- [ ] 我会 insert / remove / pop、sort / sorted
-- [ ] 我会 max / min / sum / len
-- [ ] 我会建字典、按 key 取值、加新键
-- [ ] 「列表装字典」、嵌套取值、`.get()` 我见过
-- [ ] 推导式能看懂；元组不能改、集合去重，我知道
-- [ ] 六个练习做完了
-- [ ] （选做）我跑了自检格
+- [ ] Indexing starts at 0; I can fetch items, slice, and append
+- [ ] I can use insert / remove / pop and sort / sorted
+- [ ] I can use max / min / sum / len
+- [ ] I can build a dictionary, fetch by key, and add a new key
+- [ ] I've seen "dictionaries in a list", nested lookups, and `.get()`
+- [ ] I can read a comprehension; I know tuples can't change and sets remove duplicates
+- [ ] I finished all six exercises
+- [ ] (Optional) I ran the self-check cells
 
-下一讲：模块 4，函数。
+Next module: Module 4, functions.
 
-## 参考答案（先自己做，再看）
+## Reference answers (try it yourself first, then look)
 
-卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。
+If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
-<summary>点开看参考答案</summary>
+<summary>Click to see the reference answers</summary>
 
-**练习 1**：
+**Exercise 1**:
 
 ```python
 rain = [0, 5, 12, 3, 0, 8, 20]
@@ -382,9 +382,9 @@ wettest = rain.index(max(rain)) + 1
 print(f"最湿的是第 {wettest} 天")              # 第 7 天（编号 6，显示时 +1）
 ```
 
-为什么 +1：`index()` 给的是从 0 开始的编号，人说话的"第几天"从 1 开始。
+Why the +1: `index()` gives a position counted from 0, while a person saying "day number …" counts from 1.
 
-**练习 2**：
+**Exercise 2**:
 
 ```python
 contacts = {"小明": "138-0000-0001", "小红": "138-0000-0002"}
@@ -393,16 +393,16 @@ for name, phone in contacts.items():
     print(f"{name}：{phone}")
 ```
 
-**练习 3**：
+**Exercise 3**:
 
 ```python
 uniq = sorted(set(observed))
 print(uniq)   # 去重并排好序（中文按 Unicode 编码顺序排，和字典里的顺序不同，很正常）
 ```
 
-`set()` 负责去重，`sorted()` 负责排序——两个工具接力，正是这一讲想让你练的组合。
+`set()` does the deduplicating and `sorted()` does the sorting — two tools in relay, which is exactly the combination this module wants you to practise.
 
-**练习 4**：
+**Exercise 4**:
 
 ```python
 nums = [1, 2, 3, 4]
@@ -414,15 +414,15 @@ for n in nums:
 print(running)   # [1, 3, 6, 10]
 ```
 
-**练习 5**：
+**Exercise 5**:
 
 ```python
 middle = letters[1:-1]
 ```
 
-切片生成一个新列表，原列表不动。另一种做法是把头尾直接删掉（有些教材叫 chop）——那样原列表就变了，这道题不要。
+A slice builds a new list and leaves the original alone. The other approach is to delete the ends directly (some textbooks call it "chop") — but that changes the original list, which this exercise forbids.
 
-**练习 6**：
+**Exercise 6**:
 
 ```python
 counts = {}
@@ -431,6 +431,6 @@ for ch in word:
 print(counts)   # {'e': 2, 'x': 1, 'o': 1, 'p': 1, 'l': 1, 'a': 1, 'n': 1, 't': 1}
 ```
 
-这种「东西 → 次数」的字典有个名字，叫直方图。模块 5 数词频用的就是它。
+A dictionary of "thing → count" like this has a name: a histogram （直方图）. Module 5 uses exactly this to count word frequencies.
 
 </details>

@@ -1,31 +1,31 @@
-# 模块 0：环境与第一行代码
+# Module 0: Getting Set Up and Your First Line of Code
 
-不装软件，在浏览器里跑第一行代码。预计用时：约 1 小时。
+No software to install — run your first line of code right in the browser. Time needed: about 1 hour.
 
-> 【此处预留：老师的欢迎语，待补充】
+> [Reserved: the teacher's welcome message, to be added]
 
-交回什么，见 README「学完一讲，交回什么」；没收到 README 就问老师要。
+What to hand in after each module: see "学完一讲，交回什么" in the README. If you don't have the README, ask the teacher for it.
 
-## 讲解视频
+## Lesson video
 
-> 🎬 第一讲录课（模块 0 和模块 1 一起讲的）：https://meeting.tencent.com/crm/NXpxgp1w0d
-> 链接有效期到 2027-01-23，过期后找老师要新链接。
+> 🎬 Lesson 1 recording (Modules 0 and 1 taught together): https://meeting.tencent.com/crm/NXpxgp1w0d
+> The link expires on 2027-01-23. After that, ask the teacher for a new link.
 
-## Python 是什么
+## What Python is
 
-电脑特别听话，也特别死心眼：你让它干什么它干什么，但说错一个字，它就停下来问你什么意思。编程就是把要它干的事拆成一步一步、没有歧义的话写下来；Python 是写这些话的语言，长得接近英语。
+A computer is very obedient and very literal: it does exactly what you tell it, but get one character wrong and it stops and asks what you mean. Programming （编程） means breaking a job into steps and writing them down with no ambiguity. Python is the language you write those steps in, and it reads close to English.
 
-## 这个文件叫 Notebook
+## This file is called a Notebook
 
-两种格子：文字格是讲解；代码格点 ▶ 或按 Shift + Enter 运行，结果出现在格子下面。
+Two kinds of cells: text cells hold the explanations; code cells （代码格） run when you click ▶ or press Shift + Enter, and the result appears under the cell.
 
-三条规矩：只从上往下跑；刷新或断开后报错，从第一格重跑；改之前先「文件 → 在云端硬盘中保存副本」——不存副本，关页面改动就没了。
+Three rules: run cells from top to bottom only; if you refresh or get disconnected and things break, re-run from the first cell; before changing anything, use File → Save a copy in Drive — without a copy, your changes are gone when the page closes.
 
-## 第一行代码
+## Your first line of code
 
-`print`：把括号里的东西显示出来。文字要加引号——引号告诉电脑：这是文字，照原样显示。
+`print`: show whatever is inside the brackets. Text needs quotes — the quotes tell the computer: this is text, show it exactly as written.
 
-**问题：** 让电脑显示一句话：「你好，Python！」
+**Problem:** Make the computer show one sentence: 「你好，Python！」
 
 ```python
 # ✏️ 先自己试：显示一句话
@@ -33,14 +33,14 @@
 pass   # ← 把 pass 换成你的一行
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 print("你好，Python！")
 print("这是我写的第一行代码。")
 ```
 
-再试一个：`print` 里放算式、不加引号，就是让它算。
+One more: put a calculation inside `print`, with no quotes, and it works it out.
 
 ```python
 print(3 + 4)
@@ -48,20 +48,20 @@ print(6 * 7)
 print(365 * 24)   # 一年有多少小时？
 ```
 
-## 注释
+## Comments
 
-`#` 开头的是注释，写给人看的，电脑跳过不执行。
+A line starting with `#` is a comment （注释）: written for people to read, the computer skips it.
 
-写练习时也这样：在关键的一行后面写一句，说清这段在算什么。主要是写给三天后的自己看——到时候你也会忘。
+Do the same in your exercises: after a key line, write one short comment saying what that line is calculating. You're mostly writing it for yourself three days from now — by then you'll have forgotten too.
 
 ```python
 # 下面这行在计算：一周有多少分钟
 print(7 * 24 * 60)
 ```
 
-## 故意犯个错：看报错
+## Make a mistake on purpose: reading errors
 
-下面这格用 `try/except` 安全地演示一次报错：先试着跑，出错就转去把错误信息打出来。平时写代码不用这么包。
+The cell below uses `try/except` to demonstrate an error （报错） safely: it tries to run, and if something goes wrong it prints the error message instead. You don't normally wrap your own code like this.
 
 ```python
 try:
@@ -71,21 +71,21 @@ except Exception as e:
     print("错误说明：", e)
 ```
 
-这次的错误类型是 `NameError`。真实报错再长，结构都一样：最后一行是错误类型加说明，**先看最后一行**；往上是出错的行号和那行代码。
+This time the error type is `NameError`. Real error messages can be long, but the structure is always the same: the last line gives the error type and a short explanation — **read the last line first**; above it are the line number and the line of code that failed.
 
-新手最常撞见的三种错：
+The three errors beginners hit most:
 
-| 错误类型 | 意思 | 多半是什么原因 |
+| Error type | Meaning | Usual cause |
 |---|---|---|
-| `SyntaxError` | 语法错误 | 引号没成对、用了中文标点、少了冒号 |
-| `NameError` | 名字不存在 | 文字没加引号、拼错、没赋值就用 |
-| `TypeError` | 类型不对 | 文字和数字直接相加 |
+| `SyntaxError` | Grammar error | Unpaired quotes, Chinese punctuation, a missing colon |
+| `NameError` | The name doesn't exist | Text without quotes, a typo, using a name before assigning it |
+| `TypeError` | Wrong type | Adding text and a number directly |
 
-求助时发三样：出错那格代码、报错最后一行、你想让它干什么。
+When you ask for help, send three things: the code in the failing cell, the last line of the error, and what you wanted it to do.
 
-## 自己试试
+## Try it yourself
 
-**练习 1：** 把下面这格改成你自己的：`___` 换成你的名字，再写一句今天想对自己说的话。改完运行。
+**Exercise 1:** Change the cell below into your own: replace `___` with your name, then write one sentence you'd like to say to yourself today. Run it when you're done.
 
 ```python
 # ✏️ 练习 1：改一改，再运行
@@ -99,22 +99,22 @@ print(my_sentence)
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert my_sentence != "___" and my_sentence.strip() != "", "my_sentence 还是占位符 ___——把练习 1 里 my_sentence 的 ___ 换成你自己的一句话、运行那一格，再回来运行自检"
-    print("✅ 自检通过：第一句属于你自己的代码写好了！")
+    print("✅ Passed — 自检通过：第一句属于你自己的代码写好了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 1 那一格（把两个 ___ 都换掉），再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 1 那一格（把两个 ___ 都换掉），再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 2：找错题（不用写代码）。** 下面三行各错一处，先猜会报哪种错，再对模块末尾的参考答案：
+**Exercise 2: spot the error (no code to write).** Each of the three lines below has exactly one mistake. Guess which error each one raises, then check the reference answers at the end of the module:
 
 1. `print("你好)` 
-2. `print(年龄)`（从没给「年龄」赋过值）
+2. `print(年龄)` (the name 「年龄」 was never assigned a value)
 3. `print("我今年" + 15)`
 
-**练习 3：自我介绍升级版。** 先把名字存进变量，再用 f-string 嵌进句子（模块 1 细讲，这里照样子改）：`___` 换成你的名字，运行。做完跑紧接着的自检格。
+**Exercise 3: a better self-introduction.** Store your name in a variable first, then fit it into a sentence with an f-string (Module 1 explains f-strings properly; here just follow the pattern): replace `___` with your name and run it. When you're done, run the self-check cell right after it.
 
 ```python
 # ✏️ 练习 3：自我介绍升级版
@@ -127,16 +127,16 @@ print(f"你好，我是{name}，我正在学 Python！")
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert name != "___", "name 还是 ___，先把练习 3 里的 ___ 换成你的名字、运行那一格，再回来运行自检"
-    print(f"✅ 自检通过！你好，{name}，我们继续。")
+    print(f"✅ Passed — 自检通过！你好，{name}，我们继续。")
 except NameError:
-    print("⏳ 还没完成：先运行练习 3 那一格（把 ___ 换成你的名字），再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 3 那一格（把 ___ 换成你的名字），再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 4：** 让电脑算一笔账：一星期有多少秒？乘法写 `*`，算式可以直接写进变量。
+**Exercise 4:** Make the computer do a sum: how many seconds are in a week? Multiplication is written `*`, and you can write the calculation straight into a variable.
 
 ```python
 # ✏️ 练习 4：一星期有多少秒
@@ -151,59 +151,59 @@ print("一星期有", seconds, "秒")
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert seconds == 604800, f"seconds 现在是 {seconds}，应是 604800——一星期是 7 天，一天 24 小时、一小时 60 分钟、一分钟 60 秒，逐个乘起来"
-    print("✅ 自检通过：一星期 604,800 秒，算对了！")
+    print("✅ Passed — 自检通过：一星期 604,800 秒，算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-## 常见报错
+## Common errors
 
-- `SyntaxError`：多半是引号没成对，或用了中文标点。代码里的引号、括号、逗号必须是英文半角。
-- 红字一大片：先看最后一行，错误类型在那。
+- `SyntaxError`: usually unpaired quotes, or Chinese punctuation. Quotes, brackets and commas in code must be English half-width characters.
+- A big block of red text: read the last line first — the error type is there.
 
-## 自查清单
+## Checklist
 
-- [ ] 我能说出编程和 Python 是什么
-- [ ] 第一个代码格跑成功了
-- [ ] 文字加引号、算式不加，我知道
-- [ ] `#` 后面是注释，我知道；练习里我给关键行写了注释
-- [ ] 练习 1 改出了自己的句子
-- [ ] 四个练习做完了
-- [ ] （选做）我跑了自检格
+- [ ] I can say what programming and Python are
+- [ ] My first code cell ran successfully
+- [ ] I know: quotes for text, no quotes for calculations
+- [ ] I know what's after `#` is a comment; I wrote comments on key lines in my exercises
+- [ ] Exercise 1 now has my own sentence in it
+- [ ] I finished all four exercises
+- [ ] (Optional) I ran the self-check cells
 
-下一讲：模块 1，变量与数据类型。
+Next module: Module 1, variables and data types.
 
-## 参考答案（先自己做，再看）
+## Reference answers (try it yourself first, then look)
 
-卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。
+If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
-<summary>点开看参考答案</summary>
+<summary>Click to see the reference answers</summary>
 
-**练习 1**：形式不唯一，例如：
+**Exercise 1**: the form is up to you, for example:
 
 ```python
 print("我叫小宇，今天开始学 Python。")
 print("今天天气不错，适合写代码。")
 ```
 
-**练习 2（找错题）**：
+**Exercise 2 (spot the error)**:
 
-1. `SyntaxError`——引号没成对（少了后半个引号）；
-2. `NameError`——"年龄"从没被赋值，电脑不认识这个名字（如果本意是显示文字，应写 `print("年龄")`）；
-3. `TypeError`——字符串和整数不能直接相加；改成 f-string：`print(f"我今年{15}岁")`，或先转换：`print("我今年" + str(15) + "岁")`。
+1. `SyntaxError` — the quotes aren't paired (the closing quote is missing);
+2. `NameError` — "年龄" was never assigned, so the computer doesn't know this name (if you meant to show the text, write `print("年龄")`);
+3. `TypeError` — a string and an integer can't be added directly; use an f-string instead: `print(f"我今年{15}岁")`, or convert first: `print("我今年" + str(15) + "岁")`.
 
-**练习 3**：形式不唯一，例如：
+**Exercise 3**: the form is up to you, for example:
 
 ```python
 name = "小宇"
 print(f"你好，我是{name}，我正在学 Python！")
 ```
 
-**练习 4**：
+**Exercise 4**:
 
 ```python
 seconds = 7 * 24 * 60 * 60

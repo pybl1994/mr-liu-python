@@ -1,124 +1,122 @@
-# 零基础 Python：边学边做
+# Python from Zero: Learn by Doing （零基础 Python：边学边做）
 
-我是 Binghan。这套教程是我给完全零基础的学生写的，一共 8 讲，每讲一个 Jupyter Notebook，在浏览器里打开就能学，不用先装软件。每讲先看一小段讲解，运行几格代码，再做几道自己写的练习。
+Hi, I'm Binghan. I wrote this course for complete beginners. It has 8 modules, one Jupyter Notebook each; open one in the browser and you can start — no software to install first. In each module you read a short explanation, run a few cells of code, then do a few exercises you write yourself.
 
-下载和提问去 GitHub 仓库：[github.com/pybl1994/mr-liu-python](https://github.com/pybl1994/mr-liu-python)。网站上也有这一课：[Binghan & Friends](https://pybl1994.github.io/) 的 Learning Resources → Computing。
+Downloads and questions live in the GitHub repository: [github.com/pybl1994/mr-liu-python](https://github.com/pybl1994/mr-liu-python). The course is also on my website: [Binghan & Friends](https://pybl1994.github.io/), under Learning Resources → Computing.
 
-## 怎么开始
+## How to start
 
-先记住三件事。用电脑学，浏览器用 Chrome，手机屏幕太小，代码格不好操作。从模块 0 开始按顺序学，不要跳讲，后面的讲默认你学过前面的。老师一次只发当前这一讲的 `.ipynb` 文件，外加这一讲的讲义 PDF（可选）。学完交回、反馈完，再发下一讲。手里有整个教程包也一样，只打开当前讲次的文件。
+Three things to remember first. Study on a computer, in Chrome — a phone screen is too small and code cells are awkward on it. Start at Module 0 and go in order; don't skip modules, because later ones assume you've done the earlier ones. The teacher sends one module at a time — that module's `.ipynb` file, plus its handout PDF (optional). Study it, hand it back, get feedback, then the next module arrives. If you have the whole pack anyway, still only open the current module's files.
 
-### 方式一：Google Colab（推荐，不用装任何东西）
+### Option 1: Google Colab (recommended — nothing to install)
 
-1. 把老师发的 `.ipynb` 文件下载到电脑上，记住存在哪个文件夹，不要改文件名。
-2. 打开 [Google Colab](https://colab.research.google.com)，用 Google 账号登录。没有 Google 账号，先告诉老师，不要自己卡在这里。
-3. 点左上角菜单「文件 → 打开笔记本」，在弹出的窗口里选「上传」标签页，把文件拖进去，或点选上传。
-4. 打开后先存一份自己的副本：菜单「文件 → 在云端硬盘中保存副本」。之后就在副本里学，改动会自动保存。不存副本，关掉页面改动就没了。这一步最容易漏，别漏。
-5. 从最上面一格开始，从上到下学。文字格读一读，代码格点左边的 ▶ 运行，或按 `Shift + Enter`。不要跳着运行，后面的格子要用前面算出的结果，跳跑会报「变量不存在」。
-6. 遇到「自己试试」的练习，先自己写，再运行。紧跟着的「自检」格运行一下就知道对不对：⏳ 是还没做完，❌ 是还差一点，提示里会写差在哪，✅ 是通过。先别读自检格的代码。
-7. 每讲开头的视频区如果还是「【视频链接待替换】」的占位文字，直接跳过，从讲解开始学，不用等。
-8. 中途休息没关系，记下学到哪一格。下次打开副本，先从最上面重新运行到那一格，再继续。云端电脑重启后，之前算出的结果会被清空，这是正常的，不是你弄坏了。
-9. 每讲最后有「自查清单」。不用在文件里打勾，心里逐条确认「这个我会」就行。有不会的，记下来写进反馈。
+1. Download the `.ipynb` file the teacher sent to your computer. Remember which folder it's in, and don't rename it.
+2. Open [Google Colab](https://colab.research.google.com) and sign in with a Google account. If you don't have a Google account, tell the teacher first — don't get stuck here on your own.
+3. Click the top-left menu "File → Open notebook", choose the "Upload" tab in the window that pops up, and drag the file in, or click to upload it.
+4. Once it's open, save your own copy first: menu "File → Save a copy in Drive". From then on you study in the copy, and your changes save automatically. No copy, and your changes are gone when the page closes. This is the step people miss most easily — don't miss it.
+5. Start at the very top cell and work down. Read the text cells; run code cells by clicking the ▶ on the left, or pressing `Shift + Enter`. Don't run cells out of order — later cells use results the earlier ones worked out, and skipping ahead gets you a "variable doesn't exist" error.
+6. When you reach a "Try it yourself" exercise, write it yourself first, then run it. Run the self-check cell right after it and you'll know whether it's right: ⏳ means not finished yet, ❌ means not quite — the message says what's missing — and ✅ means passed. Don't read the self-check cell's code first.
+7. If the video area at the start of a module still shows placeholder text like "[Video link to be replaced]", skip it and start from the explanations. No need to wait.
+8. It's fine to take a break. Note which cell you got to. Next time you open the copy, run again from the top down to that cell, then carry on. After the cloud computer restarts, results worked out earlier are cleared — that's normal, you didn't break anything.
+9. Every module ends with a checklist. You don't tick it off in the file; just go through it in your head and confirm "I can do this" for each line. Anything you can't do, write it down for your feedback.
 
-### 方式二：本地 Jupyter（老师明确让你用时才用）
+### Option 2: local Jupyter (only when the teacher tells you to)
 
-零基础默认用方式一，不要自己折腾安装。老师让你用本地的话：电脑装好 Python 3.10 以上，在终端运行 `pip install notebook numpy pandas matplotlib`，再在教程文件夹里运行 `jupyter notebook`，浏览器会自动打开，点 `.ipynb` 文件就能学。学完在终端按 `Ctrl + C` 停掉。内容和 Colab 一样。
+By default, beginners use Option 1 — don't wrestle with installing things. If the teacher asks you to work locally: install Python 3.10 or newer, run `pip install notebook numpy pandas matplotlib` in a terminal, then run `jupyter notebook` inside the course folder. The browser opens by itself; click an `.ipynb` file and study. When you're done, press `Ctrl + C` in the terminal to stop it. The content is the same as Colab.
 
-### 每讲长什么样
+### What each module looks like
 
-每讲的结构都一样：讲解视频占位（有链接就先看，没有就跳过）、讲解和示例、自己试试、自检、常见报错、自查清单、折叠的参考答案。参考答案先做后看。
+Every module has the same structure: a video slot (watch first if there's a link, skip it if there isn't), explanations and examples, "Try it yourself", self-checks, common errors, a checklist, and the folded reference answers. Do first, look at the answers after.
 
-每讲大约 1 到 2 小时。模块 2、3、6、7 偏长，可以分两次学完。卡住超过 10 分钟，先看本讲的「常见报错」。还不行，把报错的最后一行截图发给老师，并说明卡在第几讲、哪个练习。
+Each module takes about 1 to 2 hours. Modules 2, 3, 6 and 7 run longer and can be split across two sittings. If you're stuck for more than 10 minutes, look at that module's "Common errors" first. Still stuck: screenshot the last line of the error and send it to the teacher, saying which module and which exercise you're on.
 
-## 学完一讲，交回什么
+## What to hand back after each module
 
-两样东西发给老师，微信就行。老师确认后再发下一讲。
+Two things, sent to the teacher — WeChat is fine. The next module comes after the teacher has confirmed.
 
-一是学完的笔记本文件：在 Colab 里点「文件 → 下载 → 下载 .ipynb」，把下载下来的文件发给老师，文件名不用改。实在下载不了，就截三张图：每道「自己试试」练习格的运行结果、自检格的 ✅ 或 ❌ 结果。
+First, the finished notebook file: in Colab, click "File → Download → Download .ipynb" and send the downloaded file to the teacher, name unchanged. If downloading really won't work, send three screenshots instead: the run results of each "Try it yourself" exercise cell, and the self-check cells' ✅ or ❌ results.
 
-二是反馈四问。复制下面的模板，逐条填，写短句就行：
+Second, the four feedback questions. Copy the template below and fill it in, one short sentence per line:
 
 ```
-【模块 X 反馈】
-1. 卡住的地方：（哪一格/哪道练习，停了大概多久，最后怎么过去的；没卡住就写「没卡住」）
-2. 实际用时：（大约几小时几分钟）
-3. 看不懂的词：（哪个术语或哪句话；没有就写「没有」）
-4. 练习完成情况：（「自己试试」做了几道、哪道没做出来、自检格是 ✅ 还是 ❌）
+【Module X feedback】
+1. Where I got stuck （卡住的地方）: (which cell / which exercise, roughly how long, how I got past it in the end; if nothing, write "didn't get stuck")
+2. Time it actually took （实际用时）: (about how many hours and minutes)
+3. Words I didn't understand （看不懂的词）: (which term or which sentence; if none, write "none")
+4. Exercises done （练习完成情况）: (how many of the "Try it yourself" I did, which one I couldn't finish, whether the self-checks were ✅ or ❌)
 ```
 
-## 课程目录
+## Course map
 
-| 讲 | 笔记本文件 | 主题 | 内容 |
+| Module | Notebook file | Topic | What's in it |
 |---|---|---|---|
-| 模块 0 | `module0_hello_python.ipynb` | 环境与第一行代码 | Python 是什么、用 Colab 运行第一行代码、注释 |
-| 模块 1 | `module1_variables_and_types.ipynb` | 变量与数据类型 | 变量、int/float/str/bool、运算、f-string |
-| 模块 2 | `module2_conditions_and_loops.ipynb` | 条件与循环 | if/elif/else、for、while、break/continue、range 步长、enumerate |
-| 模块 3 | `module3_lists_and_dicts.ipynb` | 列表与字典 | 索引与切片、列表统计、insert/remove/pop、排序、字典、"列表装字典"、元组与集合 |
-| 模块 4 | `module4_functions.ipynb` | 函数 | def、参数与默认值、return 与 print 的区别 |
-| 模块 5 | `module5_strings_and_files.ipynb` | 字符串与文件概念 | 字符串方法、split/join、文件与 CSV 的概念、模拟解析 CSV |
-| 模块 6 | `module6_numpy_pandas.ipynb` | NumPy 与 Pandas 入门 | 数组整体运算、DataFrame、筛选/排序/分组前奏、matplotlib 画图（折线/柱状/散点/显示图片） |
-| 模块 7 | `module7_mini_project.ipynb` | 小项目 | 走完一次完整数据探索：问题→数据→统计→图→结论 |
-| 模块 8 | `module8_machine_learning.ipynb` | 机器学习：鸢尾花决策树 | 训练集与测试集分开、决策树、准确率、改 max_depth 看变化（演示讲） |
-| 模块 9 | `module9_deep_learning.ipynb` | 深度学习：手写数字 | 神经网络（MLP）、隐藏层、看模型认错的图、两种考法：随机拆分与按组拆分（演示讲） |
+| Module 0 | `module0_hello_python.ipynb` | Getting set up & your first line of code | What Python is, running your first line in Colab, comments |
+| Module 1 | `module1_variables_and_types.ipynb` | Variables and data types | Variables, int/float/str/bool, arithmetic, f-strings |
+| Module 2 | `module2_conditions_and_loops.ipynb` | Conditions and loops | if/elif/else, for, while, break/continue, the step in range, enumerate |
+| Module 3 | `module3_lists_and_dicts.ipynb` | Lists and dictionaries | Indexing and slicing, list statistics, insert/remove/pop, sorting, dictionaries, "dictionaries in a list", tuples and sets |
+| Module 4 | `module4_functions.ipynb` | Functions | def, parameters and defaults, return vs print |
+| Module 5 | `module5_strings_and_files.ipynb` | Strings and the idea of files | String methods, split/join, what files and CSV are, parsing a mock CSV |
+| Module 6 | `module6_numpy_pandas.ipynb` | First steps with NumPy & Pandas | Whole-array arithmetic, DataFrame, filtering/sorting/a first look at grouping, matplotlib plots (line/bar/scatter/showing images) |
+| Module 7 | `module7_mini_project.ipynb` | A mini project | One complete data exploration: question → data → statistics → chart → conclusion |
+| Module 8 | `module8_machine_learning.ipynb` | Machine learning: the iris decision tree | Training set kept separate from test set, decision trees, accuracy, changing max_depth (teacher-led demo) |
+| Module 9 | `module9_deep_learning.ipynb` | Deep learning: handwritten digits | Neural networks (MLP), hidden layers, looking at the pictures the model gets wrong, two ways of testing: random split vs split by group (teacher-led demo) |
 
-模块 8、9 是演示讲，由老师带着做，不用自己从头写，不算在前面的 8 讲里。先把 8 讲学完，这两讲上课时跟着老师跑一遍就行。
+Modules 8 and 9 are demo modules, led by the teacher — you don't write them from scratch, and they don't count among the 8 modules above. Finish the 8 first; in class you just run through these two with the teacher.
 
-## 讲义和速查表
+## Handouts and the cheat sheet
 
-每一讲都有一份讲义，内容和笔记本一致，在 `handouts/` 文件夹里，文件名与笔记本对应（`module0_hello_python_讲义.pdf` 等），另有同名的 `.md` 源文件。还有一张一页的速查表：`handouts/cheatsheet_python_速查表.pdf`，覆盖全课的语法，可以打印出来放在手边。想自己改讲义，改 `.md`；或者改笔记本后运行 `python make_pdfs.py` 重新生成。
+Every module has a handout with the same content as the notebook, in the `handouts/` folder, named to match the notebook (`module0_hello_python_讲义.pdf` and so on), with a `.md` source file of the same name. There's also a one-page cheat sheet, `handouts/cheatsheet_python_速查表.pdf`, covering the whole course's syntax — print it and keep it beside you. To change a handout yourself, edit the `.md`; or edit the notebook and run `python make_pdfs.py` to regenerate.
 
-## 常见问题
+## Common questions
 
-**没有 Google 账号，用不了 Colab 怎么办？**
-先告诉老师，别自己卡住。也可以改用方式二（本地 Jupyter），内容一样。
+**I don't have a Google account, so I can't use Colab. What now?**
+Tell the teacher first — don't sit stuck on your own. You can also use Option 2 (local Jupyter); the content is the same.
 
-**每讲开头的视频还是占位，能学吗？**
-能。直接跳过，从讲解开始学。讲解文字本身是完整的，视频以后补。
+**The video at the start of a module is still a placeholder. Can I still study?**
+Yes. Skip it and start from the explanations. The written explanations are complete on their own; the videos get added later.
 
-**自检格是 ❌ 怎么办？**
-提示里会写差在哪。回练习格改完，再运行一次自检。还是不行，展开本讲最后的参考答案对照，看完合上，自己重写一遍。
+**A self-check says ❌. What do I do?**
+The message tells you what's missing. Go back to the exercise cell, fix it, and run the self-check again. Still not working: open the reference answers at the end of the module and compare, then close them and rewrite it yourself.
 
-**参考答案能直接抄吗？**
-不行。先自己做，卡住 10 分钟以上再展开看。抄一遍，等于这一道没练。
+**Can I just copy the reference answers?**
+No. Do it yourself first; only open them after you've been stuck for more than 10 minutes. Copying one through means that exercise was never practised.
 
-**能跳讲吗？先学模块 6 行不行？**
-不行。后面的讲默认你学过前面的，跳讲会在奇怪的地方报错。
+**Can I skip a module? Start at Module 6, say?**
+No. Later modules assume the earlier ones; skipping will have you erroring in strange places.
 
-**学完 8 讲是什么水平？**
-能读懂、能改动简单的 Python 程序，能自己写小的数据处理脚本：读表、筛选、统计、画图。这离熟练还远，后面靠自己多写。
+**What level am I at after the 8 modules?**
+You can read and modify simple Python programs, and write small data-handling scripts of your own: read a table, filter it, do statistics, plot it. That's still far from fluent — from there it's about writing more of your own.
 
-**手机上能学吗？**
-不建议。代码格在手机上不好操作，用电脑。
+**Can I study on my phone?**
+Not recommended. Code cells are awkward to work with on a phone; use a computer.
 
-## 学完之后往哪走
+## Where to go after this course
 
-8 讲学完，按兴趣选一条：
+Once the 8 modules are done, pick a direction by interest:
 
-- 数据方向（进阶讲）：读真实 CSV 文件、数据清洗、更多图表。是模块 5、7 的加深，等老师发进阶讲。
-- 机器学习入门：微软的 ML-For-Beginners，在 GitHub 搜 `microsoft/ML-For-Beginners`（MIT 开源）。每课是讲义加练习，接在这套后面。
-- 多练手：Exercism 的 Python 练习（https://exercism.org/tracks/python），一百五十道左右带自动测试的练习，按概念一道道解锁。用它做本教程之外的加练。
-- 科研数据课题：后半程例子里用的行星、天气数据不是随便选的。学完之后，可以拿真实数据做一个小课题。
+- The data direction (advanced modules): reading real CSV files, data cleaning, more chart types. A deepening of Modules 5 and 7 — wait for the teacher to send the advanced modules.
+- Machine learning for beginners: Microsoft's ML-For-Beginners — search GitHub for `microsoft/ML-For-Beginners` (open source, MIT). Each lesson is a handout plus exercises, and it picks up where this course leaves off.
+- More practice: Exercism's Python exercises (https://exercism.org/tracks/python) — around 150 exercises with automatic tests, unlocked concept by concept. Use them as extra practice outside this course.
+- A research-data project: the planets and weather data in the later examples weren't picked at random. After the course, you can take real data and do a small project with it.
 
-## 文件清单
+## File list
 
 ```
 python-tutorial/
-├── README.md                       学员先看这个
-├── module0_hello_python.ipynb      模块 0 到 7 的笔记本（Colab / Jupyter 都能打开）
+├── README.md                       Start here if you're a student
+├── module0_hello_python.ipynb      The notebooks for Modules 0 to 7 (open in Colab / Jupyter)
 ├── ... module7_mini_project.ipynb
-├── module8_machine_learning.ipynb  模块 8、9 的演示讲笔记本（老师带着做）
+├── module8_machine_learning.ipynb  The Module 8 and 9 demo notebooks (teacher-led)
 ├── module9_deep_learning.ipynb
-├── handouts/                       每讲的讲义 PDF 和同名 .md 源文件，另有一页速查表
-├── html/                           已运行版 HTML，在线阅读用
-├── make_pdfs.py                    由笔记本重新生成讲义（老师维护用）
-└── 老师用的文件：TEACHER_RUNBOOK.md（操作单）、FEEDBACK.md（反馈记录）、
-    ITERATION_LOG.md（迭代日志）、CHANGELOG.md（版本记录）、STYLE_GUIDE.md（讲解规矩）、
-    CREDITS.md（参考来源）、COMPARISON.md（对标报告）、REPO_PLAN.md、RELEASE_NOTES.md
-    许可证：LICENSE（内容）、LICENSE-CODE（代码）
+├── handouts/                       Each module's handout PDF and same-named .md source, plus a one-page cheat sheet
+├── html/                           Run versions in HTML, for reading online
+├── make_pdfs.py                    Regenerates the handouts from the notebooks (teacher's maintenance tool)
+└── The teacher's files: TEACHER_RUNBOOK.md (runbook), FEEDBACK.md (feedback log), ITERATION_LOG.md (iteration log), CHANGELOG.md (version history), STYLE_GUIDE.md (explanation rules), CREDITS.md (sources), COMPARISON.md (benchmarking report), REPO_PLAN.md, RELEASE_NOTES.md
+    Licences: LICENSE (content), LICENSE-CODE (code)
 ```
 
-## 许可证
+## Licence
 
-本教程采用双许可证：讲解文字、讲义与速查表采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh)（署名—非商业性使用—相同方式共享）——老师和学生可自由使用、改编和分享，但不得用于商业目的，改编版须以相同许可证发布；示例与练习代码采用 MIT 许可证，可自由用于你自己的任何项目。 / The lessons and handouts are licensed under CC BY-NC-SA 4.0 (free for non-commercial teaching and learning, with attribution and share-alike); the code is under the MIT License — use it in your own projects freely.
+This course is dual-licensed: the explanation text, handouts and cheat sheet are under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (attribution — non-commercial — share-alike) — teachers and students may use, adapt and share them freely, but not for commercial purposes, and adaptations must be released under the same licence; the example and exercise code is under the MIT License and can be used freely in your own projects. / 本教程的讲解文字、讲义与速查表采用 CC BY-NC-SA 4.0；示例与练习代码采用 MIT 许可证。
 
-本教程的讲解文字与示例代码均为原创。参考来源及其许可证核查结果见 `CREDITS.md`。
+The explanation text and example code in this course are original. The sources I drew on, and the checks of their licences, are in `CREDITS.md`.

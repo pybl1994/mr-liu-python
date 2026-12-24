@@ -1,21 +1,21 @@
-# 模块 6：NumPy 与 Pandas 入门
+# Module 6: First Steps with NumPy and Pandas
 
-NumPy 管成批数字的计算，Pandas 管带标签的表格。这一讲用它们分析一小份系外行星数据。预计用时：约 1.5–2 小时。Colab 里都装好了。
+NumPy handles calculations on batches of numbers; Pandas handles tables with labels. In this module you'll use them to analyse a small set of exoplanet data. Time needed: about 1.5–2 hours. Both are already installed in Colab.
 
-## 讲解视频
+## Lesson video
 
-> 【视频链接待替换】`［此处粘贴我们的会议/录课链接］`。还没发就跳过这一格往下学。
+> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
 
-## 为什么换工具
+## Why change tools
 
-数据到了几千、几万行，手写循环又慢又长。两个帮手：
+Once data runs to thousands or tens of thousands of rows, hand-written loops get slow and long. Two helpers:
 
-- **NumPy**：「数组」能整体运算，一个命令几万个数字一起算完；
-- **Pandas**：管表格，像 Excel：有行有列，每列有名字。筛选、排序、统计都靠它。
+- **NumPy**: an "array （数组）" calculates as a whole — one command works on tens of thousands of numbers at once;
+- **Pandas**: looks after tables, like Excel: rows and columns, every column with a name. Filtering, sorting and statistics all run through it.
 
-先看 NumPy：
+NumPy first:
 
-**问题：** 把一周最高温 [21, 23, 19, 25, 22] 做成 NumPy 数组：整体换算成华氏打印；再打印平均、最高、最低，和超过 22 度的天数。
+**Problem:** Turn one week of high temperatures, [21, 23, 19, 25, 22], into a NumPy array: convert the whole lot to Fahrenheit and print it; then print the mean, the highest, the lowest, and how many days went over 22 degrees.
 
 ```python
 # ✏️ 先自己试：让一整排数字一起算
@@ -25,7 +25,7 @@ NumPy 管成批数字的计算，Pandas 管带标签的表格。这一讲用它�
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 import numpy as np            # 约定俗成的简写：把 numpy 请进来，起名 np
@@ -37,11 +37,11 @@ print("最高：", temps_c.max(), " 最低：", temps_c.min())
 print("超过 22 度的天数：", (temps_c > 22).sum())   # 先得到一串 True/False，再数 True 的个数
 ```
 
-注意第二行：`temps_c * 9 / 5 + 32`，列表不能这么写。一整排数字一起算，这是 NumPy 最核心的本事。
+Look at the second line: `temps_c * 9 / 5 + 32` — a list can't be written this way. A whole row of numbers calculated at once: that's NumPy's core skill.
 
-## Pandas：一张有名字的表
+## Pandas: a table with names
 
-数据先组织成字典，再变成 **DataFrame**：键是列名，值是这一列的数据。下面是系外行星（太阳系之外的行星）教学数据，数值是近似值，只用来练手：
+Organise the data into a dictionary first, then turn it into a **DataFrame**: the keys are the column names, the values are that column's data. Below is teaching data on exoplanets (planets outside the Solar System); the numbers are approximations, just for practice:
 
 ```python
 import pandas as pd
@@ -55,7 +55,7 @@ planets = pd.DataFrame({
 planets
 ```
 
-先学几个最常用的动作：
+Learn a few of the most common moves first:
 
 ```python
 print(planets.head(3))                 # 看前 3 行
@@ -63,9 +63,9 @@ print(planets.describe())              # 一键统计：每列的平均、最大
 print(planets.sort_values("距离_光年"))  # 按距离从近到远排序
 ```
 
-**筛选**：给一个条件，只留下满足条件的行。比如挑半径小于 1.5 倍地球的行星——越接近地球越值得多看：
+**Filtering （筛选）**: give it a condition and keep only the rows that meet it. For instance, pick out the planets with a radius under 1.5 Earths — the closer to Earth, the more worth a look:
 
-**问题：** 从 planets 里筛出半径小于 1.5 倍地球的行星，打印出来，再打印它们的平均距离；然后给 planets 加一列「是近邻」：距离小于 50 光年的记 True。
+**Problem:** Filter `planets` down to the planets with a radius under 1.5 Earth radii and print them, then print their average distance. After that, add a column 「是近邻」 to `planets`: True when the distance is under 50 light-years.
 
 ```python
 # ✏️ 先自己试：筛行星，再加一列
@@ -75,7 +75,7 @@ print(planets.sort_values("距离_光年"))  # 按距离从近到远排序
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 small = planets[planets["半径_地球倍"] < 1.5]
@@ -87,11 +87,11 @@ planets["是近邻"] = planets["距离_光年"] < 50
 planets
 ```
 
-模块 5 手写循环拆 CSV、一个个数着统计，Pandas 一两行就办了。你先手写过，才知道这几行背后在干什么。工具是省力气的，不是省脑子的。
+In Module 5 you split CSV by hand with loops and counted statistics one by one; Pandas does it in a line or two. You did it by hand first, so you know what those lines are doing behind the scenes. Tools save effort, not thinking.
 
-## groupby：先认个脸
+## groupby: get to know its face
 
-「按某个标签分组，分别统计」——比如按「是不是近邻」分组，比两组行星的平均距离。工具叫 **`groupby`**。模块 7 要用，这里先认脸：
+"Group by some label, then do statistics on each group" — for example, group by "is it a near neighbour" and compare the two groups' average distances. The tool is called **`groupby` （分组统计）**. Module 7 will use it; here, just get to know its face:
 
 ```python
 # planets["是近邻"] 是上一节刚加的列（距离 < 50 光年为 True）
@@ -100,15 +100,15 @@ print(grouped)
 # 读法：False 组（远处行星）的平均距离、True 组（近邻）的平均距离，一次算清
 ```
 
-句式记住就行：`groupby("按哪列分组")["统计哪列"].统计方法()`。
+Just remember the sentence shape: `groupby("group by which column")["do statistics on which column"].statistic()`.
 
-## 画图：把数据变成图
+## Plotting: turn data into pictures
 
-一排数字看不出高低，画成图一眼就明白。画图工具叫 matplotlib，动作就几个：先 `import matplotlib.pyplot as plt` 请进来；连线用 `plt.plot`，柱子用 `plt.bar`，散点用 `plt.scatter`，显示图片用 `plt.imshow`；最后 `plt.show()` 把图亮出来。图上写字三行：`plt.title` 标题、`plt.xlabel` 横轴名、`plt.ylabel` 纵轴名。
+A row of numbers doesn't show highs and lows; drawn as a picture, it's obvious at a glance. The plotting tool is called matplotlib, and there are only a few moves: bring it in with `import matplotlib.pyplot as plt`; lines with `plt.plot`, bars with `plt.bar`, scatter points with `plt.scatter`, show an image with `plt.imshow`; and finally `plt.show()` brings the picture out. Three lines put words on a picture: `plt.title` for the title, `plt.xlabel` for the horizontal axis name, `plt.ylabel` for the vertical axis name.
 
-先画折线图。数据还是前面那 5 天的最高温：看数字只能一个个比，画成线，高低起伏自己会说话。
+First, a line chart （折线图）. The data is still the 5 days of highs from before: reading numbers means comparing them one by one; drawn as a line, the rises and falls speak for themselves.
 
-**问题：** 把 5 天的最高温连成折线：横轴是周一到周五，每个点上标个记号；标题写「一周最高温」，纵轴写「温度 (°C)」。
+**Problem:** Join the 5 days of high temperatures into a line: the horizontal axis is Monday to Friday, with a marker on each point; the title is 「一周最高温」 and the vertical axis is 「温度 (°C)」.
 
 ```python
 # ✏️ 先自己试：把气温连成折线
@@ -118,7 +118,7 @@ print(grouped)
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 import matplotlib.pyplot as plt
@@ -135,9 +135,9 @@ plt.ylabel("温度 (°C)")
 plt.show()
 ```
 
-柱状图比大小。`planets` 里 6 颗行星的半径只差零点几，光看数字没感觉；一根根柱子立起来，谁大谁小不用算。
+A bar chart （柱状图） compares sizes. The radii of the 6 planets in `planets` differ by only a few tenths — no feeling from the numbers alone; stand them up as bars and it's clear who is bigger without any calculating.
 
-**问题：** 把 6 颗行星的半径画成柱状图：横轴是行星名字，柱子高度是半径（地球倍）；标题写「行星半径对比」，纵轴写「半径（地球倍）」。
+**Problem:** Draw the radii of the 6 planets as a bar chart: the horizontal axis is the planets' names, the bar heights are the radii (in Earth radii); the title is 「行星半径对比」 and the vertical axis is 「半径（地球倍）」.
 
 ```python
 # ✏️ 先自己试：把行星半径画成柱子
@@ -147,7 +147,7 @@ plt.show()
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 plt.bar(planets["名字"], planets["半径_地球倍"])
@@ -157,9 +157,9 @@ plt.xticks(rotation=30)
 plt.show()
 ```
 
-散点图看关系。两个量有没有关系，数字看不出来：一个量画横轴、一个量画纵轴，一组数据一个点，点往哪边斜，关系就往哪边走。拿一周天气试：最高温和最低温是一起涨的吗？
+A scatter plot （散点图） shows relationships. Whether two quantities are related can't be seen from numbers: put one quantity on the horizontal axis and the other on the vertical, one point per set of data, and whichever way the points lean is the way the relationship goes. Try it on a week of weather: do the highs and lows rise together?
 
-**问题：** 画散点图：横轴是 7 天的最高温，纵轴是当天的最低温；标题写「最高温和最低温」，两个轴分别写「最高温 (°C)」「最低温 (°C)」。画完看一眼：点往右上斜，还是乱成一团？
+**Problem:** Draw a scatter plot: the horizontal axis is the 7 days' high temperatures, the vertical axis is each day's low; the title is 「最高温和最低温」, and the two axes are 「最高温 (°C)」 and 「最低温 (°C)」. When it's drawn, look: do the points slope up to the right, or are they a scattered mess?
 
 ```python
 # ✏️ 先自己试：画散点看关系
@@ -171,7 +171,7 @@ lows = [4, 5, 3, 2, 3, 5, 6]
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 plt.scatter(highs, lows)
@@ -181,13 +181,13 @@ plt.ylabel("最低温 (°C)")
 plt.show()
 ```
 
-点从左下往右上走：最高温高的日子，最低温也跟着高。这就叫两个量有关系——散点图就是干这个的。
+The points walk from bottom-left to top-right: on days with higher highs, the lows are higher too. That's what it means for two quantities to be related — and that's the job a scatter plot does.
 
-最后一件：显示图片。图片存进电脑，就是一个数字方阵，一个数管一个点的亮度。下面这张是手写数字的照片，缩成了 8×8 个数。显微镜拍的细胞照片也是这样一个方阵，只是大得多；模块 9 就要拿这样的图训练电脑认数字，以后认细胞图是同一件事。
+The last item: showing an image. Stored in a computer, a picture is a grid of numbers, one number per point's brightness. The picture below is a photo of a handwritten digit, shrunk to 8×8 numbers. A microscope photo of cells is the same kind of grid, just much bigger; in Module 9 you'll train a computer to recognise digits from pictures like this, and recognising cell pictures later is the same job.
 
-显示图片用 `plt.imshow(方阵, cmap="gray")`：`cmap="gray"` 是灰度，数越小越黑、越大越白；不写它会变成假彩色，看亮度反而不方便。图四周的坐标轴没用，`plt.axis("off")` 关掉。
+Show an image with `plt.imshow(grid, cmap="gray")`: `cmap="gray"` means grayscale （灰度） — the smaller the number the blacker, the bigger the whiter; leave it out and you get false colours, which makes brightness harder to read. The axes around the picture are useless here, so turn them off with `plt.axis("off")`.
 
-**问题：** 把备好的 8×8 方阵 `img` 显示出来：用灰度，关掉坐标轴。显示出来之后看清楚：它画的是哪个数字？
+**Problem:** Show the ready-made 8×8 grid `img`: in grayscale, with the axes off. Once it's showing, look carefully: which digit does it draw?
 
 ```python
 # ✏️ 先自己试：把数字方阵显示成图
@@ -200,7 +200,7 @@ img = digits.images[0]
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 plt.imshow(img, cmap="gray")
@@ -209,9 +209,9 @@ plt.show()
 print("图里的数字是：", digits.target[0])
 ```
 
-## 自己试试
+## Try it yourself
 
-**练习 1：** 从 `planets` 筛出公转周期小于 100 天的行星，算平均半径。
+**Exercise 1:** From `planets`, filter out the planets with an orbital period under 100 days, and work out their average radius.
 
 ```python
 # ✏️ 练习 1：筛选 + 平均
@@ -229,16 +229,16 @@ try:
     assert len(fast) < len(planets), "fast 还是整张表——筛选条件还没加上，看看 TODO 1"
     avg_r = fast["半径_地球倍"].mean()
     assert abs(avg_r - 1.23) < 0.05, f"筛选出的行平均半径是 {avg_r}，应约为 1.23——检查筛选条件是不是 公转周期_天 < 100"
-    print("✅ 自检通过：筛选和平均都对了！")
+    print("✅ Passed — 自检通过：筛选和平均都对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 2：** 用 NumPy 造数组：一周最低温 `[14, 15, 12, 16, 13, 15, 17]`。算平均最低温，再数几天低于 14 度。
+**Exercise 2:** Build an array with NumPy: one week of low temperatures, `[14, 15, 12, 16, 13, 15, 17]`. Work out the average low, then count how many days were below 14 degrees.
 
 ```python
 # ✏️ 练习 2：NumPy 数组统计
@@ -256,16 +256,16 @@ print("低于 14 度的天数：", cold_days)  # 检验：应为 2
 try:
     assert abs(avg_low - 14.5714) < 0.01, f"avg_low 现在是 {avg_low}，应约为 14.57——检查是不是对 lows 求了平均"
     assert cold_days == 2, f"cold_days 现在是 {cold_days}，应该是 2——检查条件是不是「低于 14」、有没有数 True 的个数"
-    print("✅ 自检通过：NumPy 数组统计做对了！")
+    print("✅ Passed — 自检通过：NumPy 数组统计做对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 3：只看近邻。** 从 `planets` 筛出距离小于 50 光年的行星：有几颗？平均公转周期是多少天？
+**Exercise 3: near neighbours only.** From `planets`, filter out the planets closer than 50 light-years: how many are there? What is their average orbital period, in days?
 
 ```python
 # ✏️ 练习 3：近邻行星
@@ -282,16 +282,16 @@ print(near)
 try:
     assert len(near) == 4, f"near 现在有 {len(near)} 行，应是 4 行——检查筛选条件是不是 距离_光年 < 50"
     assert abs(near['公转周期_天'].mean() - 59.95) < 0.1, f"近邻的平均公转周期现在是 {near['公转周期_天'].mean()}，应约为 59.95 天"
-    print("✅ 自检通过：近邻筛对了！")
+    print("✅ Passed — 自检通过：近邻筛对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 3 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 4：加一列「周期_年」。** 公转周期现在是天。加一列：周期除以 365 换成年，再打印名字和周期_年两列。
+**Exercise 4: add a column 「周期_年」.** Orbital periods are in days right now. Add a column: the period divided by 365, turned into years; then print just the name and 周期_年 columns.
 
 ```python
 # ✏️ 练习 4：加一列周期_年
@@ -307,16 +307,16 @@ print(planets)
 try:
     assert '周期_年' in planets.columns, f"还没有「周期_年」这一列——先完成 TODO 1"
     assert abs(planets['周期_年'].iloc[0] - 0.0307) < 0.001, f"比邻星 b 的周期_年现在是 {planets['周期_年'].iloc[0]}，应约为 0.031——检查是不是 公转周期_天 / 365"
-    print("✅ 自检通过：新列加对了！")
+    print("✅ Passed — 自检通过：新列加对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 5（挑战）：一整周气温换华氏。** 一周最高温 `[12, 13, 11, 9, 10, 12, 14]` 做成 NumPy 数组，整体换成华氏（× 9 / 5 + 32，数组能整排一起算），再算华氏平均。
+**Exercise 5 (challenge): a whole week of temperatures in Fahrenheit.** Make one week of highs, `[12, 13, 11, 9, 10, 12, 14]`, into a NumPy array, convert the whole lot to Fahrenheit (× 9 / 5 + 32 — an array can be calculated as a whole row), then work out the Fahrenheit average.
 
 ```python
 # ✏️ 练习 5：气温换华氏
@@ -334,16 +334,16 @@ print("平均华氏：", avg_f)
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert abs(avg_f - 52.83) < 0.05, f"avg_f 现在是 {avg_f}，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均"
-    print("✅ 自检通过：整排换算做对了！")
+    print("✅ Passed — 自检通过：整排换算做对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 6：画一周最低温。** 数据还是练习 2 的 `[14, 15, 12, 16, 13, 15, 17]`：画成折线图，再算出平均最低温。
+**Exercise 6: plot a week of lows.** The data is Exercise 2's `[14, 15, 12, 16, 13, 15, 17]` again: draw it as a line chart, then work out the average low.
 
 ```python
 # ✏️ 练习 6：画一周最低温的折线图
@@ -361,16 +361,16 @@ avg_low = 0          # ← 改这一行
 try:
     assert avg_low != 0, "avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low"
     assert abs(avg_low - 14.57) < 0.05, f"平均最低温是 {avg_low}，应约为 14.57——检查 lows 的数据有没有抄错"
-    print("✅ 自检通过：平均最低温算对了！图再对照一下参考答案。")
+    print("✅ Passed — 自检通过：平均最低温算对了！图再对照一下参考答案。")
 except NameError:
-    print("⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 6 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 6 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 7（挑战）：认一认这张图。** 下面备好了一个 8×8 的数字方阵 `mystery`，是某个手写数字的照片。把它显示出来，看它像哪个数字。
+**Exercise 7 (challenge): what is this picture?** A ready-made 8×8 grid of numbers, `mystery`, is a photo of some handwritten digit. Show it and look: which digit does it look like?
 
 ```python
 # ✏️ 练习 7：把 mystery 显示出来，认它像哪个数字
@@ -397,44 +397,44 @@ guess = None         # ← 改这一行
 try:
     assert guess is not None, "guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess"
     assert int(guess) == 1, f"你认的是 {guess}，再看一眼那张图：上头一个尖、底下一条横——是哪个数字？"
-    print("✅ 自检通过：认对了，它就是 1！")
+    print("✅ Passed — 自检通过：认对了，它就是 1！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 7 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 7 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except (TypeError, ValueError):
-    print("❌ 还差一点：guess 里存数字本身，比如 guess = 1，不要带引号。")
+    print("❌ Not quite — 还差一点：guess 里存数字本身，比如 guess = 1，不要带引号。")
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 7 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 7 那一格能正常运行，再回来运行自检。")
 ```
 
-## 常见报错
+## Common errors
 
-- `KeyError: '列名'`：列名拼错或多带空格。先 `print(planets.columns)` 看真名。
-- 筛选多条件没加括号：每个条件加括号，连接用 `&` 不用 `and`：`(df["a"] > 1) & (df["b"] < 5)`。
-- `import` 报错：固定写法 `import numpy as np`、`import pandas as pd`，别打错。
-- 图里的中文变方框：中文字体没设上。先跑一遍折线图参考写法开头那两行 `plt.rcParams`，再画图。
+- `KeyError: '列名'`: the column name is misspelled or carries an extra space. Print `planets.columns` first and look at the real names.
+- Filtering with several conditions and no brackets: bracket each condition, and join with `&`, not `and`: `(df["a"] > 1) & (df["b"] < 5)`.
+- An `import` error: the fixed forms are `import numpy as np` and `import pandas as pd` — don't mistype them.
+- Chinese characters in a plot turn into boxes: the Chinese font isn't set. Run the two `plt.rcParams` lines at the start of the line-chart reference first, then plot.
 
-## 自查清单
+## Checklist
 
-- [ ] NumPy 管计算、Pandas 管表格，我知道
-- [ ] 我能对数组整体运算，会 mean / max / min
-- [ ] 我能用字典建 DataFrame 并查看
-- [ ] 我会筛选行、排序、加新列
-- [ ] 我见过 groupby 的句式
-- [ ] 我会画折线图、柱状图、散点图，还会用 imshow 把一张图显示出来
-- [ ] 七个练习做完了
-- [ ] （选做）我跑了自检格
+- [ ] NumPy does calculations, Pandas does tables — I know which is which
+- [ ] I can calculate on a whole array at once, and use mean / max / min
+- [ ] I can build a DataFrame from a dictionary and look at it
+- [ ] I can filter rows, sort, and add a new column
+- [ ] I've seen the groupby sentence shape
+- [ ] I can draw a line chart, a bar chart and a scatter plot, and show an image with imshow
+- [ ] I finished all seven exercises
+- [ ] (Optional) I ran the self-check cells
 
-最后一讲：模块 7，小项目。
+The last module of the basics: Module 7, a mini project.
 
-## 参考答案（先自己做，再看）
+## Reference answers (try it yourself first, then look)
 
-卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。
+If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
-<summary>点开看参考答案</summary>
+<summary>Click to see the reference answers</summary>
 
-**练习 1**：
+**Exercise 1**:
 
 ```python
 fast = planets[planets["公转周期_天"] < 100]
@@ -442,7 +442,7 @@ print(fast)
 print("平均半径：", fast["半径_地球倍"].mean(), "倍地球半径")   # 约 1.23
 ```
 
-**练习 2**：
+**Exercise 2**:
 
 ```python
 import numpy as np
@@ -453,7 +453,7 @@ print("平均最低温：", avg_low)        # 约 14.57
 print("低于 14 度的天数：", cold_days)  # 2 天
 ```
 
-**练习 3**：
+**Exercise 3**:
 
 ```python
 near = planets[planets["距离_光年"] < 50]
@@ -461,23 +461,23 @@ print(len(near))                        # 4 颗
 print(near["公转周期_天"].mean())       # 约 59.95 天
 ```
 
-**练习 4**：
+**Exercise 4**:
 
 ```python
 planets["周期_年"] = planets["公转周期_天"] / 365
 print(planets[["名字", "周期_年"]])
 ```
 
-整列一起除，这就是表格工具比手写循环省事的地方。
+Dividing a whole column at once — that's where a table tool saves effort over a hand-written loop.
 
-**练习 5**：
+**Exercise 5**:
 
 ```python
 highs_f = highs_c * 9 / 5 + 32
 avg_f = highs_f.mean()                  # 约 52.83
 ```
 
-**练习 6**：
+**Exercise 6**:
 
 ```python
 import matplotlib.pyplot as plt
@@ -489,7 +489,7 @@ avg_low = np.array(lows).mean()
 print("平均最低温：", avg_low)          # 约 14.57
 ```
 
-**练习 7**：
+**Exercise 7**:
 
 ```python
 plt.imshow(mystery, cmap="gray")
@@ -498,6 +498,6 @@ plt.show()
 guess = 1
 ```
 
-方阵里数大的地方亮出来，连起来就是一个 1：上头一个尖，底下一条横。
+Where the numbers in the grid are big, it lights up, and joined together they make a 1: a point at the top, a bar along the bottom.
 
 </details>

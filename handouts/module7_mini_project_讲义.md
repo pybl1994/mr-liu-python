@@ -1,27 +1,27 @@
-# 模块 7：小项目，一次完整的数据探索
+# Module 7: A Mini Project — One Complete Data Exploration
 
-不学新语法。拿到数据、整理、统计、画图、写结论，独立走完一遍。预计用时：约 2 小时。
+No new syntax. Get data, tidy it, do statistics, plot it, write conclusions — walk the whole way on your own. Time needed: about 2 hours.
 
-## 讲解视频
+## Lesson video
 
-> 【视频链接待替换】`［此处粘贴我们的会议/录课链接］`。还没发就跳过这一格往下学。
+> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
 
-## 项目背景
+## Project background
 
-手头有某地连续 14 天的天气记录：日期、最高温、最低温、下没下雨。要回答四个问题：
+You have 14 days of weather records from one place: the date, the high, the low, and whether it rained. Four questions to answer:
 
-1. 这两周整体是冷还是暖？
-2. 哪天最热、哪天最冷？
-3. 下雨天是不是通常更凉快？
-4. 气温在升还是在降？
+1. Were these two weeks cold overall, or warm?
+2. Which day was hottest, and which coldest?
+3. Are rainy days usually cooler?
+4. Are temperatures rising or falling?
 
-规矩先说：先有问题，再碰数据。
+The rule first: questions before data.
 
-## 第一步：把数据整理成表
+## Step 1: organise the data into a table
 
-数据已经给你了，直接运行。比模块 6 的表多一列布尔值「下雨」。
+The data is ready for you — just run it. Compared with Module 6's table, there's one extra column of booleans: 「下雨」 (rained).
 
-说明一句：日期那列 `[f"12月{d}日" for d in range(9, 23)]` 是模块 3 见过的列表推导式——对 9 到 22 的每个 d 生成一个「12月d日」。一行顶一个循环。
+One line to explain: the date column, `[f"12月{d}日" for d in range(9, 23)]`, is the list comprehension you met in Module 3 — for every d from 9 to 22 it makes one 「12月d日」. One line doing a loop's work.
 
 ```python
 import pandas as pd
@@ -37,14 +37,14 @@ weather = pd.DataFrame({
 weather
 ```
 
-## 第二步：算统计量，回答问题 1 和 2
+## Step 2: statistics — answer questions 1 and 2
 
-两个新动作，先说清：
+Two new moves, explained first:
 
-- `weather["最高温"].idxmax()`：找出最高温最大的那行是第几号（idx 就是 index）；
-- `weather.loc[位置编号]`：按编号取出那一整行。
+- `weather["最高温"].idxmax()`: find which row number holds the largest high (idx is short for index);
+- `weather.loc[row number]`: fetch that whole row by its number.
 
-合起来：先定位最热那天，再把那行拿出来看。`idxmin()` 同理。
+Together: first locate the hottest day, then pull that row out and look at it. `idxmin()` works the same way.
 
 ```python
 print("平均最高温：", weather["最高温"].mean())
@@ -57,9 +57,9 @@ print(f"最热的一天：{hottest['日期']}，最高温 {hottest['最高温']}
 print(f"最冷的一天：{coldest['日期']}，最低温 {coldest['最低温']}°C")
 ```
 
-## 第三步：分组比较，回答问题 3
+## Step 3: compare groups — answer question 3
 
-按「下雨 / 没下雨」分两组，分别算平均最高温。很多研究结论就是这么得出来的：
+Split into two groups, "rained / didn't rain", and work out each group's average high. A lot of research conclusions are arrived at exactly this way:
 
 ```python
 rainy = weather[weather["下雨"]]
@@ -68,9 +68,9 @@ print(f"下雨天共 {len(rainy)} 天，平均最高温 {rainy['最高温'].mean
 print(f"晴天共 {len(sunny)} 天，平均最高温 {sunny['最高温'].mean():.1f}°C")
 ```
 
-## 第四步：画图
+## Step 4: plot it
 
-先画折线图：横轴日期，纵轴温度，最高温、最低温各一条线：
+First a line chart: dates on the horizontal axis, temperature on the vertical, one line for the highs and one for the lows:
 
 ```python
 # 让图里的中文正常显示（Colab 自带 Noto Sans CJK 字体）
@@ -88,7 +88,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-再画柱状图，把下雨天和晴天的平均最高温摆在一起比：
+Then a bar chart, putting the average highs of rainy days and sunny days side by side:
 
 ```python
 plt.figure(figsize=(5, 4))
@@ -98,11 +98,11 @@ plt.title("下雨天 vs 晴天")
 plt.show()
 ```
 
-## 第五步：写结论
+## Step 5: write the conclusions
 
-统计和图表只是证据，结论得自己下。下面是模板，把空格换成你的发现。
+Statistics and charts are only evidence; the conclusions （结论） are yours to draw. Below is a template — replace the blanks with what you found.
 
-一条规矩：结论只能说数据撑得住的话。样本只有 14 天，不能张口说「冬天总是怎样」——那叫夸大。
+One rule: a conclusion can only say what the data can hold up. The sample is only 14 days, so you can't open your mouth and say "winters are always…" — that's exaggerating （夸大）.
 
 ```python
 # ✏️ 结尾练习：运行后，试着在下面这段文字里填入你的数字和判断
@@ -124,30 +124,30 @@ try:
         and rainy["最高温"].mean() < sunny["最高温"].mean()
     )
     if _ok:
-        print("✅ 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。")
+        print("✅ Passed — 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。")
     else:
-        print("❌ 还差一点：有数字对不上。回头看第二步、第三步打印出来的结果，再对照最后的参考结论找差异。")
+        print("❌ Not quite — 还差一点：有数字对不上。回头看第二步、第三步打印出来的结果，再对照最后的参考结论找差异。")
 except NameError:
-    print("⏳ 还没完成：先把第一步到第三步的代码格从上往下都运行一遍，再回来运行这格。")
+    print("⏳ Not yet — 还没完成：先把第一步到第三步的代码格从上往下都运行一遍，再回来运行这格。")
 except Exception:
-    print("⏳ 还没完成：前面有格子没跑通。从第一格重新往下运行，再回来运行这格。")
+    print("⏳ Not yet — 还没完成：前面有格子没跑通。从第一格重新往下运行，再回来运行这格。")
 ```
 
-## 走到这，全程走完了
+## That's the whole road, walked end to end
 
-回头看这条路：print → 变量 → 条件与循环 → 列表与字典 → 函数 → 字符串与文件 → NumPy / Pandas → 这次完整探索。
+Look back along it: print → variables → conditions and loops → lists and dictionaries → functions → strings and files → NumPy / Pandas → this complete exploration.
 
-数据科学家每天的活，骨架就是这五步：**问题 → 数据 → 统计 → 图 → 结论**。真实项目无非数据更大、问题更难。
+The skeleton of a data scientist's daily work is these five steps: **question → data → statistics → chart → conclusion**. Real projects just have bigger data and harder questions.
 
-接下来往哪走，回头和老师聊：读真实 CSV 练手；多学几种图表和数据清洗；或进机器学习入门。
+Where to go next — talk it over with the teacher: practise on a real CSV; learn more chart types and data cleaning; or start the machine-learning introduction.
 
-最后别忘了按 README 给老师反馈：哪讲卡住、哪句没看懂。说得越具体，下一版改得越准。
+And don't forget to send the teacher feedback, as the README asks: which module got you stuck, which sentence you couldn't follow. The more specific you are, the more precisely the next version gets fixed.
 
-## 再往前一步（选做）
+## One step further (optional)
 
-还是这份数据，换个角度再挖两个问题。不学新东西。
+Same data, two more questions from a different angle. Nothing new to learn.
 
-**扩展练习 1：温差最大的一天。** 加一列「温差」= 最高温 − 最低温（模块 6 学过给表加列），找出温差最大的那天。
+**Extension exercise 1: the day with the biggest temperature swing.** Add a column 「温差」 = high − low (Module 6 covered adding columns to a table), and find the day with the biggest swing.
 
 ```python
 # ✏️ 扩展练习 1：温差最大的一天
@@ -160,14 +160,14 @@ except Exception:
 # 🧪 自检（选做）：做完扩展练习 1 后运行这一格
 try:
     if "温差" in weather.columns and weather["温差"].max() == 8:
-        print("✅ 自检通过：温差列建好了，最大温差 8 度。")
+        print("✅ Passed — 自检通过：温差列建好了，最大温差 8 度。")
     else:
-        print("❌ 还差一点：检查「温差」列是不是最高温减最低温。")
+        print("❌ Not quite — 还差一点：检查「温差」列是不是最高温减最低温。")
 except Exception:
-    print("⏳ 还没完成：先把第一步的代码格运行一遍，再做扩展练习 1。")
+    print("⏳ Not yet — 还没完成：先把第一步的代码格运行一遍，再做扩展练习 1。")
 ```
 
-**扩展练习 2：前一周和后一周比。** 把 14 天从中间切开：前 7 天和后 7 天的平均最高温各是多少？哪周更暖，差多少？
+**Extension exercise 2: first week against second week.** Cut the 14 days in half down the middle: what are the average highs of the first 7 days and the last 7 days? Which week was warmer, and by how much?
 
 ```python
 # ✏️ 扩展练习 2：前后两周比
@@ -176,33 +176,33 @@ except Exception:
 # 检验：前一周约 11.57，后一周约 12.57——后一周暖约 1 度
 ```
 
-## 自查清单
+## Checklist
 
-- [ ] 五步我都独立跑完了
-- [ ] （选做）运行了第五步后面的自检格，结果是 ✅
-- [ ] 我会用分组比较回答「是不是」的问题
-- [ ] 两张图都画出来了，能说出图里看到什么
-- [ ] 四句结论是我自己写的，没有夸大
-- [ ] （选做）两个扩展练习试过了
-- [ ] 我记住了五步：问题 → 数据 → 统计 → 图 → 结论
+- [ ] I ran all five steps on my own
+- [ ] (Optional) I ran the self-check cell after Step 5 and got ✅
+- [ ] I can answer an "is it true that…" question with a group comparison
+- [ ] Both charts are drawn, and I can say what I see in them
+- [ ] The four conclusion sentences are my own writing, with no exaggeration
+- [ ] (Optional) I tried the two extension exercises
+- [ ] I remember the five steps: question → data → statistics → chart → conclusion
 
-全课程结束。剩下的就是自己多写。
+The whole course ends here. What remains is writing more of your own.
 
-## 参考结论（先自己写，再对照）
+## Reference conclusions (write yours first, then compare)
 
-写完再展开。数字对不上，先回去查哪一步算错了。
+Expand this after you've written yours. If a number doesn't match, go back and check which step went wrong.
 <details>
-<summary>点开看参考结论</summary>
+<summary>Click to see the reference conclusions</summary>
 
-1. 这 14 天平均最高温约 **12.1°C**，整体偏冷（12 月的天气，合理）；
-2. 最热的是 **12月16日**（最高温 15°C），最冷的是 **12月12日**（最低温 2°C）；
-3. 下雨天平均最高温约 **11.7°C**，晴天约 **12.4°C**——下雨天低约 **0.7°C**，差别不大，只能说"略低"；
-4. 从折线图看，两周内气温大致在**波动**中，没有明显的持续上升或下降。
+1. The average high over these 14 days is about **12.1°C** — cold overall (December weather, which makes sense);
+2. The hottest day was **12月16日** (high 15°C) and the coldest was **12月12日** (low 2°C);
+3. Rainy days' average high is about **11.7°C**, sunny days' about **12.4°C** — rainy days are about **0.7°C** lower. The difference is small, so all you can say is "slightly lower";
+4. From the line chart, temperatures over the two weeks mostly **fluctuated**, with no clear steady rise or fall.
 
-注意第 3 条的措辞：只差 0.7°C 且样本只有 14 天，所以只能说"略低"，不能下"下雨天一定更冷"的结论——这就是不夸大。
+Watch the wording of point 3: a gap of only 0.7°C on a sample of 14 days means you can only say "slightly lower" — you can't conclude "rainy days are definitely colder". That's what not exaggerating means.
 
-**扩展练习**：
+**Extension exercises**:
 
-5. 温差最大的一天是 **12月9日**，温差 **8°C**（8 度并列好几天，`idxmax` 取第一个）；前 7 天平均最高温约 **11.6°C**，后 7 天约 **12.6°C**，后一周暖约 **1°C**——幅度不大，措辞同样只能说"略暖"。
+5. The day with the biggest temperature swing was **12月9日**, a swing of **8°C** (several days tie at 8 degrees; `idxmax` takes the first); the first 7 days' average high is about **11.6°C**, the last 7 days' about **12.6°C** — the second week warmer by about **1°C**. The size of the change is small, so the wording, again, can only be "slightly warmer".
 
 </details>

@@ -1,17 +1,17 @@
-# 模块 1：变量与数据类型
+# Module 1: Variables and Data Types
 
-变量存数据，类型决定数据能干什么。预计用时：约 1–1.5 小时。
+A variable （变量） stores data; the type decides what the data can do. Time needed: about 1–1.5 hours.
 
-## 讲解视频
+## Lesson video
 
-> 🎬 第一讲录课（模块 0 和模块 1 一起讲的）：https://meeting.tencent.com/crm/NXpxgp1w0d
-> 链接有效期到 2027-01-23，过期后找老师要新链接。
+> 🎬 Lesson 1 recording (Modules 0 and 1 taught together): https://meeting.tencent.com/crm/NXpxgp1w0d
+> The link expires on 2027-01-23. After that, ask the teacher for a new link.
 
-## 变量是什么
+## What a variable is
 
-变量是贴了标签的盒子：`age = 15` 是把 15 放进标签为 `age` 的盒子。这里的 `=` 是赋值——把右边放进左边，不是数学里的相等。以后写 `age`，电脑就取出 15 来用。
+A variable is a box with a label on it: `age = 15` puts 15 into the box labelled `age`. The `=` here is assignment （赋值） — put the right side into the left side. It is not "equals" from maths. From then on, when you write `age`, the computer takes out 15 and uses it.
 
-**问题：** 把名字「小宇」存进变量 name、年龄 15 存进变量 age，打印这两个变量，再打印年龄加 1 的结果。
+**Problem:** Store the name 「小宇」 in a variable `name` and the age 15 in a variable `age`. Print both variables, then print the age plus 1.
 
 ```python
 # ✏️ 先自己试：把东西装进盒子，再拿出来用
@@ -20,7 +20,7 @@
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 name = "小宇"      # 盒子里放文字
@@ -30,7 +30,7 @@ print(age)
 print(age + 1)     # 取出 15，加 1
 ```
 
-盒子里的东西随时能换：
+What's in the box can be swapped at any time:
 
 ```python
 score = 80
@@ -39,16 +39,16 @@ score = 95        # 把新值放进去，旧值就被替换了
 print(score)
 ```
 
-## 四种最常见的数据类型
+## The four most common data types
 
-| 类型 | 英文 | 样子 | 装什么 |
+| Type | In Python | Looks like | Holds |
 |---|---|---|---|
-| 整数 | `int` | `15`、`-3` | 计数、年龄 |
-| 小数 | `float` | `3.14`、`-0.5` | 测量值、价格 |
-| 字符串 | `str` | `"你好"`、`'abc'` | 文字（要引号） |
-| 布尔值 | `bool` | `True`、`False` | 是 / 否 |
+| Integer （整数） | `int` | `15`, `-3` | Counts, ages |
+| Float （小数） | `float` | `3.14`, `-0.5` | Measurements, prices |
+| String （字符串） | `str` | `"你好"`, `'abc'` | Text (needs quotes) |
+| Boolean （布尔值） | `bool` | `True`, `False` | Yes / no |
 
-查类型用 `type()`：
+Check a type with `type()`:
 
 ```python
 print(type(15))
@@ -57,11 +57,11 @@ print(type("你好"))
 print(type(True))
 ```
 
-## 运算的规矩
+## The rules of arithmetic
 
-`+`、`-`、`*`、`/` 之外，三个特别的：`//` 整除（`7 // 2` 得 3）、`%` 取余（`7 % 2` 得 1，判奇偶靠它）、`**` 乘方（`2 ** 10`）。
+Besides `+`, `-`, `*`, `/`, there are three special ones: `//` floor division (`7 // 2` gives 3), `%` remainder (`7 % 2` gives 1 — this is how you test odd and even), `**` power (`2 ** 10`).
 
-字符串用 `+` 拼接、用 `*` 重复：
+Strings join with `+` and repeat with `*`:
 
 ```python
 print(7 // 2, 7 % 2, 2 ** 10)
@@ -69,11 +69,11 @@ print("你好" + "，世界")
 print("哈" * 5)
 ```
 
-先点名一个坑：**字符串和数字不能直接相加**，`"我今年" + 15` 会报错。想拼，先 `str()` 把数字转成文字；反过来用 `int()` / `float()`。
+First, name a trap: **a string and a number can't be added directly** — `"我今年" + 15` raises an error. To join them, turn the number into text with `str()` first; the other way, use `int()` / `float()`.
 
-更顺手的是 f-string：引号前加 `f`，变量用 `{ }` 嵌进文字，类型自动转。以后最常用它：
+Handier still is the f-string: put an `f` before the quotes, fit variables into the text with `{ }`, and types convert automatically. You'll use this one the most from now on:
 
-**问题：** name 是「小宇」、age 是 15，用 f-string 打印一句话：我叫小宇，今年15岁，明年16岁。
+**Problem:** `name` is 「小宇」 and `age` is 15. Use an f-string to print one sentence: 我叫小宇，今年15岁，明年16岁。
 
 ```python
 # ✏️ 先自己试：用 f-string 拼一句话
@@ -82,7 +82,7 @@ print("哈" * 5)
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 name = "小宇"
@@ -90,11 +90,11 @@ age = 15
 print(f"我叫{name}，今年{age}岁，明年{age + 1}岁。")
 ```
 
-### f-string 管小数位数
+### Controlling decimal places in f-strings
 
-变量名后加 `:规格`：`{值:.1f}` 保留 1 位小数，`:.2f` 是 2 位；整数加 `,` 带千分位逗号。模块 7 写结论要用。
+Add `:format` after the variable name: `{value:.1f}` keeps 1 decimal place, `:.2f` keeps 2; for integers, `,` adds thousands separators. You'll need this when writing conclusions in Module 7.
 
-**问题：** 圆周率 3.14159265，分别按保留 2 位小数、4 位小数打印；再把月球距离 384400 带千分位逗号打印。
+**Problem:** Pi is 3.14159265. Print it rounded to 2 decimal places, then to 4. Then print the Moon's distance, 384400, with thousands separators.
 
 ```python
 # ✏️ 先自己试：管住小数的样子
@@ -103,7 +103,7 @@ print(f"我叫{name}，今年{age}岁，明年{age + 1}岁。")
 pass   # ← 把 pass 换成你的代码（可以写多行）
 ```
 
-写完跑一下，再看这个写法：
+Run yours first, then look at this way of writing it:
 
 ```python
 pi = 3.14159265
@@ -113,11 +113,11 @@ distance = 384400                       # 地球到月球的平均距离（千�
 print(f"月球离我们 {distance:,} 千米")  # 384,400
 ```
 
-## input：让程序跟你说话
+## input: letting the program talk to you
 
-`input("提示")` 停住等你敲一行字。它拿到的永远是字符串，要算数先 `int()` 转——这点最容易忘。
+`input("prompt")` stops and waits for you to type a line. What it gets back is always a string （字符串） — to do arithmetic, convert with `int()` first. This is the easiest thing to forget.
 
-下面这格直接运行：Colab 里会出输入框；没法输入的环境会自动用默认名字往下走。
+Run the cell below directly: in Colab an input box appears; in an environment where typing isn't possible, it automatically carries on with a default name.
 
 ```python
 # input() 示例：直接运行这一格就能试
@@ -130,9 +130,9 @@ except EOFError:
 print(f"你好，{my_name}！")
 ```
 
-## 自己试试
+## Try it yourself
 
-**练习 1：温度转换。** `F = C × 9 / 5 + 32`。补全代码，算 37°C 是多少华氏度。
+**Exercise 1: temperature conversion.** `F = C × 9 / 5 + 32`. Complete the code and work out what 37°C is in Fahrenheit.
 
 ```python
 # ✏️ 练习 1：温度转换
@@ -148,16 +148,16 @@ print(f"{c}°C = {f}°F")
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert abs(f - 98.6) < 0.01, f"现在算出的 f 是 {f}，还不是 98.6——检查一下公式的三部分：乘 9、除以 5、再加 32"
-    print("✅ 自检通过：温度转换算对了！")
+    print("✅ Passed — 自检通过：温度转换算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 2：你活了多少秒？** 拿你的年龄估算，一年按 365 天。先跑一遍，再换成你自己的数字。
+**Exercise 2: how many seconds have you lived?** Estimate from your age; count a year as 365 days. Run it once, then swap in your own numbers.
 
 ```python
 # ✏️ 练习 2：你活了多少秒？
@@ -174,16 +174,16 @@ print(f"大约活了 {seconds} 秒")
 try:
     assert days == age * 365, f"days 现在是 {days}，应该是年龄 × 365——检查练习 2 的第一处 TODO"
     assert seconds == days * 24 * 60 * 60 and seconds > 0, f"seconds 现在是 {seconds}，应该是天数 × 一天的秒数——检查练习 2 的第二处 TODO"
-    print(f"✅ 自检通过：大约 {seconds:,} 秒，算对了！")
+    print(f"✅ Passed — 自检通过：大约 {seconds:,} 秒，算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 3：和程序对话。** 用 `input()` 问年龄，算出 10 年后的年龄。记住：先 `int()` 再算。
+**Exercise 3: talk to the program.** Use `input()` to ask for an age, then work out the age in 10 years. Remember: `int()` first, then calculate.
 
 ```python
 # ✏️ 练习 3：和程序对话
@@ -199,7 +199,7 @@ age_now = 0                   # ← 把 age_text 转成整数存进来
 print(f"10 年后你 {0} 岁")    # ← 把 0 换成 age_now + 10
 ```
 
-**练习 4：球的体积。** 球体积公式 `V = 4 / 3 × π × r³`。算半径 3 的球体积，π 取 3.14159。乘方用 `**`。
+**Exercise 4: volume of a sphere.** The formula is `V = 4 / 3 × π × r³`. Work out the volume for radius 3; take π as 3.14159. Powers are written with `**`.
 
 ```python
 # ✏️ 练习 4：球的体积
@@ -216,16 +216,16 @@ print(f"半径 {r} 的球，体积约 {volume:.2f}")
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert abs(volume - 113.09724) < 0.01, f"volume 现在是 {volume}，应约为 113.10——公式是 4 / 3 × π × r 的三次方，检查乘方和顺序"
-    print("✅ 自检通过：球体积算对了！")
+    print("✅ Passed — 自检通过：球体积算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 5：跑步几点到家。** 早上 6:52 出门跑步：先慢跑 2 公里（每公里 5 分钟），再快跑 3 公里（每公里 4 分钟），最后慢跑 2 公里（每公里 5 分钟）。算几点几分到家。先算总分钟数，再用 `//` 和 `%` 拆成小时和分钟。 算总用时那一行，后面写一句注释，说清这行在算什么。
+**Exercise 5: what time do you get home from a run?** You leave at 6:52 in the morning: first an easy 2 km (5 minutes per km), then a fast 3 km (4 minutes per km), then an easy 2 km again (5 minutes per km). What time do you get home, hour and minutes? Work out the total minutes first, then split it into hours and minutes with `//` and `%`. On the line that works out the total time, add a comment after it saying what that line is calculating.
 
 ```python
 # ✏️ 练习 5：跑步几点到家
@@ -244,16 +244,16 @@ print(f"到家时间：{6 + extra_hour} 点 {minute} 分")
 try:
     assert total == 32, f"total 现在是 {total}，应是 32 分钟——三段分别算：2×5、3×4、2×5，再相加"
     assert extra_hour == 1 and minute == 24, f"到家时间现在是 {6 + extra_hour} 点 {minute} 分，应是 7 点 24 分——extra_hour 用 (52 + total) // 60，minute 用 (52 + total) % 60"
-    print("✅ 自检通过：7 点 24 分到家，算对了！")
+    print("✅ Passed — 自检通过：7 点 24 分到家，算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**练习 6（挑战）：书店进货算总价。** 一本书定价 45 元，书店进货打六折；运费：第一本 8 元，之后每本 3 元。订 50 本，一共多少钱？
+**Exercise 6 (challenge): a bookshop order.** A book's list price is 45 yuan; the bookshop buys at 40% off. Delivery: 8 yuan for the first book, then 3 yuan for each extra book. For an order of 50 books, what's the total?
 
 ```python
 # ✏️ 练习 6：书店进货总价
@@ -272,40 +272,40 @@ print(f"订 {copies} 本，一共 {total} 元")
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert abs(total - 1505) < 0.01, f"total 现在是 {total}，应是 1505 元——书钱 45 × 0.6 × 50 = 1350，运费 8 + 3 × 49 = 155，两部分分开算再对照"
-    print("✅ 自检通过：总价 1505 元，算对了！")
+    print("✅ Passed — 自检通过：总价 1505 元，算对了！")
 except NameError:
-    print("⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。")
 except AssertionError as e:
-    print("❌ 还差一点：", e)
+    print("❌ Not quite — 还差一点：", e)
 except Exception:
-    print("⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
+    print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-## 常见报错
+## Common errors
 
-- `TypeError: can only concatenate str ...`：字符串和数字直接相加了。用 f-string，或先 `str()`。
-- `NameError: name 'xxx' is not defined`：变量没赋值，或名字拼错。Python 分大小写，`Age` 和 `age` 是两个盒子。
-- 起名：字母、数字、下划线，不能数字开头；别用 `a1b2` 这种看不懂的。
+- `TypeError: can only concatenate str ...`: you added a string and a number directly. Use an f-string, or `str()` first.
+- `NameError: name 'xxx' is not defined`: the variable was never assigned, or the name is misspelled. Python cares about case: `Age` and `age` are two different boxes.
+- Naming: letters, digits and underscores; can't start with a digit; avoid names nobody can read, like `a1b2`.
 
-## 自查清单
+## Checklist
 
-- [ ] 变量是盒子、`=` 是赋值，我能说清
-- [ ] int / float / str / bool 我能说出
-- [ ] 我会用 `//`、`%`、`**`
-- [ ] 我会用 f-string 和 `:.1f`
-- [ ] input 拿到的是字符串，我知道
-- [ ] 六个练习做完了
-- [ ] （选做）我跑了自检格
+- [ ] A variable is a box and `=` is assignment — I can explain both
+- [ ] I can name int / float / str / bool
+- [ ] I can use `//`, `%`, `**`
+- [ ] I can use f-strings and `:.1f`
+- [ ] I know `input` gives back a string
+- [ ] I finished all six exercises
+- [ ] (Optional) I ran the self-check cells
 
-下一讲：模块 2，条件与循环。
+Next module: Module 2, conditions and loops.
 
-## 参考答案（先自己做，再看）
+## Reference answers (try it yourself first, then look)
 
-卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。
+If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
-<summary>点开看参考答案</summary>
+<summary>Click to see the reference answers</summary>
 
-**练习 1**：
+**Exercise 1**:
 
 ```python
 c = 37
@@ -313,7 +313,7 @@ f = c * 9 / 5 + 32
 print(f"{c}°C = {f}°F")   # 37°C = 98.6°F
 ```
 
-**练习 2**：
+**Exercise 2**:
 
 ```python
 age = 15
@@ -322,7 +322,7 @@ seconds = days * 24 * 60 * 60
 print(f"大约活了 {seconds} 秒")   # 15 岁约 473,040,000 秒
 ```
 
-**练习 3**：
+**Exercise 3**:
 
 ```python
 try:
@@ -333,9 +333,9 @@ age_now = int(age_text)
 print(f"10 年后你 {age_now + 10} 岁")
 ```
 
-卡点提示：忘了 `int()` 转换时，`age_text + 10` 会报 `TypeError`——这正是本讲贴士里说的类型错误。
+Where people get stuck: if you forget the `int()` conversion, `age_text + 10` raises a `TypeError` — exactly the type error this module warned about.
 
-**练习 4**：
+**Exercise 4**:
 
 ```python
 r = 3
@@ -344,7 +344,7 @@ volume = 4 / 3 * pi * r ** 3
 print(f"半径 {r} 的球，体积约 {volume:.2f}")   # 113.10
 ```
 
-**练习 5**：
+**Exercise 5**:
 
 ```python
 total = 2 * 5 + 3 * 4 + 2 * 5          # 三段用时（分钟）相加 = 32
@@ -353,7 +353,7 @@ minute = (52 + total) % 60             # 24
 print(f"到家时间：{6 + extra_hour} 点 {minute} 分")   # 7 点 24 分
 ```
 
-**练习 6**：
+**Exercise 6**:
 
 ```python
 books_cost = 45 * 0.6 * 50             # 1350.0
