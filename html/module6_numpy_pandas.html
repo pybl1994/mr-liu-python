@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>m6_todo_executed</title><style type="text/css">
+<title>module6_numpy_pandas</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7800,7 +7800,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-6%EF%BC%9ANumPy-%E4%B8%8E-Pandas-%E5%85%A5%E9%97%A8">模块 6：NumPy 与 Pandas 入门<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-6%EF%BC%9ANumPy-%E4%B8%8E-Pandas-%E5%85%A5%E9%97%A8">¶</a></h1><p>NumPy 管成批数字的计算，Pandas 管带标签的表格。这一讲用它们分析一小份系外行星数据。预计用时：约 1.5–2 小时。Colab 里都装好了。</p>
+<h1 id="Module-6:-First-Steps-with-NumPy-and-Pandas">Module 6: First Steps with NumPy and Pandas<a class="anchor-link" href="#Module-6:-First-Steps-with-NumPy-and-Pandas">¶</a></h1><p>NumPy handles calculations on batches of numbers; Pandas handles tables with labels. In this module you'll use them to analyse a small set of exoplanet data. Time needed: about 1.5–2 hours. Both are already installed in Colab.</p>
 </div>
 </div>
 </div>
@@ -7811,8 +7811,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">讲解视频<a class="anchor-link" href="#%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">¶</a></h2><blockquote>
-<p>【视频链接待替换】<code>［此处粘贴我们的会议/录课链接］</code>。还没发就跳过这一格往下学。</p>
+<h2 id="Lesson-video">Lesson video<a class="anchor-link" href="#Lesson-video">¶</a></h2><blockquote>
+<p>[Video link to be replaced] <code>[Paste our meeting / recording link here]</code>. If it hasn't been sent yet, skip this cell and keep going.</p>
 </blockquote>
 </div>
 </div>
@@ -7824,13 +7824,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A2%E5%B7%A5%E5%85%B7">为什么换工具<a class="anchor-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A2%E5%B7%A5%E5%85%B7">¶</a></h2><p>数据到了几千、几万行，手写循环又慢又长。两个帮手：</p>
+<h2 id="Why-change-tools">Why change tools<a class="anchor-link" href="#Why-change-tools">¶</a></h2><p>Once data runs to thousands or tens of thousands of rows, hand-written loops get slow and long. Two helpers:</p>
 <ul>
-<li><strong>NumPy</strong>：「数组」能整体运算，一个命令几万个数字一起算完；</li>
-<li><strong>Pandas</strong>：管表格，像 Excel：有行有列，每列有名字。筛选、排序、统计都靠它。</li>
+<li><strong>NumPy</strong>: an "array （数组）" calculates as a whole — one command works on tens of thousands of numbers at once;</li>
+<li><strong>Pandas</strong>: looks after tables, like Excel: rows and columns, every column with a name. Filtering, sorting and statistics all run through it.</li>
 </ul>
-<p>先看 NumPy：</p>
-<p><strong>问题：</strong> 把一周最高温 [21, 23, 19, 25, 22] 做成 NumPy 数组：整体换算成华氏打印；再打印平均、最高、最低，和超过 22 度的天数。</p>
+<p>NumPy first:</p>
+<p><strong>Problem:</strong> Turn one week of high temperatures, [21, 23, 19, 25, 22], into a NumPy array: convert the whole lot to Fahrenheit and print it; then print the mean, the highest, the lowest, and how many days went over 22 degrees.</p>
 </div>
 </div>
 </div>
@@ -7859,7 +7859,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -7906,7 +7906,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>注意第二行：<code>temps_c * 9 / 5 + 32</code>，列表不能这么写。一整排数字一起算，这是 NumPy 最核心的本事。</p>
+<p>Look at the second line: <code>temps_c * 9 / 5 + 32</code> — a list can't be written this way. A whole row of numbers calculated at once: that's NumPy's core skill.</p>
 </div>
 </div>
 </div>
@@ -7917,7 +7917,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Pandas%EF%BC%9A%E4%B8%80%E5%BC%A0%E6%9C%89%E5%90%8D%E5%AD%97%E7%9A%84%E8%A1%A8">Pandas：一张有名字的表<a class="anchor-link" href="#Pandas%EF%BC%9A%E4%B8%80%E5%BC%A0%E6%9C%89%E5%90%8D%E5%AD%97%E7%9A%84%E8%A1%A8">¶</a></h2><p>数据先组织成字典，再变成 <strong>DataFrame</strong>：键是列名，值是这一列的数据。下面是系外行星（太阳系之外的行星）教学数据，数值是近似值，只用来练手：</p>
+<h2 id="Pandas:-a-table-with-names">Pandas: a table with names<a class="anchor-link" href="#Pandas:-a-table-with-names">¶</a></h2><p>Organise the data into a dictionary first, then turn it into a <strong>DataFrame</strong>: the keys are the column names, the values are that column's data. Below is teaching data on exoplanets (planets outside the Solar System); the numbers are approximations, just for practice:</p>
 </div>
 </div>
 </div>
@@ -8031,7 +8031,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>先学几个最常用的动作：</p>
+<p>Learn a few of the most common moves first:</p>
 </div>
 </div>
 </div>
@@ -8090,8 +8090,8 @@ max    1400.000000  385.000000  1.700000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>筛选</strong>：给一个条件，只留下满足条件的行。比如挑半径小于 1.5 倍地球的行星——越接近地球越值得多看：</p>
-<p><strong>问题：</strong> 从 planets 里筛出半径小于 1.5 倍地球的行星，打印出来，再打印它们的平均距离；然后给 planets 加一列「是近邻」：距离小于 50 光年的记 True。</p>
+<p><strong>Filtering （筛选）</strong>: give it a condition and keep only the rows that meet it. For instance, pick out the planets with a radius under 1.5 Earths — the closer to Earth, the more worth a look:</p>
+<p><strong>Problem:</strong> Filter <code>planets</code> down to the planets with a radius under 1.5 Earth radii and print them, then print their average distance. After that, add a column 「是近邻」 to <code>planets</code>: True when the distance is under 50 light-years.</p>
 </div>
 </div>
 </div>
@@ -8120,7 +8120,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -8250,7 +8250,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>模块 5 手写循环拆 CSV、一个个数着统计，Pandas 一两行就办了。你先手写过，才知道这几行背后在干什么。工具是省力气的，不是省脑子的。</p>
+<p>In Module 5 you split CSV by hand with loops and counted statistics one by one; Pandas does it in a line or two. You did it by hand first, so you know what those lines are doing behind the scenes. Tools save effort, not thinking.</p>
 </div>
 </div>
 </div>
@@ -8261,7 +8261,7 @@ max    1400.000000  385.000000  1.700000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="groupby%EF%BC%9A%E5%85%88%E8%AE%A4%E4%B8%AA%E8%84%B8">groupby：先认个脸<a class="anchor-link" href="#groupby%EF%BC%9A%E5%85%88%E8%AE%A4%E4%B8%AA%E8%84%B8">¶</a></h2><p>「按某个标签分组，分别统计」——比如按「是不是近邻」分组，比两组行星的平均距离。工具叫 <strong><code>groupby</code></strong>。模块 7 要用，这里先认脸：</p>
+<h2 id="groupby:-get-to-know-its-face">groupby: get to know its face<a class="anchor-link" href="#groupby:-get-to-know-its-face">¶</a></h2><p>"Group by some label, then do statistics on each group" — for example, group by "is it a near neighbour" and compare the two groups' average distances. The tool is called <strong><code>groupby</code> （分组统计）</strong>. Module 7 will use it; here, just get to know its face:</p>
 </div>
 </div>
 </div>
@@ -8305,7 +8305,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>句式记住就行：<code>groupby("按哪列分组")["统计哪列"].统计方法()</code>。</p>
+<p>Just remember the sentence shape: <code>groupby("group by which column")["do statistics on which column"].statistic()</code>.</p>
 </div>
 </div>
 </div>
@@ -8316,7 +8316,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%94%BB%E5%9B%BE%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%8F%98%E6%88%90%E5%9B%BE">画图：把数据变成图<a class="anchor-link" href="#%E7%94%BB%E5%9B%BE%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E5%8F%98%E6%88%90%E5%9B%BE">¶</a></h2><p>一排数字看不出高低，画成图一眼就明白。画图工具叫 matplotlib，动作就几个：先 <code>import matplotlib.pyplot as plt</code> 请进来；连线用 <code>plt.plot</code>，柱子用 <code>plt.bar</code>，散点用 <code>plt.scatter</code>，显示图片用 <code>plt.imshow</code>；最后 <code>plt.show()</code> 把图亮出来。图上写字三行：<code>plt.title</code> 标题、<code>plt.xlabel</code> 横轴名、<code>plt.ylabel</code> 纵轴名。</p>
+<h2 id="Plotting:-turn-data-into-pictures">Plotting: turn data into pictures<a class="anchor-link" href="#Plotting:-turn-data-into-pictures">¶</a></h2><p>A row of numbers doesn't show highs and lows; drawn as a picture, it's obvious at a glance. The plotting tool is called matplotlib, and there are only a few moves: bring it in with <code>import matplotlib.pyplot as plt</code>; lines with <code>plt.plot</code>, bars with <code>plt.bar</code>, scatter points with <code>plt.scatter</code>, show an image with <code>plt.imshow</code>; and finally <code>plt.show()</code> brings the picture out. Three lines put words on a picture: <code>plt.title</code> for the title, <code>plt.xlabel</code> for the horizontal axis name, <code>plt.ylabel</code> for the vertical axis name.</p>
 </div>
 </div>
 </div>
@@ -8327,8 +8327,8 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>先画折线图。数据还是前面那 5 天的最高温：看数字只能一个个比，画成线，高低起伏自己会说话。</p>
-<p><strong>问题：</strong> 把 5 天的最高温连成折线：横轴是周一到周五，每个点上标个记号；标题写「一周最高温」，纵轴写「温度 (°C)」。</p>
+<p>First, a line chart （折线图）. The data is still the 5 days of highs from before: reading numbers means comparing them one by one; drawn as a line, the rises and falls speak for themselves.</p>
+<p><strong>Problem:</strong> Join the 5 days of high temperatures into a line: the horizontal axis is Monday to Friday, with a marker on each point; the title is 「一周最高温」 and the vertical axis is 「温度 (°C)」.</p>
 </div>
 </div>
 </div>
@@ -8357,7 +8357,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -8405,8 +8405,8 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>柱状图比大小。<code>planets</code> 里 6 颗行星的半径只差零点几，光看数字没感觉；一根根柱子立起来，谁大谁小不用算。</p>
-<p><strong>问题：</strong> 把 6 颗行星的半径画成柱状图：横轴是行星名字，柱子高度是半径（地球倍）；标题写「行星半径对比」，纵轴写「半径（地球倍）」。</p>
+<p>A bar chart （柱状图） compares sizes. The radii of the 6 planets in <code>planets</code> differ by only a few tenths — no feeling from the numbers alone; stand them up as bars and it's clear who is bigger without any calculating.</p>
+<p><strong>Problem:</strong> Draw the radii of the 6 planets as a bar chart: the horizontal axis is the planets' names, the bar heights are the radii (in Earth radii); the title is 「行星半径对比」 and the vertical axis is 「半径（地球倍）」.</p>
 </div>
 </div>
 </div>
@@ -8435,7 +8435,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -8476,8 +8476,8 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>散点图看关系。两个量有没有关系，数字看不出来：一个量画横轴、一个量画纵轴，一组数据一个点，点往哪边斜，关系就往哪边走。拿一周天气试：最高温和最低温是一起涨的吗？</p>
-<p><strong>问题：</strong> 画散点图：横轴是 7 天的最高温，纵轴是当天的最低温；标题写「最高温和最低温」，两个轴分别写「最高温 (°C)」「最低温 (°C)」。画完看一眼：点往右上斜，还是乱成一团？</p>
+<p>A scatter plot （散点图） shows relationships. Whether two quantities are related can't be seen from numbers: put one quantity on the horizontal axis and the other on the vertical, one point per set of data, and whichever way the points lean is the way the relationship goes. Try it on a week of weather: do the highs and lows rise together?</p>
+<p><strong>Problem:</strong> Draw a scatter plot: the horizontal axis is the 7 days' high temperatures, the vertical axis is each day's low; the title is 「最高温和最低温」, and the two axes are 「最高温 (°C)」 and 「最低温 (°C)」. When it's drawn, look: do the points slope up to the right, or are they a scattered mess?</p>
 </div>
 </div>
 </div>
@@ -8508,7 +8508,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -8549,7 +8549,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>点从左下往右上走：最高温高的日子，最低温也跟着高。这就叫两个量有关系——散点图就是干这个的。</p>
+<p>The points walk from bottom-left to top-right: on days with higher highs, the lows are higher too. That's what it means for two quantities to be related — and that's the job a scatter plot does.</p>
 </div>
 </div>
 </div>
@@ -8560,9 +8560,9 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>最后一件：显示图片。图片存进电脑，就是一个数字方阵，一个数管一个点的亮度。下面这张是手写数字的照片，缩成了 8×8 个数。显微镜拍的细胞照片也是这样一个方阵，只是大得多；模块 9 就要拿这样的图训练电脑认数字，以后认细胞图是同一件事。</p>
-<p>显示图片用 <code>plt.imshow(方阵, cmap="gray")</code>：<code>cmap="gray"</code> 是灰度，数越小越黑、越大越白；不写它会变成假彩色，看亮度反而不方便。图四周的坐标轴没用，<code>plt.axis("off")</code> 关掉。</p>
-<p><strong>问题：</strong> 把备好的 8×8 方阵 <code>img</code> 显示出来：用灰度，关掉坐标轴。显示出来之后看清楚：它画的是哪个数字？</p>
+<p>The last item: showing an image. Stored in a computer, a picture is a grid of numbers, one number per point's brightness. The picture below is a photo of a handwritten digit, shrunk to 8×8 numbers. A microscope photo of cells is the same kind of grid, just much bigger; in Module 9 you'll train a computer to recognise digits from pictures like this, and recognising cell pictures later is the same job.</p>
+<p>Show an image with <code>plt.imshow(grid, cmap="gray")</code>: <code>cmap="gray"</code> means grayscale （灰度） — the smaller the number the blacker, the bigger the whiter; leave it out and you get false colours, which makes brightness harder to read. The axes around the picture are useless here, so turn them off with <code>plt.axis("off")</code>.</p>
+<p><strong>Problem:</strong> Show the ready-made 8×8 grid <code>img</code>: in grayscale, with the axes off. Once it's showing, look carefully: which digit does it draw?</p>
 </div>
 </div>
 </div>
@@ -8594,7 +8594,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
@@ -8641,7 +8641,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">自己试试<a class="anchor-link" href="#%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">¶</a></h2><p><strong>练习 1：</strong> 从 <code>planets</code> 筛出公转周期小于 100 天的行星，算平均半径。</p>
+<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> From <code>planets</code>, filter out the planets with an orbital period under 100 days, and work out their average radius.</p>
 </div>
 </div>
 </div>
@@ -8697,13 +8697,13 @@ Name: 距离_光年, dtype: float64
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">fast</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">planets</span><span class="p">),</span> <span class="s2">"fast 还是整张表——筛选条件还没加上，看看 TODO 1"</span>
     <span class="n">avg_r</span> <span class="o">=</span> <span class="n">fast</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_r</span> <span class="o">-</span> <span class="mf">1.23</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"筛选出的行平均半径是 </span><span class="si">{</span><span class="n">avg_r</span><span class="si">}</span><span class="s2">，应约为 1.23——检查筛选条件是不是 公转周期_天 &lt; 100"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：筛选和平均都对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：筛选和平均都对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 1 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8716,7 +8716,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： fast 还是整张表——筛选条件还没加上，看看 TODO 1
+<pre>❌ Not quite — 还差一点： fast 还是整张表——筛选条件还没加上，看看 TODO 1
 </pre>
 </div>
 </div>
@@ -8729,7 +8729,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 2：</strong> 用 NumPy 造数组：一周最低温 <code>[14, 15, 12, 16, 13, 15, 17]</code>。算平均最低温，再数几天低于 14 度。</p>
+<p><strong>Exercise 2:</strong> Build an array with NumPy: one week of low temperatures, <code>[14, 15, 12, 16, 13, 15, 17]</code>. Work out the average low, then count how many days were below 14 degrees.</p>
 </div>
 </div>
 </div>
@@ -8780,13 +8780,13 @@ Name: 距离_光年, dtype: float64
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_low</span> <span class="o">-</span> <span class="mf">14.5714</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_low 现在是 </span><span class="si">{</span><span class="n">avg_low</span><span class="si">}</span><span class="s2">，应约为 14.57——检查是不是对 lows 求了平均"</span>
     <span class="k">assert</span> <span class="n">cold_days</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"cold_days 现在是 </span><span class="si">{</span><span class="n">cold_days</span><span class="si">}</span><span class="s2">，应该是 2——检查条件是不是「低于 14」、有没有数 True 的个数"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：NumPy 数组统计做对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：NumPy 数组统计做对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8799,7 +8799,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： avg_low 现在是 0，应约为 14.57——检查是不是对 lows 求了平均
+<pre>❌ Not quite — 还差一点： avg_low 现在是 0，应约为 14.57——检查是不是对 lows 求了平均
 </pre>
 </div>
 </div>
@@ -8812,7 +8812,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 3：只看近邻。</strong> 从 <code>planets</code> 筛出距离小于 50 光年的行星：有几颗？平均公转周期是多少天？</p>
+<p><strong>Exercise 3: near neighbours only.</strong> From <code>planets</code>, filter out the planets closer than 50 light-years: how many are there? What is their average orbital period, in days?</p>
 </div>
 </div>
 </div>
@@ -8867,13 +8867,13 @@ Name: 距离_光年, dtype: float64
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"near 现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span><span class="si">}</span><span class="s2"> 行，应是 4 行——检查筛选条件是不是 距离_光年 &lt; 50"</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">near</span><span class="p">[</span><span class="s1">'公转周期_天'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mf">59.95</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"近邻的平均公转周期现在是 </span><span class="si">{</span><span class="n">near</span><span class="p">[</span><span class="s1">'公转周期_天'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">}</span><span class="s2">，应约为 59.95 天"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：近邻筛对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：近邻筛对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8886,7 +8886,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： near 现在有 6 行，应是 4 行——检查筛选条件是不是 距离_光年 &lt; 50
+<pre>❌ Not quite — 还差一点： near 现在有 6 行，应是 4 行——检查筛选条件是不是 距离_光年 &lt; 50
 </pre>
 </div>
 </div>
@@ -8899,7 +8899,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 4：加一列「周期_年」。</strong> 公转周期现在是天。加一列：周期除以 365 换成年，再打印名字和周期_年两列。</p>
+<p><strong>Exercise 4: add a column 「周期_年」.</strong> Orbital periods are in days right now. Add a column: the period divided by 365, turned into years; then print just the name and 周期_年 columns.</p>
 </div>
 </div>
 </div>
@@ -8953,13 +8953,13 @@ Name: 距离_光年, dtype: float64
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="s1">'周期_年'</span> <span class="ow">in</span> <span class="n">planets</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"还没有「周期_年」这一列——先完成 TODO 1"</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">planets</span><span class="p">[</span><span class="s1">'周期_年'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.0307</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.001</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"比邻星 b 的周期_年现在是 </span><span class="si">{</span><span class="n">planets</span><span class="p">[</span><span class="s1">'周期_年'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">，应约为 0.031——检查是不是 公转周期_天 / 365"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：新列加对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：新列加对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8972,7 +8972,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： 还没有「周期_年」这一列——先完成 TODO 1
+<pre>❌ Not quite — 还差一点： 还没有「周期_年」这一列——先完成 TODO 1
 </pre>
 </div>
 </div>
@@ -8985,7 +8985,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 5（挑战）：一整周气温换华氏。</strong> 一周最高温 <code>[12, 13, 11, 9, 10, 12, 14]</code> 做成 NumPy 数组，整体换成华氏（× 9 / 5 + 32，数组能整排一起算），再算华氏平均。</p>
+<p><strong>Exercise 5 (challenge): a whole week of temperatures in Fahrenheit.</strong> Make one week of highs, <code>[12, 13, 11, 9, 10, 12, 14]</code>, into a NumPy array, convert the whole lot to Fahrenheit (× 9 / 5 + 32 — an array can be calculated as a whole row), then work out the Fahrenheit average.</p>
 </div>
 </div>
 </div>
@@ -9036,13 +9036,13 @@ Name: 距离_光年, dtype: float64
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_f</span> <span class="o">-</span> <span class="mf">52.83</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_f 现在是 </span><span class="si">{</span><span class="n">avg_f</span><span class="si">}</span><span class="s2">，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：整排换算做对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：整排换算做对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9055,7 +9055,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： avg_f 现在是 0，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均
+<pre>❌ Not quite — 还差一点： avg_f 现在是 0，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均
 </pre>
 </div>
 </div>
@@ -9068,7 +9068,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 6：画一周最低温。</strong> 数据还是练习 2 的 <code>[14, 15, 12, 16, 13, 15, 17]</code>：画成折线图，再算出平均最低温。</p>
+<p><strong>Exercise 6: plot a week of lows.</strong> The data is Exercise 2's <code>[14, 15, 12, 16, 13, 15, 17]</code> again: draw it as a line chart, then work out the average low.</p>
 </div>
 </div>
 </div>
@@ -9105,13 +9105,13 @@ Name: 距离_光年, dtype: float64
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">avg_low</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low"</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_low</span> <span class="o">-</span> <span class="mf">14.57</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"平均最低温是 </span><span class="si">{</span><span class="n">avg_low</span><span class="si">}</span><span class="s2">，应约为 14.57——检查 lows 的数据有没有抄错"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：平均最低温算对了！图再对照一下参考答案。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：平均最低温算对了！图再对照一下参考答案。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 6 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 6 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9124,7 +9124,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low
+<pre>❌ Not quite — 还差一点： avg_low 还是 0——TODO 2 还没做：把平均最低温算出来存进 avg_low
 </pre>
 </div>
 </div>
@@ -9137,7 +9137,7 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 7（挑战）：认一认这张图。</strong> 下面备好了一个 8×8 的数字方阵 <code>mystery</code>，是某个手写数字的照片。把它显示出来，看它像哪个数字。</p>
+<p><strong>Exercise 7 (challenge): what is this picture?</strong> A ready-made 8×8 grid of numbers, <code>mystery</code>, is a photo of some handwritten digit. Show it and look: which digit does it look like?</p>
 </div>
 </div>
 </div>
@@ -9183,15 +9183,15 @@ Name: 距离_光年, dtype: float64
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">guess</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess"</span>
     <span class="k">assert</span> <span class="nb">int</span><span class="p">(</span><span class="n">guess</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"你认的是 </span><span class="si">{</span><span class="n">guess</span><span class="si">}</span><span class="s2">，再看一眼那张图：上头一个尖、底下一条横——是哪个数字？"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：认对了，它就是 1！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：认对了，它就是 1！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 7 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 7 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点：guess 里存数字本身，比如 guess = 1，不要带引号。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点：guess 里存数字本身，比如 guess = 1，不要带引号。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 7 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 7 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9204,7 +9204,7 @@ Name: 距离_光年, dtype: float64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess
+<pre>❌ Not quite — 还差一点： guess 还没填——先把图显示出来看清楚，再把你认出的数字存进 guess
 </pre>
 </div>
 </div>
@@ -9217,11 +9217,11 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">常见报错<a class="anchor-link" href="#%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">¶</a></h2><ul>
-<li><code>KeyError: '列名'</code>：列名拼错或多带空格。先 <code>print(planets.columns)</code> 看真名。</li>
-<li>筛选多条件没加括号：每个条件加括号，连接用 <code>&amp;</code> 不用 <code>and</code>：<code>(df["a"] &gt; 1) &amp; (df["b"] &lt; 5)</code>。</li>
-<li><code>import</code> 报错：固定写法 <code>import numpy as np</code>、<code>import pandas as pd</code>，别打错。</li>
-<li>图里的中文变方框：中文字体没设上。先跑一遍折线图参考写法开头那两行 <code>plt.rcParams</code>，再画图。</li>
+<h2 id="Common-errors">Common errors<a class="anchor-link" href="#Common-errors">¶</a></h2><ul>
+<li><code>KeyError: '列名'</code>: the column name is misspelled or carries an extra space. Print <code>planets.columns</code> first and look at the real names.</li>
+<li>Filtering with several conditions and no brackets: bracket each condition, and join with <code>&amp;</code>, not <code>and</code>: <code>(df["a"] &gt; 1) &amp; (df["b"] &lt; 5)</code>.</li>
+<li>An <code>import</code> error: the fixed forms are <code>import numpy as np</code> and <code>import pandas as pd</code> — don't mistype them.</li>
+<li>Chinese characters in a plot turn into boxes: the Chinese font isn't set. Run the two <code>plt.rcParams</code> lines at the start of the line-chart reference first, then plot.</li>
 </ul>
 </div>
 </div>
@@ -9233,17 +9233,17 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>NumPy 管计算、Pandas 管表格，我知道</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我能对数组整体运算，会 mean / max / min</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我能用字典建 DataFrame 并查看</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会筛选行、排序、加新列</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我见过 groupby 的句式</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会画折线图、柱状图、散点图，还会用 imshow 把一张图显示出来</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>七个练习做完了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）我跑了自检格</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>NumPy does calculations, Pandas does tables — I know which is which</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can calculate on a whole array at once, and use mean / max / min</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can build a DataFrame from a dictionary and look at it</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can filter rows, sort, and add a new column</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I've seen the groupby sentence shape</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can draw a line chart, a bar chart and a scatter plot, and show an image with imshow</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished all seven exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cells</li>
 </ul>
-<p>最后一讲：模块 7，小项目。</p>
+<p>The last module of the basics: Module 7, a mini project.</p>
 </div>
 </div>
 </div>
@@ -9254,15 +9254,15 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">参考答案（先自己做，再看）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">¶</a></h2><p>卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。</p>
+<h2 id="Reference-answers-(try-it-yourself-first,-then-look)">Reference answers (try it yourself first, then look)<a class="anchor-link" href="#Reference-answers-(try-it-yourself-first,-then-look)">¶</a></h2><p>If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.</p>
 <details>
-<summary>点开看参考答案</summary>
-<p><strong>练习 1</strong>：</p>
+<summary>Click to see the reference answers</summary>
+<p><strong>Exercise 1</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">fast</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"公转周期_天"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">fast</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"平均半径："</span><span class="p">,</span> <span class="n">fast</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"倍地球半径"</span><span class="p">)</span>   <span class="c1"># 约 1.23</span>
 </pre></div>
-<p><strong>练习 2</strong>：</p>
+<p><strong>Exercise 2</strong>:</p>
 <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">lows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">])</span>
 <span class="n">avg_low</span> <span class="o">=</span> <span class="n">lows</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
@@ -9270,21 +9270,21 @@ Name: 距离_光年, dtype: float64
 <span class="nb">print</span><span class="p">(</span><span class="s2">"平均最低温："</span><span class="p">,</span> <span class="n">avg_low</span><span class="p">)</span>        <span class="c1"># 约 14.57</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"低于 14 度的天数："</span><span class="p">,</span> <span class="n">cold_days</span><span class="p">)</span>  <span class="c1"># 2 天</span>
 </pre></div>
-<p><strong>练习 3</strong>：</p>
+<p><strong>Exercise 3</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">near</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"距离_光年"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">50</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">))</span>                        <span class="c1"># 4 颗</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">near</span><span class="p">[</span><span class="s2">"公转周期_天"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>       <span class="c1"># 约 59.95 天</span>
 </pre></div>
-<p><strong>练习 4</strong>：</p>
+<p><strong>Exercise 4</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">planets</span><span class="p">[</span><span class="s2">"周期_年"</span><span class="p">]</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="s2">"公转周期_天"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">365</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="p">[[</span><span class="s2">"名字"</span><span class="p">,</span> <span class="s2">"周期_年"</span><span class="p">]])</span>
 </pre></div>
-<p>整列一起除，这就是表格工具比手写循环省事的地方。</p>
-<p><strong>练习 5</strong>：</p>
+<p>Dividing a whole column at once — that's where a table tool saves effort over a hand-written loop.</p>
+<p><strong>Exercise 5</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">highs_f</span> <span class="o">=</span> <span class="n">highs_c</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span>
 <span class="n">avg_f</span> <span class="o">=</span> <span class="n">highs_f</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>                  <span class="c1"># 约 52.83</span>
 </pre></div>
-<p><strong>练习 6</strong>：</p>
+<p><strong>Exercise 6</strong>:</p>
 <div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">]</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">lows</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
@@ -9293,13 +9293,13 @@ Name: 距离_光年, dtype: float64
 <span class="n">avg_low</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">lows</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"平均最低温："</span><span class="p">,</span> <span class="n">avg_low</span><span class="p">)</span>          <span class="c1"># 约 14.57</span>
 </pre></div>
-<p><strong>练习 7</strong>：</p>
+<p><strong>Exercise 7</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">mystery</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 <span class="n">guess</span> <span class="o">=</span> <span class="mi">1</span>
 </pre></div>
-<p>方阵里数大的地方亮出来，连起来就是一个 1：上头一个尖，底下一条横。</p>
+<p>Where the numbers in the grid are big, it lights up, and joined together they make a 1: a point at the top, a bar along the bottom.</p>
 </details>
 </div>
 </div>

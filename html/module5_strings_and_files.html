@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title>
-<style type="text/css">
+<title>module5_strings_and_files</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7796,41 +7794,41 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c0bb395">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81ecabc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-5%EF%BC%9A%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%96%87%E4%BB%B6%E6%A6%82%E5%BF%B5">模块 5：字符串与文件概念<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-5%EF%BC%9A%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%8E%E6%96%87%E4%BB%B6%E6%A6%82%E5%BF%B5">¶</a></h1><p>把字符串当一排字符处理，再搞清文件是什么——下一讲处理真实表格，全靠这两样打底。预计用时：约 1–1.5 小时。</p>
+<h1 id="Module-5:-Strings-and-the-Idea-of-Files">Module 5: Strings and the Idea of Files<a class="anchor-link" href="#Module-5:-Strings-and-the-Idea-of-Files">¶</a></h1><p>Treat a string as a row of characters, then get clear on what a file is — the next module handles real tables, and both of these are the groundwork. Time needed: about 1–1.5 hours.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e988316">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7927385a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">讲解视频<a class="anchor-link" href="#%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">¶</a></h2><blockquote>
-<p>【视频链接待替换】<code>［此处粘贴我们的会议/录课链接］</code>。还没发就跳过这一格往下学。</p>
+<h2 id="Lesson-video">Lesson video<a class="anchor-link" href="#Lesson-video">¶</a></h2><blockquote>
+<p>[Video link to be replaced] <code>[Paste our meeting / recording link here]</code>. If it hasn't been sent yet, skip this cell and keep going.</p>
 </blockquote>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10e99c47">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b15d903c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%B0%B1%E6%98%AF%E4%B8%80%E6%8E%92%E5%AD%97%E7%AC%A6">字符串就是一排字符<a class="anchor-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%B0%B1%E6%98%AF%E4%B8%80%E6%8E%92%E5%AD%97%E7%AC%A6">¶</a></h2><p>和列表一个道理：一排字符，每个占一个编号，从 0 开始，能取单个、能切片、能 <code>len()</code>。你已经会一半了：</p>
+<h2 id="A-string-is-a-row-of-characters">A string is a row of characters<a class="anchor-link" href="#A-string-is-a-row-of-characters">¶</a></h2><p>Same idea as a list: a row of characters （字符）, each with a position counted from 0; you can take a single one, slice, and use <code>len()</code>. You already know half of this:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=853f4336">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=64c05f3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,24 +7863,24 @@ Pyt
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=feee2825">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8308052f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%96%B9%E6%B3%95">字符串的方法<a class="anchor-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%96%B9%E6%B3%95">¶</a></h2><p>用法是 <code>字符串.工具名()</code>。最常用的几个：</p>
+<h2 id="String-methods">String methods<a class="anchor-link" href="#String-methods">¶</a></h2><p>The usage is <code>string.tool()</code>. The ones used most:</p>
 <ul>
-<li><code>.upper()</code> / <code>.lower()</code>：变大写 / 小写</li>
-<li><code>.strip()</code>：去两头空格，处理输入和文件数据天天用</li>
-<li><code>.replace(a, b)</code>：把 a 换成 b</li>
-<li><code>.split()</code>：按分隔符切开成列表——特别重要，记住它</li>
-<li><code>"分隔符".join(列表)</code>：把列表拼回字符串，split 的反操作</li>
+<li><code>.upper()</code> / <code>.lower()</code>: to upper / lower case</li>
+<li><code>.strip()</code>: remove spaces at both ends — used every day on input and file data</li>
+<li><code>.replace(a, b)</code>: replace a with b</li>
+<li><code>.split()</code>: cut into a list at a separator — especially important, remember this one</li>
+<li><code>"separator".join(list)</code>: glue a list back into a string, the reverse of split</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=936f156d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c080c30f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7920,18 +7918,18 @@ hello, python world
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b8a6afb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3218c6c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%BB%8E%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%87%8C%E6%8B%86%E4%BF%A1%E6%81%AF">从一句话里拆信息<a class="anchor-link" href="#%E4%BB%8E%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%87%8C%E6%8B%86%E4%BF%A1%E6%81%AF">¶</a></h2><p>数据常先以文字出现。比如邮箱 <code>astro_fan@example.com</code>，用户名和域名藏在 <code>@</code> 两边，<code>split</code> 就是拆信息的刀：</p>
-<p><strong>问题：</strong> 邮箱 astro_fan@example.com 里，@ 前面是用户名、后面是域名。把这两段拆出来，分别打印。</p>
+<h2 id="Pulling-information-out-of-a-sentence">Pulling information out of a sentence<a class="anchor-link" href="#Pulling-information-out-of-a-sentence">¶</a></h2><p>Data often shows up as text first. Take the email <code>astro_fan@example.com</code>: the username and the domain hide on the two sides of the <code>@</code>, and <code>split</code> is the knife that takes it apart:</p>
+<p><strong>Problem:</strong> In the email astro_fan@example.com, the part before the @ is the username and the part after it is the domain. Split the two parts out and print each one.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7a4e47c4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ec8eff2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7950,17 +7948,17 @@ hello, python world
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe8f8e32">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6a062cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1d0cc62">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=79beeaba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7998,24 +7996,24 @@ hello, python world
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28453d36">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=548015a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%96%87%E4%BB%B6%E6%98%AF%E4%BB%80%E4%B9%88">文件是什么<a class="anchor-link" href="#%E6%96%87%E4%BB%B6%E6%98%AF%E4%BB%80%E4%B9%88">¶</a></h2><p>真实数据——一年的气温、一万颗行星的目录——不可能手敲进代码，都存在文件里。这一讲只立概念，不真读写本地文件。记三件事：</p>
+<h2 id="What-a-file-is">What a file is<a class="anchor-link" href="#What-a-file-is">¶</a></h2><p>Real data — a year of temperatures, a catalogue of ten thousand planets — can't be typed into code by hand; it lives in files （文件）. This module only sets up the idea; we won't really read or write local files. Remember three things:</p>
 <ol>
-<li>文件就是一长串字符，躺在磁盘上，不运行也不会消失；</li>
-<li>CSV 最常见：一行一条记录，列之间用逗号隔开，记事本能打开看；</li>
-<li>读文件就是把这串字符读进来，用 <code>split</code> 按行、按逗号拆开——你刚学会。</li>
+<li>A file is one long string of characters sitting on a disk; it doesn't vanish when nothing is running it;</li>
+<li>CSV is the most common shape: one record per line, columns separated by commas, and you can open it in a text editor and look;</li>
+<li>Reading a file means reading that string of characters in, then splitting it by lines and by commas with <code>split</code> — which you just learned.</li>
 </ol>
-<p>下面拿三引号字符串冒充一份 CSV，亲手拆一遍：</p>
-<p><strong>问题：</strong> 下面空格里备好了一份 CSV 文本 csv_text。把它拆开：收集每天的最高温存进列表，再算出平均最高温并打印。</p>
+<p>Below, a triple-quoted string stands in for a CSV file, and you'll take it apart by hand:</p>
+<p><strong>Problem:</strong> A piece of CSV text, <code>csv_text</code>, is ready in the practice cell below. Take it apart: collect each day's high temperature into a list, then work out the average high and print it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2a12c778">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=283b8027">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8039,17 +8037,17 @@ hello, python world
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6429aaca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=097fe726">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08ad2461">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd6872fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8094,28 +8092,28 @@ hello, python world
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=931f6e1f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=639d5cf3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>拆文件 = 拆字符串 + 循环 + 类型转换，全是学过的。下一讲的 Pandas 把这套做成现成工具，一行读完一整张表。</p>
+<p>Taking a file apart = splitting strings + loops + type conversion — all things you've learned. Next module, Pandas turns this whole routine into a ready-made tool that reads an entire table in one line.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b3f3052">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f552bd6f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">自己试试<a class="anchor-link" href="#%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">¶</a></h2><p><strong>练习 1：</strong> 数下面这句话里每个词出现几次，存进字典打印。提示：先 <code>split()</code> 切词，再循环往字典里数。</p>
+<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> Count how many times each word appears in the sentence below, store the counts in a dictionary and print it. Hint: <code>split()</code> the words first, then loop and count into the dictionary.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8311a7a3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0bad52aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8150,7 +8148,7 @@ hello, python world
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c960909">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1afd64c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8163,13 +8161,13 @@ hello, python world
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"to"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"counts 里 'to' 现在是 </span><span class="si">{</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'to'</span><span class="p">)</span><span class="si">}</span><span class="s2">，应该是 2——检查循环里计数那行写对没有"</span>
     <span class="k">assert</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"see"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"counts 里 'see' 现在是 </span><span class="si">{</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'see'</span><span class="p">)</span><span class="si">}</span><span class="s2">，应该是 2"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：词频统计做对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：词频统计做对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8182,24 +8180,24 @@ hello, python world
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： counts 里 'to' 现在是 None，应该是 2——检查循环里计数那行写对没有
+<pre>❌ Not quite — 还差一点： counts 里 'to' 现在是 None，应该是 2——检查循环里计数那行写对没有
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1dcbbc5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fd613a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 2：</strong> 解析一份模拟观测记录 CSV，算平均亮度（最后一列）。</p>
+<p><strong>Exercise 2:</strong> Parse a mock CSV of observation records and work out the average brightness (the last column).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5248bc3d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b06c35ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8237,7 +8235,7 @@ hello, python world
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=104d0928">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34ccb509">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8250,13 +8248,13 @@ hello, python world
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"values 里现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="si">}</span><span class="s2"> 个数，应该是 4 个（表头不算）——检查循环有没有跳过表头、每行有没有 append"</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.025</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.001</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"平均亮度现在是 </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="si">}</span><span class="s2">，应约为 1.025——检查取的是不是第 2 列、有没有 float() 转换"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：CSV 解析和平均亮度都对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：CSV 解析和平均亮度都对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8269,24 +8267,24 @@ hello, python world
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： values 里现在有 0 个数，应该是 4 个（表头不算）——检查循环有没有跳过表头、每行有没有 append
+<pre>❌ Not quite — 还差一点： values 里现在有 0 个数，应该是 4 个（表头不算）——检查循环有没有跳过表头、每行有没有 append
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dac4a8a1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4711f006">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 3：切片三连。</strong> 拿 <code>"astronomy"</code> 练：取出前 3 个字母、最后 2 个字母、去掉头尾剩下的中间段，分别存进变量再打印。</p>
+<p><strong>Exercise 3: slicing three ways.</strong> Practise on <code>"astronomy"</code>: take the first 3 letters, the last 2 letters, and the middle that's left after removing both ends; store each in a variable and print them.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e1e30843">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a084cd9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8319,7 +8317,7 @@ hello, python world
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bdccea34">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c592a36">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8333,13 +8331,13 @@ hello, python world
     <span class="k">assert</span> <span class="n">first3</span> <span class="o">==</span> <span class="s1">'ast'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"first3 现在是 '</span><span class="si">{</span><span class="n">first3</span><span class="si">}</span><span class="s2">'，应是 'ast'——前 3 个字母是 word[:3]"</span>
     <span class="k">assert</span> <span class="n">last2</span> <span class="o">==</span> <span class="s1">'my'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"last2 现在是 '</span><span class="si">{</span><span class="n">last2</span><span class="si">}</span><span class="s2">'，应是 'my'——最后 2 个字母是 word[-2:]"</span>
     <span class="k">assert</span> <span class="n">mid</span> <span class="o">==</span> <span class="s1">'stronom'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"mid 现在是 '</span><span class="si">{</span><span class="n">mid</span><span class="si">}</span><span class="s2">'，应是 'stronom'——去掉头尾是 word[1:-1]"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：三段都切对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：三段都切对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8352,24 +8350,24 @@ hello, python world
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： first3 现在是 ''，应是 'ast'——前 3 个字母是 word[:3]
+<pre>❌ Not quite — 还差一点： first3 现在是 ''，应是 'ast'——前 3 个字母是 word[:3]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=537b1833">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=176b4882">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 4：把词倒过来。</strong> 切片还有第三个位置是步长，负数就是倒着走：<code>word[::-1]</code> 把整个字符串倒序。用它把 <code>"Python"</code> 倒过来存进变量。</p>
+<p><strong>Exercise 4: turn a word around.</strong> A slice has a third position, the step; a negative step walks backwards: <code>word[::-1]</code> reverses the whole string. Use it to reverse <code>"Python"</code> and store the result in a variable.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f6f7b2ee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9c70a23d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8400,7 +8398,7 @@ hello, python world
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95f396b5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7b0a6d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8412,13 +8410,13 @@ hello, python world
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">backwards</span> <span class="o">==</span> <span class="s1">'nohtyP'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"backwards 现在是 '</span><span class="si">{</span><span class="n">backwards</span><span class="si">}</span><span class="s2">'，应是 'nohtyP'——倒序切片是 word[::-1]，三个位置：开始、结束、步长 -1"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：倒过来了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：倒过来了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8431,24 +8429,24 @@ hello, python world
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： backwards 现在是 ''，应是 'nohtyP'——倒序切片是 word[::-1]，三个位置：开始、结束、步长 -1
+<pre>❌ Not quite — 还差一点： backwards 现在是 ''，应是 'nohtyP'——倒序切片是 word[::-1]，三个位置：开始、结束、步长 -1
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e60f730">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22de07b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 5（挑战）：凯撒加密。</strong> 把每个字母在字母表里往后挪 n 位，挪出头就绕回开头：a 挪 1 位变 b，z 挪 1 位变 a。两个新工具照样子用：<code>ord(字母)</code> 把字母变成编号（<code>ord("a")</code> 是 97），<code>chr(编号)</code> 变回来。把 <code>"cheer"</code> 挪 7 位，应得到 <code>"jolly"</code>。</p>
+<p><strong>Exercise 5 (challenge): a Caesar cipher.</strong> Shift each letter n places forward in the alphabet, wrapping back to the start when you run off the end: a shifted by 1 becomes b, z shifted by 1 becomes a. Two new tools, used just as shown: <code>ord(letter)</code> turns a letter into a number (<code>ord("a")</code> is 97), and <code>chr(number)</code> turns it back. Shifting <code>"cheer"</code> by 7 should give <code>"jolly"</code>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b72656b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c12dc095">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8486,7 +8484,7 @@ hello, python world
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a151785">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a44aa51">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8499,13 +8497,13 @@ hello, python world
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">rotate_word</span><span class="p">(</span><span class="s1">'cheer'</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'jolly'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"rotate_word('cheer', 7) 现在得到 '</span><span class="si">{</span><span class="n">rotate_word</span><span class="p">(</span><span class="s1">'cheer'</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="si">}</span><span class="s2">'，应是 'jolly'——检查挪位公式：chr((ord(ch) - 97 + n) % 26 + 97)"</span>
     <span class="k">assert</span> <span class="n">rotate_word</span><span class="p">(</span><span class="s1">'melon'</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'cubed'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"rotate_word('melon', -10) 现在得到 '</span><span class="si">{</span><span class="n">rotate_word</span><span class="p">(</span><span class="s1">'melon'</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">10</span><span class="p">)</span><span class="si">}</span><span class="s2">'，应是 'cubed'——负数挪位也要靠 % 26 绕回来"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：加密和绕回都对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：加密和绕回都对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8518,80 +8516,80 @@ hello, python world
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： rotate_word('cheer', 7) 现在得到 ''，应是 'jolly'——检查挪位公式：chr((ord(ch) - 97 + n) % 26 + 97)
+<pre>❌ Not quite — 还差一点： rotate_word('cheer', 7) 现在得到 ''，应是 'jolly'——检查挪位公式：chr((ord(ch) - 97 + n) % 26 + 97)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=244d84b4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c41f0530">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">常见报错<a class="anchor-link" href="#%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">¶</a></h2><ul>
-<li><code>ValueError: invalid literal for int()</code>：把不是数字的文字拿去转数字，比如表头。解析时先跳过表头。</li>
-<li>改字符串里的一个字：<code>word[0] = "p"</code> 会报错。字符串只读，想改只能拼个新的。</li>
-<li>忘了转类型：拆出来的永远是字符串，<code>"21" + "14"</code> 是 <code>"2114"</code>。先 <code>int()</code> 再算。</li>
+<h2 id="Common-errors">Common errors<a class="anchor-link" href="#Common-errors">¶</a></h2><ul>
+<li><code>ValueError: invalid literal for int()</code>: you tried to convert text that isn't a number — a header row, for instance. When parsing, skip the header first.</li>
+<li>Changing one character of a string: <code>word[0] = "p"</code> raises an error. Strings are read-only; to change one, build a new string.</li>
+<li>Forgetting to convert types: what you split out is always a string, and <code>"21" + "14"</code> is <code>"2114"</code>. Convert with <code>int()</code> before you calculate.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc67d055">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b60ea9bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会取字符串的单字和切片</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会 strip / replace / split / join</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我知道文件是什么、CSV 长什么样</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我能把模拟 CSV 解析成数字做统计</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>五个练习做完了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）我跑了自检格</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can take single characters from a string and slice it</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can use strip / replace / split / join</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I know what a file is and what CSV looks like</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can parse a mock CSV into numbers and do statistics on it</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished all five exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cells</li>
 </ul>
-<p>下一讲：模块 6，NumPy 与 Pandas。</p>
+<p>Next module: Module 6, NumPy and Pandas.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8c1c895">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=930e2473">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">参考答案（先自己做，再看）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">¶</a></h2><p>卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。</p>
+<h2 id="Reference-answers-(try-it-yourself-first,-then-look)">Reference answers (try it yourself first, then look)<a class="anchor-link" href="#Reference-answers-(try-it-yourself-first,-then-look)">¶</a></h2><p>If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.</p>
 <details>
-<summary>点开看参考答案</summary>
-<p><strong>练习 1</strong>：</p>
+<summary>Click to see the reference answers</summary>
+<p><strong>Exercise 1</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">"to see or not to see that is the question"</span>
 <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
     <span class="n">counts</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>   <span class="c1"># {'to': 2, 'see': 2, 'or': 1, 'not': 1, 'that': 1, 'is': 1, 'the': 1, 'question': 1}</span>
 </pre></div>
-<p><code>counts.get(w, 0)</code> 是计数惯用法（模块 3 学过 <code>.get()</code>）：词第一次出现时字典里还没有它，取默认值 0 再加 1；之后就是已有次数加 1。</p>
-<p><strong>练习 2</strong>：</p>
+<p><code>counts.get(w, 0)</code> is the counting idiom (you learned <code>.get()</code> in Module 3): the first time a word appears, it isn't in the dictionary yet, so you take the default 0 and add 1; after that, it's the existing count plus 1.</p>
+<p><strong>Exercise 2</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]:</span>
     <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"亮度等级："</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"平均："</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>   <span class="c1"># 约 1.025</span>
 </pre></div>
-<p><strong>练习 3</strong>：</p>
+<p><strong>Exercise 3</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">first3</span> <span class="o">=</span> <span class="n">word</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>     <span class="c1"># ast</span>
 <span class="n">last2</span> <span class="o">=</span> <span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>     <span class="c1"># my</span>
 <span class="n">mid</span> <span class="o">=</span> <span class="n">word</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>      <span class="c1"># stronom</span>
 </pre></div>
-<p><strong>练习 4</strong>：</p>
+<p><strong>Exercise 4</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">backwards</span> <span class="o">=</span> <span class="n">word</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>   <span class="c1"># nohtyP</span>
 </pre></div>
-<p><strong>练习 5</strong>：</p>
+<p><strong>Exercise 5</strong>:</p>
 <div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rotate_word</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
     <span class="n">result</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">word</span><span class="p">:</span>
@@ -8599,7 +8597,7 @@ hello, python world
         <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="n">new_ch</span>
     <span class="k">return</span> <span class="n">result</span>
 </pre></div>
-<p><code>% 26</code> 是关键：挪出 z 的范围就绕回 a，n 是负数时也一样绕。</p>
+<p><code>% 26</code> is the key: go past z and you wrap back to a, and the same wrap works when n is negative.</p>
 </details>
 </div>
 </div>

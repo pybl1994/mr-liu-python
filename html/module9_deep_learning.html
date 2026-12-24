@@ -7800,8 +7800,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-9%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%85%A5%E9%97%A8">模块 9：深度学习入门<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-9%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%85%A5%E9%97%A8">¶</a></h1><p>这一讲老师带着做。深度学习是机器学习里的一种，用的模型叫神经网络。</p>
-<p>昨天的方法要人先想好量哪几个数。今天这个不一样：直接把整张图给它，它自己学着看。</p>
+<h1 id="Module-9:-First-Steps-in-Deep-Learning">Module 9: First Steps in Deep Learning<a class="anchor-link" href="#Module-9:-First-Steps-in-Deep-Learning">¶</a></h1><p>The teacher leads this module. Deep learning （深度学习） is one kind of machine learning; the model it uses is called a neural network （神经网络）.</p>
+<p>Yesterday's method needed a person to decide in advance which numbers to measure. Today's is different: hand it the whole picture, and it learns how to look by itself.</p>
 </div>
 </div>
 </div>
@@ -7812,7 +7812,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%85%88%E7%9C%8B%E6%95%B0%E6%8D%AE">先看数据<a class="anchor-link" href="#%E5%85%88%E7%9C%8B%E6%95%B0%E6%8D%AE">¶</a></h2><p>用一份现成的手写数字数据：1797 张小图，每张 8×8 像素，是一个人手写的 0 到 9。</p>
+<h2 id="Look-at-the-data-first">Look at the data first<a class="anchor-link" href="#Look-at-the-data-first">¶</a></h2><p>We'll use a ready-made dataset of handwritten digits: 1797 small pictures, each 8×8 pixels, of the digits 0 to 9 written by a person.</p>
 </div>
 </div>
 </div>
@@ -7858,7 +7858,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>把第一张图画出来看：</p>
+<p>Draw the first picture out and look at it:</p>
 </div>
 </div>
 </div>
@@ -7943,8 +7943,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>同一个数字，每个人写法都不同。让电脑认这个，比昨天的花难。</p>
-<h2 id="%E8%A7%84%E7%9F%A9%E8%BF%98%E6%98%AF%E9%82%A3%E4%B8%80%E6%9D%A1">规矩还是那一条<a class="anchor-link" href="#%E8%A7%84%E7%9F%A9%E8%BF%98%E6%98%AF%E9%82%A3%E4%B8%80%E6%9D%A1">¶</a></h2><p>训练集和测试集分开。还有一条新的：神经网络的训练是慢慢调的，<code>max_iter</code> 是最多调多少轮，轮数太少它还没学完。</p>
+<p>The same digit, written differently by everyone. Getting a computer to recognise this is harder than yesterday's flowers.</p>
+<h2 id="The-rule-is-still-the-same-one">The rule is still the same one<a class="anchor-link" href="#The-rule-is-still-the-same-one">¶</a></h2><p>Training set and test set stay separate. And there's a new one: a neural network trains by adjusting slowly, and <code>max_iter</code> is the most rounds of adjusting it gets — too few rounds and it hasn't finished learning.</p>
 </div>
 </div>
 </div>
@@ -7996,7 +7996,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>看它错在哪。把认错的图挑出来，答案和它的猜测一起标上：</p>
+<p>Look at where it goes wrong. Pick out the pictures it got wrong, labelled with the answer and its guess:</p>
 </div>
 </div>
 </div>
@@ -8050,7 +8050,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>认错的图，大多是写得潦草、或者长得像另一个数字的。人看也会犹豫的那种。</p>
+<p>The pictures it got wrong are mostly untidily written, or shaped like another digit — the kind a person would hesitate over too.</p>
 </div>
 </div>
 </div>
@@ -8061,7 +8061,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">自己试试<a class="anchor-link" href="#%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">¶</a></h2><p><strong>练习 1：</strong> 把中间层的神经元个数改掉，看准确率怎么变。</p>
+<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> Change the number of neurons （神经元） in the middle layer and watch how the accuracy changes.</p>
 </div>
 </div>
 </div>
@@ -8109,14 +8109,14 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">neurons</span> <span class="o">==</span> <span class="mi">32</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把练习 1 里的 neurons 改成别的数（比如 8 或 100），运行那一格，再回来。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把练习 1 里的 neurons 改成别的数（比如 8 或 100），运行那一格，再回来。"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="mf">0.7</span> <span class="o">&lt;=</span> <span class="n">acc2</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：神经元改成 </span><span class="si">{</span><span class="n">neurons</span><span class="si">}</span><span class="s2"> 个，准确率是 </span><span class="si">{</span><span class="n">acc2</span><span class="si">}</span><span class="s2">。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Passed — 自检通过：神经元改成 </span><span class="si">{</span><span class="n">neurons</span><span class="si">}</span><span class="s2"> 个，准确率是 </span><span class="si">{</span><span class="n">acc2</span><span class="si">}</span><span class="s2">。"</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"和 32 个时比一比：个数不是越多越准，多了还训得慢。"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ 还差一点：准确率是 </span><span class="si">{</span><span class="n">acc2</span><span class="si">}</span><span class="s2">，低得不正常。检查 neurons 是不是改成了 4 到 200 之间的整数。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Not quite — 还差一点：准确率是 </span><span class="si">{</span><span class="n">acc2</span><span class="si">}</span><span class="s2">，低得不正常。检查 neurons 是不是改成了 4 到 200 之间的整数。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8129,7 +8129,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⏳ 还没完成：先把练习 1 里的 neurons 改成别的数（比如 8 或 100），运行那一格，再回来。
+<pre>⏳ Not yet — 还没完成：先把练习 1 里的 neurons 改成别的数（比如 8 或 100），运行那一格，再回来。
 </pre>
 </div>
 </div>
@@ -8142,7 +8142,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 2：</strong> 自己挑一张考试题，让模型猜，你当裁判。</p>
+<p><strong>Exercise 2:</strong> Pick a test picture yourself, let the model guess, and you be the judge.</p>
 </div>
 </div>
 </div>
@@ -8195,8 +8195,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%BB%8A%E5%A4%A9%E8%AE%B0%E4%BD%8F%E7%9A%84%E8%A7%84%E7%9F%A9">今天记住的规矩<a class="anchor-link" href="#%E4%BB%8A%E5%A4%A9%E8%AE%B0%E4%BD%8F%E7%9A%84%E8%A7%84%E7%9F%A9">¶</a></h2><p>神经网络不是神经元越多越好，也不是训练越久越好。参数改大，先看准确率涨没涨，再看多花了多少时间。</p>
-<p>手机上认脸、认字的模型，和今天这个是同一回事，只是图大得多、层多得多、数据多得多。</p>
+<h2 id="The-rules-to-remember-from-today">The rules to remember from today<a class="anchor-link" href="#The-rules-to-remember-from-today">¶</a></h2><p>A neural network is not "the more neurons the better", and not "the longer it trains the better" either. When you turn a parameter up, first check whether the accuracy went up, then check how much extra time it cost.</p>
+<p>The models on a phone that recognise faces and handwriting are the same thing as today's — just with much bigger pictures, many more layers and far more data.</p>
 </div>
 </div>
 </div>
@@ -8207,7 +8207,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 3：</strong> 中间层从一层变两层。<code>(32, 16)</code> 的意思是：第一层 32 个神经元，再接一层 16 个。训一个看看，准确率和一层 32 个的比怎么样。</p>
+<p><strong>Exercise 3:</strong> Turn the middle layer from one layer into two. <code>(32, 16)</code> means: a first layer of 32 neurons, then another layer of 16. Train one and see how its accuracy compares with one layer of 32.</p>
 </div>
 </div>
 </div>
@@ -8255,14 +8255,14 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">layers</span> <span class="o">==</span> <span class="p">(</span><span class="mi">32</span><span class="p">,):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把练习 3 里的 layers 改成 (32, 16)，运行那一格，再回来。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把练习 3 里的 layers 改成 (32, 16)，运行那一格，再回来。"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="mf">0.7</span> <span class="o">&lt;=</span> <span class="n">acc3</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：两层结构 </span><span class="si">{</span><span class="n">layers</span><span class="si">}</span><span class="s2">，准确率是 </span><span class="si">{</span><span class="n">acc3</span><span class="si">}</span><span class="s2">。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Passed — 自检通过：两层结构 </span><span class="si">{</span><span class="n">layers</span><span class="si">}</span><span class="s2">，准确率是 </span><span class="si">{</span><span class="n">acc3</span><span class="si">}</span><span class="s2">。"</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"和一层 32 个时比一比：层数变多不等于更准，这份数据一层就够用了。"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ 还差一点：准确率是 </span><span class="si">{</span><span class="n">acc3</span><span class="si">}</span><span class="s2">，低得不正常。检查 layers 是不是改成了 (32, 16)。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Not quite — 还差一点：准确率是 </span><span class="si">{</span><span class="n">acc3</span><span class="si">}</span><span class="s2">，低得不正常。检查 layers 是不是改成了 (32, 16)。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8275,7 +8275,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⏳ 还没完成：先把练习 3 里的 layers 改成 (32, 16)，运行那一格，再回来。
+<pre>⏳ Not yet — 还没完成：先把练习 3 里的 layers 改成 (32, 16)，运行那一格，再回来。
 </pre>
 </div>
 </div>
@@ -8288,8 +8288,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%9C%80%E5%90%8E%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E5%88%86%E6%95%B0%E6%98%AF%E6%80%8E%E4%B9%88%E8%80%83%E5%87%BA%E6%9D%A5%E7%9A%84">最后一件事：分数是怎么考出来的<a class="anchor-link" href="#%E6%9C%80%E5%90%8E%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%9A%E5%88%86%E6%95%B0%E6%98%AF%E6%80%8E%E4%B9%88%E8%80%83%E5%87%BA%E6%9D%A5%E7%9A%84">¶</a></h2><p>先把数据动个手脚。一张原图，当成一个干细胞克隆；把它复制变形几次，当成同一个克隆拍的好几张照片。</p>
-<p><strong>问题：</strong> 同一批照片、同一个模型，换两种拆法各考一次——随机拆一次，按原图拆一次——看两个准确率差多少。</p>
+<h2 id="The-last-thing:-how-the-score-was-earned">The last thing: how the score was earned<a class="anchor-link" href="#The-last-thing:-how-the-score-was-earned">¶</a></h2><p>First, tamper with the data. Take one original picture and treat it as one stem-cell clone; copy and slightly deform it a few times, and treat the copies as several photos of the same clone.</p>
+<p><strong>Problem:</strong> Same batch of photos, same model — test it twice with two different splits, a random split （随机拆分） once and a split by original picture once, and see how far apart the two accuracies are.</p>
 </div>
 </div>
 </div>
@@ -8457,8 +8457,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>差出来的这一截，是泄漏的水分。随机拆的时候，考题的"家人"就坐在训练集里，模型不是认出了数字，是认出了熟脸。</p>
-<p>干细胞论文里第一翻车点就是这个：同一个克隆的照片拆到两边，分数再高也是假的。以后看任何分数，先问一句：这是怎么拆的？一个光秃秃的 99%，什么都不说明。</p>
+<p>The gap between them is leaked water. With a random split, the test questions' "family" is sitting in the training set — the model didn't recognise the digits, it recognised familiar faces.</p>
+<p>This is the number-one way stem-cell papers come to grief: photos of the same clone split across both sides, and however high the score is, it's fake. From now on, whenever you see any score, ask one question first: how was this split? A bare 99% says nothing at all.</p>
 </div>
 </div>
 </div>
@@ -8469,7 +8469,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 4：</strong> 把每张原图复制的份数改小，看水分跟着变不变。</p>
+<p><strong>Exercise 4:</strong> Make the number of copies of each original picture smaller, and see whether the water follows it down.</p>
 </div>
 </div>
 </div>
@@ -8542,14 +8542,14 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">copies</span> <span class="o">==</span> <span class="mi">10</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">gap4</span> <span class="o">&lt;</span> <span class="n">gap</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：份数改成 </span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">，差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Passed — 自检通过：份数改成 </span><span class="si">{</span><span class="n">copies</span><span class="si">}</span><span class="s2">，差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。"</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"份数越少，能泄漏的'家人'越少，水分越小。"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ 还差一点：这次差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，没有比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。检查 copies 是不是改成了 4。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Not quite — 还差一点：这次差距是 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">，没有比份数 10 时的 </span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2"> 小。检查 copies 是不是改成了 4。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8562,7 +8562,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⏳ 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。
+<pre>⏳ Not yet — 还没完成：先把练习 4 里的 copies 改成 4，运行那一格，再回来。
 </pre>
 </div>
 </div>
@@ -8575,15 +8575,15 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我运行过每一格，知道哪几格是工具箱代码</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我说得出今天的方法和昨天的方法差在哪</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 1 我改了神经元个数，看到了新的准确率</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 2 我挑过一张图，亲眼对过答案</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 3 我试了两层网络，看到了新的准确率</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>练习 4 我改过复制的份数，看到两种考法的差距变小</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I ran every cell, and I know which cells are toolbox code</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can say how today's method differs from yesterday's</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 1 I changed the number of neurons and saw a new accuracy</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 2 I picked a picture and checked the answer with my own eyes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 3 I tried a two-layer network and saw a new accuracy</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 4 I changed the number of copies and saw the gap between the two ways of testing get smaller</li>
 </ul>
-<p>五天的内容到这里。先是让电脑算数、做判断、重复做事，再是把数据交给模型，让它自己找规律。顺序别弄反：前面几天的基本功，就是为了今天看得懂模型在干什么。</p>
+<p>That is the five days' content. First, making the computer calculate, judge and repeat; then handing data to a model and letting it find the pattern itself. Don't get the order backwards: the first days' basics are exactly what lets you understand what the model is doing today.</p>
 </div>
 </div>
 </div>
@@ -8594,12 +8594,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E5%81%9A%E5%90%8E%E7%9C%8B%EF%BC%89">参考答案（先做后看）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E5%81%9A%E5%90%8E%E7%9C%8B%EF%BC%89">¶</a></h2><details>
-<summary>点开看参考答案</summary>
-<p>练习 1 没有唯一答案。老师实测过一组数：神经元 8 个时准确率约 0.96，32 个时约 0.98，100 个时约 0.98，没有再涨，训练时间反而变长——这就是“不是越多越好”的意思。你跑出来的数会和这组略有不同，正常。</p>
-<p>练习 2 没有标准答案。挑到的图如果写得正，模型基本能猜对；写得潦草的，它可能猜错，你的判断是对的、它错了，这很正常。</p>
-<p>练习 3 没有唯一答案。老师实测：两层 (32, 16) 的准确率和一层 32 个的基本一样（都在 0.98 上下），训练还更慢一点。层数是拿来对付更难的问题的，这份数据用不上。</p>
-<p>练习 4 没有唯一答案。老师实测：份数 10 时考法 A 约 0.93、考法 B 约 0.80，差 0.13；份数改成 4，考法 A 约 0.77、考法 B 约 0.78，差距基本没了。份数变少，数据总量也变少，两个分数都会掉，但 A 掉得多得多——A 多掉的那一截，就是原来泄漏的水分。你跑出来的数会略有不同，看趋势就行。</p>
+<h2 id="Reference-answers-(do-the-exercises-first,-then-look)">Reference answers (do the exercises first, then look)<a class="anchor-link" href="#Reference-answers-(do-the-exercises-first,-then-look)">¶</a></h2><details>
+<summary>Click to see the reference answers</summary>
+<p>Exercise 1 has no single right answer. The teacher measured one set of numbers: with 8 neurons the accuracy was about 0.96, with 32 about 0.98, with 100 about 0.98 — no further rise, and training took longer instead. That's what "more isn't better" means. Your numbers will differ slightly from this set; that's normal.</p>
+<p>Exercise 2 has no standard answer. If the picture you picked is neatly written, the model will basically get it right; if it's untidy, it may guess wrong — your judgement is right and it's wrong, which is normal.</p>
+<p>Exercise 3 has no single right answer. The teacher measured: two layers (32, 16) scored basically the same as one layer of 32 (both around 0.98), and trained a bit more slowly. Extra layers are for harder problems; this dataset doesn't need them.</p>
+<p>Exercise 4 has no single right answer. The teacher measured: with 10 copies, method A scored about 0.93 and method B about 0.80, a gap of 0.13; with 4 copies, method A scored about 0.77 and method B about 0.78 — the gap basically vanished. Fewer copies also means less data overall, so both scores fall, but A falls far more — the extra that A loses is exactly the water that was leaking. Your numbers will differ slightly; watch the trend.</p>
 </details>
 </div>
 </div>

@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title>
-<style type="text/css">
+<title>module7_mini_project</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7796,70 +7794,70 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1b9105d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=baf15cd9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-7%EF%BC%9A%E5%B0%8F%E9%A1%B9%E7%9B%AE%EF%BC%8C%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84%E6%95%B0%E6%8D%AE%E6%8E%A2%E7%B4%A2">模块 7：小项目，一次完整的数据探索<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-7%EF%BC%9A%E5%B0%8F%E9%A1%B9%E7%9B%AE%EF%BC%8C%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84%E6%95%B0%E6%8D%AE%E6%8E%A2%E7%B4%A2">¶</a></h1><p>不学新语法。拿到数据、整理、统计、画图、写结论，独立走完一遍。预计用时：约 2 小时。</p>
+<h1 id="Module-7:-A-Mini-Project-%E2%80%94-One-Complete-Data-Exploration">Module 7: A Mini Project — One Complete Data Exploration<a class="anchor-link" href="#Module-7:-A-Mini-Project-%E2%80%94-One-Complete-Data-Exploration">¶</a></h1><p>No new syntax. Get data, tidy it, do statistics, plot it, write conclusions — walk the whole way on your own. Time needed: about 2 hours.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9baf3f8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d8b282e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">讲解视频<a class="anchor-link" href="#%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">¶</a></h2><blockquote>
-<p>【视频链接待替换】<code>［此处粘贴我们的会议/录课链接］</code>。还没发就跳过这一格往下学。</p>
+<h2 id="Lesson-video">Lesson video<a class="anchor-link" href="#Lesson-video">¶</a></h2><blockquote>
+<p>[Video link to be replaced] <code>[Paste our meeting / recording link here]</code>. If it hasn't been sent yet, skip this cell and keep going.</p>
 </blockquote>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ded4086a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad549853">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF">项目背景<a class="anchor-link" href="#%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF">¶</a></h2><p>手头有某地连续 14 天的天气记录：日期、最高温、最低温、下没下雨。要回答四个问题：</p>
+<h2 id="Project-background">Project background<a class="anchor-link" href="#Project-background">¶</a></h2><p>You have 14 days of weather records from one place: the date, the high, the low, and whether it rained. Four questions to answer:</p>
 <ol>
-<li>这两周整体是冷还是暖？</li>
-<li>哪天最热、哪天最冷？</li>
-<li>下雨天是不是通常更凉快？</li>
-<li>气温在升还是在降？</li>
+<li>Were these two weeks cold overall, or warm?</li>
+<li>Which day was hottest, and which coldest?</li>
+<li>Are rainy days usually cooler?</li>
+<li>Are temperatures rising or falling?</li>
 </ol>
-<p>规矩先说：先有问题，再碰数据。</p>
+<p>The rule first: questions before data.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adc157dc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09ddf149">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E6%95%B4%E7%90%86%E6%88%90%E8%A1%A8">第一步：把数据整理成表<a class="anchor-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E6%8A%8A%E6%95%B0%E6%8D%AE%E6%95%B4%E7%90%86%E6%88%90%E8%A1%A8">¶</a></h2><p>数据已经给你了，直接运行。比模块 6 的表多一列布尔值「下雨」。</p>
+<h2 id="Step-1:-organise-the-data-into-a-table">Step 1: organise the data into a table<a class="anchor-link" href="#Step-1:-organise-the-data-into-a-table">¶</a></h2><p>The data is ready for you — just run it. Compared with Module 6's table, there's one extra column of booleans: 「下雨」 (rained).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2ccea77">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3db2ae5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>说明一句：日期那列 <code>[f"12月{d}日" for d in range(9, 23)]</code> 是模块 3 见过的列表推导式——对 9 到 22 的每个 d 生成一个「12月d日」。一行顶一个循环。</p>
+<p>One line to explain: the date column, <code>[f"12月{d}日" for d in range(9, 23)]</code>, is the list comprehension you met in Module 3 — for every d from 9 to 22 it makes one 「12月d日」. One line doing a loop's work.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1015f44c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f90d3b5d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8021,33 +8019,33 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=493eb15a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f2e185c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%AE%97%E7%BB%9F%E8%AE%A1%E9%87%8F%EF%BC%8C%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98-1-%E5%92%8C-2">第二步：算统计量，回答问题 1 和 2<a class="anchor-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%AE%97%E7%BB%9F%E8%AE%A1%E9%87%8F%EF%BC%8C%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98-1-%E5%92%8C-2">¶</a></h2>
+<h2 id="Step-2:-statistics-%E2%80%94-answer-questions-1-and-2">Step 2: statistics — answer questions 1 and 2<a class="anchor-link" href="#Step-2:-statistics-%E2%80%94-answer-questions-1-and-2">¶</a></h2>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1b36990">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0be4d71e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>两个新动作，先说清：</p>
+<p>Two new moves, explained first:</p>
 <ul>
-<li><code>weather["最高温"].idxmax()</code>：找出最高温最大的那行是第几号（idx 就是 index）；</li>
-<li><code>weather.loc[位置编号]</code>：按编号取出那一整行。</li>
+<li><code>weather["最高温"].idxmax()</code>: find which row number holds the largest high (idx is short for index);</li>
+<li><code>weather.loc[row number]</code>: fetch that whole row by its number.</li>
 </ul>
-<p>合起来：先定位最热那天，再把那行拿出来看。<code>idxmin()</code> 同理。</p>
+<p>Together: first locate the hottest day, then pull that row out and look at it. <code>idxmin()</code> works the same way.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e7e3c89">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2e81e91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8086,17 +8084,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2302ef8b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca2e42a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E5%88%86%E7%BB%84%E6%AF%94%E8%BE%83%EF%BC%8C%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98-3">第三步：分组比较，回答问题 3<a class="anchor-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E5%88%86%E7%BB%84%E6%AF%94%E8%BE%83%EF%BC%8C%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98-3">¶</a></h2><p>按「下雨 / 没下雨」分两组，分别算平均最高温。很多研究结论就是这么得出来的：</p>
+<h2 id="Step-3:-compare-groups-%E2%80%94-answer-question-3">Step 3: compare groups — answer question 3<a class="anchor-link" href="#Step-3:-compare-groups-%E2%80%94-answer-question-3">¶</a></h2><p>Split into two groups, "rained / didn't rain", and work out each group's average high. A lot of research conclusions are arrived at exactly this way:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2735b8d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8c9f9397">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8128,17 +8126,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c1f1783">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81eeedb9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E7%94%BB%E5%9B%BE">第四步：画图<a class="anchor-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E7%94%BB%E5%9B%BE">¶</a></h2><p>先画折线图：横轴日期，纵轴温度，最高温、最低温各一条线：</p>
+<h2 id="Step-4:-plot-it">Step 4: plot it<a class="anchor-link" href="#Step-4:-plot-it">¶</a></h2><p>First a line chart: dates on the horizontal axis, temperature on the vertical, one line for the highs and one for the lows:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b7309f6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=04e1c45f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8177,17 +8175,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2715c1e6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c313a35">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>再画柱状图，把下雨天和晴天的平均最高温摆在一起比：</p>
+<p>Then a bar chart, putting the average highs of rainy days and sunny days side by side:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53779af1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8c6bdf89">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8218,18 +8216,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c487b520">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ede4fbdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E5%86%99%E7%BB%93%E8%AE%BA">第五步：写结论<a class="anchor-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E5%86%99%E7%BB%93%E8%AE%BA">¶</a></h2><p>统计和图表只是证据，结论得自己下。下面是模板，把空格换成你的发现。</p>
-<p>一条规矩：结论只能说数据撑得住的话。样本只有 14 天，不能张口说「冬天总是怎样」——那叫夸大。</p>
+<h2 id="Step-5:-write-the-conclusions">Step 5: write the conclusions<a class="anchor-link" href="#Step-5:-write-the-conclusions">¶</a></h2><p>Statistics and charts are only evidence; the conclusions （结论） are yours to draw. Below is a template — replace the blanks with what you found.</p>
+<p>One rule: a conclusion can only say what the data can hold up. The sample is only 14 days, so you can't open your mouth and say "winters are always…" — that's exaggerating （夸大）.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9caa7ab1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=510fd85b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8267,7 +8265,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ecd4f089">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db8700d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8284,13 +8282,13 @@ a.anchor-link {
         <span class="ow">and</span> <span class="n">rainy</span><span class="p">[</span><span class="s2">"最高温"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">sunny</span><span class="p">[</span><span class="s2">"最高温"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">_ok</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点：有数字对不上。回头看第二步、第三步打印出来的结果，再对照最后的参考结论找差异。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点：有数字对不上。回头看第二步、第三步打印出来的结果，再对照最后的参考结论找差异。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把第一步到第三步的代码格从上往下都运行一遍，再回来运行这格。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把第一步到第三步的代码格从上往下都运行一遍，再回来运行这格。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：前面有格子没跑通。从第一格重新往下运行，再回来运行这格。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：前面有格子没跑通。从第一格重新往下运行，再回来运行这格。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8303,49 +8301,49 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>✅ 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。
+<pre>✅ Passed — 自检通过：14 天数据、最热和最冷的日子、下雨天平均最高温更低，都对上了。
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b47630e1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46af82b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%B5%B0%E5%88%B0%E8%BF%99%EF%BC%8C%E5%85%A8%E7%A8%8B%E8%B5%B0%E5%AE%8C%E4%BA%86">走到这，全程走完了<a class="anchor-link" href="#%E8%B5%B0%E5%88%B0%E8%BF%99%EF%BC%8C%E5%85%A8%E7%A8%8B%E8%B5%B0%E5%AE%8C%E4%BA%86">¶</a></h2><p>回头看这条路：print → 变量 → 条件与循环 → 列表与字典 → 函数 → 字符串与文件 → NumPy / Pandas → 这次完整探索。</p>
-<p>数据科学家每天的活，骨架就是这五步：<strong>问题 → 数据 → 统计 → 图 → 结论</strong>。真实项目无非数据更大、问题更难。</p>
-<p>接下来往哪走，回头和老师聊：读真实 CSV 练手；多学几种图表和数据清洗；或进机器学习入门。</p>
-<p>最后别忘了按 README 给老师反馈：哪讲卡住、哪句没看懂。说得越具体，下一版改得越准。</p>
+<h2 id="That's-the-whole-road,-walked-end-to-end">That's the whole road, walked end to end<a class="anchor-link" href="#That's-the-whole-road,-walked-end-to-end">¶</a></h2><p>Look back along it: print → variables → conditions and loops → lists and dictionaries → functions → strings and files → NumPy / Pandas → this complete exploration.</p>
+<p>The skeleton of a data scientist's daily work is these five steps: <strong>question → data → statistics → chart → conclusion</strong>. Real projects just have bigger data and harder questions.</p>
+<p>Where to go next — talk it over with the teacher: practise on a real CSV; learn more chart types and data cleaning; or start the machine-learning introduction.</p>
+<p>And don't forget to send the teacher feedback, as the README asks: which module got you stuck, which sentence you couldn't follow. The more specific you are, the more precisely the next version gets fixed.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6cb8c015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10691920">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%86%8D%E5%BE%80%E5%89%8D%E4%B8%80%E6%AD%A5%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">再往前一步（选做）<a class="anchor-link" href="#%E5%86%8D%E5%BE%80%E5%89%8D%E4%B8%80%E6%AD%A5%EF%BC%88%E9%80%89%E5%81%9A%EF%BC%89">¶</a></h2><p>还是这份数据，换个角度再挖两个问题。不学新东西。</p>
+<h2 id="One-step-further-(optional)">One step further (optional)<a class="anchor-link" href="#One-step-further-(optional)">¶</a></h2><p>Same data, two more questions from a different angle. Nothing new to learn.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7364094d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=596cfc03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>扩展练习 1：温差最大的一天。</strong> 加一列「温差」= 最高温 − 最低温（模块 6 学过给表加列），找出温差最大的那天。</p>
+<p><strong>Extension exercise 1: the day with the biggest temperature swing.</strong> Add a column 「温差」 = high − low (Module 6 covered adding columns to a table), and find the day with the biggest swing.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f3068ea0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=225d1e45">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8362,7 +8360,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=349861fa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0983cb13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8373,11 +8371,11 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完扩展练习 1 后运行这一格</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">if</span> <span class="s2">"温差"</span> <span class="ow">in</span> <span class="n">weather</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="n">weather</span><span class="p">[</span><span class="s2">"温差"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：温差列建好了，最大温差 8 度。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：温差列建好了，最大温差 8 度。"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点：检查「温差」列是不是最高温减最低温。"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点：检查「温差」列是不是最高温减最低温。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把第一步的代码格运行一遍，再做扩展练习 1。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把第一步的代码格运行一遍，再做扩展练习 1。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8390,24 +8388,24 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点：检查「温差」列是不是最高温减最低温。
+<pre>❌ Not quite — 还差一点：检查「温差」列是不是最高温减最低温。
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be28adc7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adb1f7f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>扩展练习 2：前一周和后一周比。</strong> 把 14 天从中间切开：前 7 天和后 7 天的平均最高温各是多少？哪周更暖，差多少？</p>
+<p><strong>Extension exercise 2: first week against second week.</strong> Cut the 14 days in half down the middle: what are the average highs of the first 7 days and the last 7 days? Which week was warmer, and by how much?</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b9167460">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=24f557e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8425,45 +8423,45 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96201e00">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae4e668c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>五步我都独立跑完了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）运行了第五步后面的自检格，结果是 ✅</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会用分组比较回答「是不是」的问题</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>两张图都画出来了，能说出图里看到什么</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>四句结论是我自己写的，没有夸大</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）两个扩展练习试过了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我记住了五步：问题 → 数据 → 统计 → 图 → 结论</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I ran all five steps on my own</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cell after Step 5 and got ✅</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can answer an "is it true that…" question with a group comparison</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Both charts are drawn, and I can say what I see in them</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>The four conclusion sentences are my own writing, with no exaggeration</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I tried the two extension exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I remember the five steps: question → data → statistics → chart → conclusion</li>
 </ul>
-<p>全课程结束。剩下的就是自己多写。</p>
+<p>The whole course ends here. What remains is writing more of your own.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d23376b0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bcb6439d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%BB%93%E8%AE%BA%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%86%99%EF%BC%8C%E5%86%8D%E5%AF%B9%E7%85%A7%EF%BC%89">参考结论（先自己写，再对照）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%BB%93%E8%AE%BA%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%86%99%EF%BC%8C%E5%86%8D%E5%AF%B9%E7%85%A7%EF%BC%89">¶</a></h2><p>写完再展开。数字对不上，先回去查哪一步算错了。</p>
+<h2 id="Reference-conclusions-(write-yours-first,-then-compare)">Reference conclusions (write yours first, then compare)<a class="anchor-link" href="#Reference-conclusions-(write-yours-first,-then-compare)">¶</a></h2><p>Expand this after you've written yours. If a number doesn't match, go back and check which step went wrong.</p>
 <details>
-<summary>点开看参考结论</summary>
+<summary>Click to see the reference conclusions</summary>
 <ol>
-<li>这 14 天平均最高温约 <strong>12.1°C</strong>，整体偏冷（12 月的天气，合理）；</li>
-<li>最热的是 <strong>12月16日</strong>（最高温 15°C），最冷的是 <strong>12月12日</strong>（最低温 2°C）；</li>
-<li>下雨天平均最高温约 <strong>11.7°C</strong>，晴天约 <strong>12.4°C</strong>——下雨天低约 <strong>0.7°C</strong>，差别不大，只能说"略低"；</li>
-<li>从折线图看，两周内气温大致在<strong>波动</strong>中，没有明显的持续上升或下降。</li>
+<li>The average high over these 14 days is about <strong>12.1°C</strong> — cold overall (December weather, which makes sense);</li>
+<li>The hottest day was <strong>12月16日</strong> (high 15°C) and the coldest was <strong>12月12日</strong> (low 2°C);</li>
+<li>Rainy days' average high is about <strong>11.7°C</strong>, sunny days' about <strong>12.4°C</strong> — rainy days are about <strong>0.7°C</strong> lower. The difference is small, so all you can say is "slightly lower";</li>
+<li>From the line chart, temperatures over the two weeks mostly <strong>fluctuated</strong>, with no clear steady rise or fall.</li>
 </ol>
-<p>注意第 3 条的措辞：只差 0.7°C 且样本只有 14 天，所以只能说"略低"，不能下"下雨天一定更冷"的结论——这就是不夸大。</p>
-<p><strong>扩展练习</strong>：</p>
+<p>Watch the wording of point 3: a gap of only 0.7°C on a sample of 14 days means you can only say "slightly lower" — you can't conclude "rainy days are definitely colder". That's what not exaggerating means.</p>
+<p><strong>Extension exercises</strong>:</p>
 <ol start="5">
-<li>温差最大的一天是 <strong>12月9日</strong>，温差 <strong>8°C</strong>（8 度并列好几天，<code>idxmax</code> 取第一个）；前 7 天平均最高温约 <strong>11.6°C</strong>，后 7 天约 <strong>12.6°C</strong>，后一周暖约 <strong>1°C</strong>——幅度不大，措辞同样只能说"略暖"。</li>
+<li>The day with the biggest temperature swing was <strong>12月9日</strong>, a swing of <strong>8°C</strong> (several days tie at 8 degrees; <code>idxmax</code> takes the first); the first 7 days' average high is about <strong>11.6°C</strong>, the last 7 days' about <strong>12.6°C</strong> — the second week warmer by about <strong>1°C</strong>. The size of the change is small, so the wording, again, can only be "slightly warmer".</li>
 </ol>
 </details>
 </div>
