@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title>
-<style type="text/css">
+<title>module3_lists_and_dicts</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7796,41 +7794,41 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47ea5f81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7bd79efa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-3%EF%BC%9A%E5%88%97%E8%A1%A8%E4%B8%8E%E5%AD%97%E5%85%B8">模块 3：列表与字典<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-3%EF%BC%9A%E5%88%97%E8%A1%A8%E4%B8%8E%E5%AD%97%E5%85%B8">¶</a></h1><p>列表按编号存一排数据，字典按标签存。预计用时：约 1.5–2 小时。</p>
+<h1 id="Module-3:-Lists-and-Dictionaries">Module 3: Lists and Dictionaries<a class="anchor-link" href="#Module-3:-Lists-and-Dictionaries">¶</a></h1><p>A list （列表） stores a row of data by position; a dictionary stores it by label. Time needed: about 1.5–2 hours.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c10e7cff">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2fab981">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">讲解视频<a class="anchor-link" href="#%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">¶</a></h2><blockquote>
-<p>【视频链接待替换】<code>［此处粘贴我们的会议/录课链接］</code>。还没发就跳过这一格往下学。</p>
+<h2 id="Lesson-video">Lesson video<a class="anchor-link" href="#Lesson-video">¶</a></h2><blockquote>
+<p>[Video link to be replaced] <code>[Paste our meeting / recording link here]</code>. If it hasn't been sent yet, skip this cell and keep going.</p>
 </blockquote>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2a81460">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=771c10d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%88%97%E8%A1%A8%EF%BC%9A%E4%B8%80%E6%8E%92%E5%B8%A6%E7%BC%96%E5%8F%B7%E7%9A%84%E6%A0%BC%E5%AD%90">列表：一排带编号的格子<a class="anchor-link" href="#%E5%88%97%E8%A1%A8%EF%BC%9A%E4%B8%80%E6%8E%92%E5%B8%A6%E7%BC%96%E5%8F%B7%E7%9A%84%E6%A0%BC%E5%AD%90">¶</a></h2><p><strong>列表</strong>写在方括号里，逗号隔开。每个格子有编号（索引），<strong>从 0 开始</strong>——第一个格子离起点 0 步，就是 0。多数编程语言都这么定。</p>
+<h2 id="Lists:-a-row-of-numbered-boxes">Lists: a row of numbered boxes<a class="anchor-link" href="#Lists:-a-row-of-numbered-boxes">¶</a></h2><p>A <strong>list</strong> is written inside square brackets, items separated by commas. Every box has a number (an index （索引）), and numbering <strong>starts at 0</strong> — the first box is 0 steps from the start, so it's 0. Most programming languages do it this way.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b05e24b2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c92f7e32">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7865,17 +7863,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40d70895">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=402e471b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>切片：一次取一小段。<code>temps[1:3]</code> 取编号 1、2——含头不含尾，和 <code>range</code> 一个规矩：</p>
+<p>Slicing （切片）: take a short section in one go. <code>temps[1:3]</code> takes positions 1 and 2 — first included, last excluded, the same rule as <code>range</code>:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e37173b0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ccbb98d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7908,17 +7906,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fed9ffbb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce6f6104">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>改列表：换某个格子的内容、<code>append</code> 在末尾加、<code>in</code> 问在不在里面：</p>
+<p>Changing a list: replace what's in a box, <code>append</code> adds at the end, <code>in</code> asks whether something is in there:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a94adb6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=282b6bc6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7951,17 +7949,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=918e59a5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ce3efd8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>再三个动作：<code>insert</code> 插到指定位置，<code>remove</code> 按内容删，<code>pop</code> 取出来并删掉：</p>
+<p>Three more moves: <code>insert</code> puts something at a chosen position, <code>remove</code> deletes by value, <code>pop</code> takes something out and deletes it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e83f580f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dc386c28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7999,17 +7997,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21618e29">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2784f85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="sort-%E5%92%8C-sorted">sort 和 sorted<a class="anchor-link" href="#sort-%E5%92%8C-sorted">¶</a></h3><p>别搞混：<code>列表.sort()</code> 把原列表改成有序；<code>sorted(列表)</code> 生成新列表，原列表不动：</p>
+<h3 id="sort-and-sorted">sort and sorted<a class="anchor-link" href="#sort-and-sorted">¶</a></h3><p>Don't mix these up: <code>list.sort()</code> reorders the original list; <code>sorted(list)</code> builds a new list and leaves the original alone:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0259ddbb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89211ec8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8046,18 +8044,18 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92487366">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b816da7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>列表配 <code>for</code> 循环逐个处理，就能对一整排数据做统计。再记一个：<code>列表.index(值)</code> 告诉你某个值在第几个格子，练习 1 要用：</p>
-<p><strong>问题：</strong> 分数列表 [88, 92, 76, 95, 84]，打印最高分、最低分和平均分。</p>
+<p>Pair a list with a <code>for</code> loop and you can process a whole row of data and work out statistics. One more to remember: <code>list.index(value)</code> tells you which box a value sits in — Exercise 1 needs it:</p>
+<p><strong>Problem:</strong> Here is a list of scores, [88, 92, 76, 95, 84]. Print the highest score, the lowest score and the average.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=74efad69">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=439a26a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8076,17 +8074,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eea60158">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eaa7628b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8d518b22">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b919d15d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8119,18 +8117,18 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ec222c1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21752cc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%AD%97%E5%85%B8%EF%BC%9A%E6%8C%89%E6%A0%87%E7%AD%BE%E5%AD%98">字典：按标签存<a class="anchor-link" href="#%E5%AD%97%E5%85%B8%EF%BC%9A%E6%8C%89%E6%A0%87%E7%AD%BE%E5%AD%98">¶</a></h2><p>有些数据靠名字找：一颗行星有名字、距离、周期，塞进列表分不清哪个数是哪个。<strong>字典</strong>用键 → 值存：键是标签，值是内容，写在大括号里。</p>
-<p><strong>问题：</strong> 把比邻星 b 的名字、距离（4.2 光年）、公转周期（11.2 天）、位于宜居带（True）存进字典 planet；打印名字和距离；再加一对「发现年份：2016」，最后打印整个字典。</p>
+<h2 id="Dictionaries:-store-by-label">Dictionaries: store by label<a class="anchor-link" href="#Dictionaries:-store-by-label">¶</a></h2><p>Some data is found by name: a planet has a name, a distance, an orbital period — put those in a list and you can't tell which number is which. A <strong>dictionary （字典）</strong> stores key → value: the key is the label, the value is the content, all inside curly brackets.</p>
+<p><strong>Problem:</strong> Store Proxima Centauri b in a dictionary <code>planet</code>: its name, its distance (4.2 light-years), its orbital period (11.2 days), and whether it's in the habitable zone (True). Print the name and the distance. Then add one more pair, 「发现年份：2016」, and finally print the whole dictionary.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7f3cd9cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f474c506">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8149,17 +8147,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f541756">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87e2a9af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77e1cd33">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87007970">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8198,18 +8196,18 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3ab554b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63d63e5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>遍历字典用 <code>.items()</code>：<code>for 键, 值 in 字典.items():</code>，每轮拿到一对。再看真实数据的形状——「列表里装字典」：一行是一颗行星（字典），很多行排成表（列表）：</p>
-<p><strong>问题：</strong> 下面空格里备好了一份行星目录 catalog，逐个打印一句话：每颗行星的名字 + 它离我们多少光年。</p>
+<p>To walk through a dictionary, use <code>.items()</code>: <code>for key, value in dict.items():</code> hands you one pair per round. Now look at the shape of real data — "dictionaries inside a list": each row is one planet (a dictionary), and many rows line up into a table (a list):</p>
+<p><strong>Problem:</strong> A planet catalogue <code>catalog</code> is ready in the practice cell below. Print one sentence per planet: its name and how many light-years away it is.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c0cbe6ab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=214fe70e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8233,17 +8231,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c676414d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e76c23d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0ebc3c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2a803f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8279,17 +8277,17 @@ TRAPPIST-1e 离我们 39.5 光年
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a03fbbde">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5981f3f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B5%8C%E5%A5%97%E5%92%8C-.get()">嵌套和 <code>.get()</code><a class="anchor-link" href="#%E5%B5%8C%E5%A5%97%E5%92%8C-.get()">¶</a></h2><p>字典里还能装字典，取值一层一层往里走：</p>
+<h2 id="Nesting-and-.get()">Nesting and <code>.get()</code><a class="anchor-link" href="#Nesting-and-.get()">¶</a></h2><p>A dictionary can hold another dictionary; to get a value, you walk in one layer at a time:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5ce53cde">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=efd56eb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8330,17 +8328,17 @@ TRAPPIST-1e 离我们 39.5 光年
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=771498c0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cae0c21c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%88%97%E8%A1%A8%E6%8E%A8%E5%AF%BC%E5%BC%8F%EF%BC%88%E5%85%88%E7%9C%8B%E6%87%82%EF%BC%89">列表推导式（先看懂）<a class="anchor-link" href="#%E5%88%97%E8%A1%A8%E6%8E%A8%E5%AF%BC%E5%BC%8F%EF%BC%88%E5%85%88%E7%9C%8B%E6%87%82%EF%BC%89">¶</a></h2><p>把「循环生成列表」压成一行，叫列表推导式。别人的代码里到处都是，先能看懂就行。形状：<code>[表达式 for 变量 in 序列]</code>。模块 7 会用它生成 14 天的日期。</p>
+<h2 id="List-comprehensions-(learn-to-read-them-first)">List comprehensions (learn to read them first)<a class="anchor-link" href="#List-comprehensions-(learn-to-read-them-first)">¶</a></h2><p>Squeezing "build a list with a loop" into one line is called a list comprehension （列表推导式）. Other people's code is full of them, so first just learn to read one. The shape: <code>[expression for variable in sequence]</code>. Module 7 uses one to generate 14 days of dates.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c3b31d25">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f82c4e50">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8382,20 +8380,20 @@ TRAPPIST-1e 离我们 39.5 光年
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=105aeffd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ddfddcf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%85%83%E7%BB%84%E5%92%8C%E9%9B%86%E5%90%88%EF%BC%88%E5%85%88%E6%B7%B7%E4%B8%AA%E7%9C%BC%E7%86%9F%EF%BC%89">元组和集合（先混个眼熟）<a class="anchor-link" href="#%E5%85%83%E7%BB%84%E5%92%8C%E9%9B%86%E5%90%88%EF%BC%88%E5%85%88%E6%B7%B7%E4%B8%AA%E7%9C%BC%E7%86%9F%EF%BC%89">¶</a></h2><ul>
-<li><strong>元组（tuple）</strong>：圆括号，长得像列表，但建好不能改。装不该被动的数据，比如坐标。</li>
-<li><strong>集合（set）</strong>：不许重复的袋子，重复的自动只剩一个，查在不在也快。</li>
+<h2 id="Tuples-and-sets-(just-get-familiar)">Tuples and sets (just get familiar)<a class="anchor-link" href="#Tuples-and-sets-(just-get-familiar)">¶</a></h2><ul>
+<li><strong>Tuple （元组）</strong>: round brackets; looks like a list, but once built it can't be changed. For data that shouldn't be touched, like coordinates.</li>
+<li><strong>Set （集合）</strong>: a bag that allows no duplicates — repeats automatically collapse to one, and checking membership is fast.</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5aba4d3d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=afd30944">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8431,7 +8429,7 @@ TRAPPIST-1e 离我们 39.5 光年
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56f017d1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e07e382c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8456,7 +8454,7 @@ TRAPPIST-1e 离我们 39.5 光年
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'火星', '金星', '地球'}
+<pre>{'金星', '地球', '火星'}
 3
 True
 </pre>
@@ -8465,17 +8463,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c01bffa7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6bb0d7c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">自己试试<a class="anchor-link" href="#%E8%87%AA%E5%B7%B1%E8%AF%95%E8%AF%95">¶</a></h2><p><strong>练习 1：</strong> 7 天的降雨量（毫米）。算总降雨量，找出最湿的是第几天。提示：<code>rain.index(max(rain))</code> 找最大值的位置；编号从 0 开始，给人看记得 +1。</p>
+<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> Rainfall for 7 days (in millimetres). Work out the total rainfall, and find which day was the wettest. Hint: <code>rain.index(max(rain))</code> finds the position of the largest value; numbering starts at 0, so remember to add 1 when reporting it to a person.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fd38ca47">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3080301e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8494,7 +8492,7 @@ True
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=daf6d9de">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bda309db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8506,13 +8504,13 @@ True
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">wettest</span> <span class="o">==</span> <span class="mi">7</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"wettest 现在是 </span><span class="si">{</span><span class="n">wettest</span><span class="si">}</span><span class="s2">，应该是 7——最湿的 20 毫米在第 7 天，想想 index() 给的编号要不要 +1"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：降雨统计做对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：降雨统计做对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8525,24 +8523,24 @@ True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>⏳ 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。
+<pre>⏳ Not yet — 还没完成：先把练习 1 的两个 TODO 补完（算出 wettest），再回来运行自检。
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc2e63ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccaa36a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 2：</strong> 建一个通讯录字典（名字 → 电话号码，号码可以编），新增一位联系人，再用循环打印全部。</p>
+<p><strong>Exercise 2:</strong> Build a contacts dictionary (name → phone number; you can make the numbers up), add one more contact, then print them all with a loop.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6b4cac1c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=42c83dc3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8559,7 +8557,7 @@ True
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e67cab0e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2999d954">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8572,13 +8570,13 @@ True
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"contacts 现在只有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2"> 位联系人——先完成 TODO 1，再加一位"</span>
     <span class="k">assert</span> <span class="s2">"小明"</span> <span class="ow">in</span> <span class="n">contacts</span> <span class="ow">and</span> <span class="s2">"小红"</span> <span class="ow">in</span> <span class="n">contacts</span><span class="p">,</span> <span class="s2">"原来的两位联系人不见了——新增联系人时不要把整个字典重写覆盖掉"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：通讯录里现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2"> 位联系人！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Passed — 自检通过：通讯录里现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span><span class="si">}</span><span class="s2"> 位联系人！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 2 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8591,24 +8589,24 @@ True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： contacts 现在只有 2 位联系人——先完成 TODO 1，再加一位
+<pre>❌ Not quite — 还差一点： contacts 现在只有 2 位联系人——先完成 TODO 1，再加一位
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=566a212a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c17b352">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 3：</strong> 观测名单里有重复。用集合和 <code>sorted()</code> 去重、排序，打印出来。</p>
+<p><strong>Exercise 3:</strong> An observation list has duplicates in it. Use a set and <code>sorted()</code> to remove the duplicates, sort it, and print it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a0a3f43">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88c43766">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8641,17 +8639,17 @@ True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24f9ebfa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ae3366a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 4：累计和。</strong> 把 <code>[1, 2, 3, 4]</code> 变成「走到每个数为止的总和」：<code>[1, 3, 6, 10]</code>。备一个 total 从 0 开始，每轮加一个数、把 total 存进新列表（做法和模块 2 的累加一样，只是这次把每一步的结果都留下来）。 循环里补的那两行，各写一句注释，说清在干什么。</p>
+<p><strong>Exercise 4: running totals.</strong> Turn <code>[1, 2, 3, 4]</code> into "the total up to each number": <code>[1, 3, 6, 10]</code>. Keep a <code>total</code> starting at 0; each round, add one number and store the total into a new list (the same idea as the adding-up in Module 2, except this time you keep every step's result). On each of the two lines you fill in inside the loop, write a comment saying what it's doing.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59223c1e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=808589ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8685,7 +8683,7 @@ True
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a87a6ce">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2c46018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8697,13 +8695,13 @@ True
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">running</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"running 现在是 </span><span class="si">{</span><span class="n">running</span><span class="si">}</span><span class="s2">，应是 [1, 3, 6, 10]——每轮先把 n 加进 total，再把 total 存进 running，顺序反了结果就错"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：累计和算对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：累计和算对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8716,24 +8714,24 @@ True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： running 现在是 []，应是 [1, 3, 6, 10]——每轮先把 n 加进 total，再把 total 存进 running，顺序反了结果就错
+<pre>❌ Not quite — 还差一点： running 现在是 []，应是 [1, 3, 6, 10]——每轮先把 n 加进 total，再把 total 存进 running，顺序反了结果就错
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b777b65">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea7eccbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 5：取中间一段。</strong> 把列表头尾各去掉一个，只留中间，存进新列表。原列表不能动——用切片，别用 pop（pop 是直接改原列表）。</p>
+<p><strong>Exercise 5: take the middle section.</strong> Remove the first and last items of a list and keep only the middle, stored in a new list. The original list must not change — use a slice, not <code>pop</code> (<code>pop</code> edits the original list directly).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a674c3e0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1b5e0a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8766,7 +8764,7 @@ True
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40b36cf2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd011cbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8779,13 +8777,13 @@ True
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">middle</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"middle 现在是 </span><span class="si">{</span><span class="n">middle</span><span class="si">}</span><span class="s2">，应是 ['b', 'c', 'd']——切片 [1:-1] 是从编号 1 取到编号 -1 之前"</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"letters 现在只剩 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span><span class="si">}</span><span class="s2"> 个——原列表被改动了，这道题要用切片，不能用 pop"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：中间段取对了，原列表没动！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：中间段取对了，原列表没动！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8798,24 +8796,24 @@ True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： middle 现在是 ['a', 'b', 'c', 'd', 'e']，应是 ['b', 'c', 'd']——切片 [1:-1] 是从编号 1 取到编号 -1 之前
+<pre>❌ Not quite — 还差一点： middle 现在是 ['a', 'b', 'c', 'd', 'e']，应是 ['b', 'c', 'd']——切片 [1:-1] 是从编号 1 取到编号 -1 之前
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2bcda25a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd336563">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 6（挑战）：数字母。</strong> 数 <code>"exoplanet"</code> 里每个字母出现几次，存进字典。提示：循环每个字母，用 <code>.get(字母, 0) + 1</code> 计数（<code>.get()</code> 本讲讲过）。字符串能像列表一样逐个循环，本讲前面见过。</p>
+<p><strong>Exercise 6 (challenge): count the letters.</strong> Count how many times each letter appears in <code>"exoplanet"</code> and store the counts in a dictionary. Hint: loop over the letters and count with <code>.get(letter, 0) + 1</code> (<code>.get()</code> was covered in this module). A string can be looped over letter by letter just like a list — you saw that earlier in this module.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74125872">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4aa872d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8848,7 +8846,7 @@ True
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a9bdb6f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f41f5495">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8861,13 +8859,13 @@ True
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'e'</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"counts 里 'e' 现在是 </span><span class="si">{</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'e'</span><span class="p">)</span><span class="si">}</span><span class="s2">，应是 2——检查计数那行是不是 counts[ch] = counts.get(ch, 0) + 1"</span>
     <span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">==</span> <span class="mi">9</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"所有字母次数加起来是 </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">，应是 9（exoplanet 一共 9 个字母）——是不是漏数了"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：字母数对了！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：字母数对了！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8880,77 +8878,77 @@ True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： counts 里 'e' 现在是 None，应是 2——检查计数那行是不是 counts[ch] = counts.get(ch, 0) + 1
+<pre>❌ Not quite — 还差一点： counts 里 'e' 现在是 None，应是 2——检查计数那行是不是 counts[ch] = counts.get(ch, 0) + 1
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83b1f3c3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82bc2e1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">常见报错<a class="anchor-link" href="#%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">¶</a></h2><ul>
-<li><code>IndexError: list index out of range</code>：编号超了。5 个元素只能用 0 到 4。</li>
-<li><code>KeyError</code>：字典里没这个键。先查拼写；拿不准用 <code>字典.get("键", 默认值)</code>，取不到不报错。</li>
-<li>改一个列表另一个跟着变：复制一份用 <code>list(原列表)</code>，原因以后细讲。</li>
+<h2 id="Common-errors">Common errors<a class="anchor-link" href="#Common-errors">¶</a></h2><ul>
+<li><code>IndexError: list index out of range</code>: the position is past the end. Five items can only use positions 0 to 4.</li>
+<li><code>KeyError</code>: the dictionary has no such key. Check the spelling first; when unsure, use <code>dict.get("key", default)</code> — it doesn't raise an error when the key is missing.</li>
+<li>You change one list and another changes with it: make a copy with <code>list(original)</code>; the reason comes later.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e63c3d9f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3fbe5680">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>索引从 0 开始，我会取元素、切片、append</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会 insert / remove / pop、sort / sorted</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会 max / min / sum / len</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会建字典、按 key 取值、加新键</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>「列表装字典」、嵌套取值、<code>.get()</code> 我见过</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>推导式能看懂；元组不能改、集合去重，我知道</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>六个练习做完了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）我跑了自检格</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Indexing starts at 0; I can fetch items, slice, and append</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can use insert / remove / pop and sort / sorted</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can use max / min / sum / len</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can build a dictionary, fetch by key, and add a new key</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I've seen "dictionaries in a list", nested lookups, and <code>.get()</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can read a comprehension; I know tuples can't change and sets remove duplicates</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished all six exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cells</li>
 </ul>
-<p>下一讲：模块 4，函数。</p>
+<p>Next module: Module 4, functions.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d2d810b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c0ed5f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">参考答案（先自己做，再看）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">¶</a></h2><p>卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。</p>
+<h2 id="Reference-answers-(try-it-yourself-first,-then-look)">Reference answers (try it yourself first, then look)<a class="anchor-link" href="#Reference-answers-(try-it-yourself-first,-then-look)">¶</a></h2><p>If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.</p>
 <details>
-<summary>点开看参考答案</summary>
-<p><strong>练习 1</strong>：</p>
+<summary>Click to see the reference answers</summary>
+<p><strong>Exercise 1</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">rain</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"总降雨量："</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rain</span><span class="p">),</span> <span class="s2">"毫米"</span><span class="p">)</span>          <span class="c1"># 48 毫米</span>
 <span class="n">wettest</span> <span class="o">=</span> <span class="n">rain</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">rain</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"最湿的是第 </span><span class="si">{</span><span class="n">wettest</span><span class="si">}</span><span class="s2"> 天"</span><span class="p">)</span>              <span class="c1"># 第 7 天（编号 6，显示时 +1）</span>
 </pre></div>
-<p>为什么 +1：<code>index()</code> 给的是从 0 开始的编号，人说话的"第几天"从 1 开始。</p>
-<p><strong>练习 2</strong>：</p>
+<p>Why the +1: <code>index()</code> gives a position counted from 0, while a person saying "day number …" counts from 1.</p>
+<p><strong>Exercise 2</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">contacts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"小明"</span><span class="p">:</span> <span class="s2">"138-0000-0001"</span><span class="p">,</span> <span class="s2">"小红"</span><span class="p">:</span> <span class="s2">"138-0000-0002"</span><span class="p">}</span>
 <span class="n">contacts</span><span class="p">[</span><span class="s2">"小刚"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"138-0000-0003"</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">contacts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">：</span><span class="si">{</span><span class="n">phone</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<p><strong>练习 3</strong>：</p>
+<p><strong>Exercise 3</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">uniq</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">observed</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">uniq</span><span class="p">)</span>   <span class="c1"># 去重并排好序（中文按 Unicode 编码顺序排，和字典里的顺序不同，很正常）</span>
 </pre></div>
-<p><code>set()</code> 负责去重，<code>sorted()</code> 负责排序——两个工具接力，正是这一讲想让你练的组合。</p>
-<p><strong>练习 4</strong>：</p>
+<p><code>set()</code> does the deduplicating and <code>sorted()</code> does the sorting — two tools in relay, which is exactly the combination this module wants you to practise.</p>
+<p><strong>Exercise 4</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
 <span class="n">running</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
@@ -8959,17 +8957,17 @@ True
     <span class="n">running</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>      <span class="c1"># 把现在的总和记下来</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">running</span><span class="p">)</span>   <span class="c1"># [1, 3, 6, 10]</span>
 </pre></div>
-<p><strong>练习 5</strong>：</p>
+<p><strong>Exercise 5</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">middle</span> <span class="o">=</span> <span class="n">letters</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 </pre></div>
-<p>切片生成一个新列表，原列表不动。另一种做法是把头尾直接删掉（有些教材叫 chop）——那样原列表就变了，这道题不要。</p>
-<p><strong>练习 6</strong>：</p>
+<p>A slice builds a new list and leaves the original alone. The other approach is to delete the ends directly (some textbooks call it "chop") — but that changes the original list, which this exercise forbids.</p>
+<p><strong>Exercise 6</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">word</span><span class="p">:</span>
     <span class="n">counts</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>   <span class="c1"># {'e': 2, 'x': 1, 'o': 1, 'p': 1, 'l': 1, 'a': 1, 'n': 1, 't': 1}</span>
 </pre></div>
-<p>这种「东西 → 次数」的字典有个名字，叫直方图。模块 5 数词频用的就是它。</p>
+<p>A dictionary of "thing → count" like this has a name: a histogram （直方图）. Module 5 uses exactly this to count word frequencies.</p>
 </details>
 </div>
 </div>

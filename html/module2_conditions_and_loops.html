@@ -3,8 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title>
-<style type="text/css">
+<title>module2_conditions_and_loops</title><style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7292,7 +7291,6 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
-
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7796,42 +7794,42 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be3cdcd5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b93f504a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E6%A8%A1%E5%9D%97-2%EF%BC%9A%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%BE%AA%E7%8E%AF">模块 2：条件与循环<a class="anchor-link" href="#%E6%A8%A1%E5%9D%97-2%EF%BC%9A%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%BE%AA%E7%8E%AF">¶</a></h1><p>条件让程序做决定，循环让它重复干活。预计用时：约 1.5–2 小时。</p>
+<h1 id="Module-2:-Conditions-and-Loops">Module 2: Conditions and Loops<a class="anchor-link" href="#Module-2:-Conditions-and-Loops">¶</a></h1><p>Conditions （条件） let a program decide; loops （循环） let it repeat work. Time needed: about 1.5–2 hours.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f16b1880">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d385a667">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">讲解视频<a class="anchor-link" href="#%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91">¶</a></h2><blockquote>
-<p>【视频链接待替换】<code>［此处粘贴我们的会议/录课链接］</code>。还没发就跳过这一格往下学。</p>
+<h2 id="Lesson-video">Lesson video<a class="anchor-link" href="#Lesson-video">¶</a></h2><blockquote>
+<p>[Video link to be replaced] <code>[Paste our meeting / recording link here]</code>. If it hasn't been sent yet, skip this cell and keep going.</p>
 </blockquote>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=738ca6c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ae29373">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E6%9D%A1%E4%BB%B6%EF%BC%9Aif-/-elif-/-else">条件：if / elif / else<a class="anchor-link" href="#%E6%9D%A1%E4%BB%B6%EF%BC%9Aif-/-elif-/-else">¶</a></h2><p>水温低于 0°C 是冰，0 到 100 之间是水，都不对就是水蒸气——这类岔路用 <code>if</code> / <code>elif</code> / <code>else</code> 写。两条规矩说死：条件后加冒号 <code>:</code>；归它管的代码缩进 4 格。Python 靠缩进分清谁归谁管。</p>
-<p><strong>问题：</strong> 温度存在 temp 里：低于 0 打印「冰」，0 到 100 之间打印「液态水」，其余打印「水蒸气」。</p>
+<h2 id="Conditions:-if-/-elif-/-else">Conditions: if / elif / else<a class="anchor-link" href="#Conditions:-if-/-elif-/-else">¶</a></h2><p>Water below 0°C is ice, between 0 and 100 it's water, anything else is steam — forks in the road like this are written with <code>if</code> / <code>elif</code> / <code>else</code>. Two rules, no exceptions: a colon <code>:</code> after the condition; and the code it controls is indented （缩进） by 4 spaces. Python uses indentation to tell what belongs to what.</p>
+<p><strong>Problem:</strong> The temperature is stored in <code>temp</code>: below 0 print 「冰」, between 0 and 100 print 「液态水」, otherwise print 「水蒸气」.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=929c422b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=87f2bc48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7851,17 +7849,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1784418a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=512bd581">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=186bf4be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=33feedd7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7895,20 +7893,20 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1fc9c5c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23e4599b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>把 <code>temp</code> 改成 <code>-5</code>、<code>100</code>、<code>230</code> 再跑，看输出怎么变。</p>
-<p>比较符号：<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、<code>==</code>（判断相等）、<code>!=</code>（不等于）。组合：<code>and</code> 并且、<code>or</code> 或者、<code>not</code> 取反。</p>
-<p>新手最常犯的错：把 <code>==</code> 写成 <code>=</code>。一个判断，一个赋值。</p>
-<p><strong>问题：</strong> 分数是 86：90 以上是 A，80 以上是 B，60 以上是 C，其余是 D。把等级存进 grade，再打印出来。</p>
+<p>Change <code>temp</code> to <code>-5</code>, <code>100</code>, <code>230</code> and run again — watch how the output changes.</p>
+<p>Comparison symbols: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (test whether equal), <code>!=</code> (not equal). Combining: <code>and</code> (both), <code>or</code> (either), <code>not</code> (reverse).</p>
+<p>The mistake beginners make most: writing <code>=</code> where <code>==</code> belongs. One tests, the other assigns.</p>
+<p><strong>Problem:</strong> A score is 86: 90 and above is A, 80 and above is B, 60 and above is C, anything else is D. Store the grade in <code>grade</code>, then print it.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7c3c11a7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a8e83715">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7927,17 +7925,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37753e51">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92f21928">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b64f32a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1429f8b4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7974,17 +7972,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=459d050b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b03b701">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="for-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E5%AF%B9%E6%AF%8F%E4%B8%AA%E9%83%BD%E5%81%9A%E4%B8%80%E9%81%8D">for 循环：对每个都做一遍<a class="anchor-link" href="#for-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E5%AF%B9%E6%AF%8F%E4%B8%AA%E9%83%BD%E5%81%9A%E4%B8%80%E9%81%8D">¶</a></h2><p>读法：「对这一串东西里的每一个，都做下面的事。」<code>range(5)</code> 给出 0, 1, 2, 3, 4——从 0 开始，到 5 之前停，含头不含尾（模块 3 还会碰到）。</p>
+<h2 id="The-for-loop:-do-it-once-for-each-one">The for loop: do it once for each one<a class="anchor-link" href="#The-for-loop:-do-it-once-for-each-one">¶</a></h2><p>Read it like this: "for each thing in this collection, do what's below." <code>range(5)</code> gives 0, 1, 2, 3, 4 — it starts at 0 and stops before 5, first included, last excluded (Module 3 will meet this again).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=535cd7dd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ce7aaac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8017,18 +8015,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3334c8ca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5a36e82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>累加：备个盒子从 0 开始，每轮往里加。下面算 1 + 2 + … + 100：</p>
-<p><strong>问题：</strong> 算 1 + 2 + … + 100，把结果打印出来。</p>
+<p>Adding up: keep a box that starts at 0 and add to it every round. Below we work out 1 + 2 + … + 100:</p>
+<p><strong>Problem:</strong> Work out 1 + 2 + … + 100 and print the result.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=726f43e2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1dc79cb4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8047,17 +8045,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=703cc129">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5ce43bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3599b289">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0b4b7025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8088,17 +8086,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1e1712e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a957ce9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="range-%E7%9A%84%E6%AD%A5%E9%95%BF">range 的步长<a class="anchor-link" href="#range-%E7%9A%84%E6%AD%A5%E9%95%BF">¶</a></h3><p><code>range(开始, 结束, 步长)</code>，步长就是每次数几个。<code>range(2, 21, 2)</code> 走的全是偶数；步长给负数，能倒着数：</p>
+<h3 id="The-step-in-range">The step in range<a class="anchor-link" href="#The-step-in-range">¶</a></h3><p><code>range(start, stop, step)</code>: the step （步长） is how much you count by each time. <code>range(2, 21, 2)</code> walks through the even numbers; give the step a negative value and it counts down:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fda3e1e6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b94cace">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8133,17 +8131,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ed8ff07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4efe965d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="enumerate%EF%BC%9A%E9%81%8D%E5%8E%86%E6%97%B6%E5%B8%A6%E4%B8%8A%E7%BC%96%E5%8F%B7">enumerate：遍历时带上编号<a class="anchor-link" href="#enumerate%EF%BC%9A%E9%81%8D%E5%8E%86%E6%97%B6%E5%B8%A6%E4%B8%8A%E7%BC%96%E5%8F%B7">¶</a></h3><p>既想要元素又想要编号，用 <code>enumerate</code>，它把编号和元素一起给你：</p>
+<h3 id="enumerate:-carry-the-position-along">enumerate: carry the position along<a class="anchor-link" href="#enumerate:-carry-the-position-along">¶</a></h3><p>When you want the item and its position together, use <code>enumerate</code> — it hands you both:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e47b415">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ca91e6c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8176,22 +8174,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c03068a8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea735590">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%B0%83%E8%AF%95%E4%B8%89%E6%AD%A5">调试三步<a class="anchor-link" href="#%E8%B0%83%E8%AF%95%E4%B8%89%E6%AD%A5">¶</a></h2><ol>
-<li>先看报错最后一行，弄清是哪类错（模块 0 讲过）；</li>
-<li>缩小范围：把可疑代码注释掉一半，看错还在不在；</li>
-<li>print 大法：在关键位置 <code>print()</code> 中间变量，眼见为实。</li>
+<h2 id="Debugging-in-three-steps">Debugging in three steps<a class="anchor-link" href="#Debugging-in-three-steps">¶</a></h2><ol>
+<li>Read the last line of the error and work out which kind of error it is (Module 0 covered this);</li>
+<li>Narrow it down: comment out half of the suspicious code and see whether the error is still there;</li>
+<li>The <code>print</code> method: <code>print()</code> the in-between values at key points and see for yourself.</li>
 </ol>
-<p>下面用第三步把累加过程打出来：</p>
+<p>Below, step 3 prints out the adding-up process:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=90f5ab4d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c961c5de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8228,18 +8226,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33772cb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f24792a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="while-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9D%A1%E4%BB%B6%E6%88%90%E7%AB%8B%E5%B0%B1%E4%B8%80%E7%9B%B4%E5%B9%B2">while 循环：条件成立就一直干<a class="anchor-link" href="#while-%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9D%A1%E4%BB%B6%E6%88%90%E7%AB%8B%E5%B0%B1%E4%B8%80%E7%9B%B4%E5%B9%B2">¶</a></h2><p><code>for</code> 适合次数已知的重复；<code>while</code> 适合不知道几遍、只知道何时停的情况：</p>
-<p><strong>问题：</strong> 从 3 倒数：每行打印「倒计时 N」，数完最后一行打印「发射！」。</p>
+<h2 id="The-while-loop:-keep-going-while-the-condition-holds">The while loop: keep going while the condition holds<a class="anchor-link" href="#The-while-loop:-keep-going-while-the-condition-holds">¶</a></h2><p><code>for</code> suits repetition where the count is known; <code>while</code> suits not knowing how many rounds — only when to stop:</p>
+<p><strong>Problem:</strong> Count down from 3: each line prints 「倒计时 N」, and after the last number, print 「发射！」.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ba027f92">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b0ed7bd6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8258,17 +8256,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1a464a3e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3945a95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>写完跑一下，再看这个写法：</p>
+<p>Run yours first, then look at this way of writing it:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=732af7fb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53b3a164">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8303,18 +8301,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d433ccc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b51f64f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>先点名一个坑：忘了写 <code>countdown = countdown - 1</code>，条件永远成立，就是<strong>死循环</strong>，程序像卡死。碰上点代码格左边的 ■ 停止。</p>
-<p><code>break</code>：立刻跳出循环。<code>continue</code>：跳过这一轮，进下一轮。</p>
+<p>First, name a trap: forget to write <code>countdown = countdown - 1</code> and the condition stays true forever — that's an infinite loop （死循环）, and the program looks frozen. If it happens, click the ■ stop button on the left of the code cell.</p>
+<p><code>break</code>: leave the loop at once. <code>continue</code>: skip this round and go to the next.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=01b71103">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea15113c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8343,7 +8341,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5e921a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ef891c0f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8374,7 +8372,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=586b0504">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ace9acb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8407,7 +8405,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0dc5562">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09270f1b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8420,13 +8418,13 @@ a.anchor-link {
 <span class="k">try</span><span class="p">:</span>
     <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">400</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">year</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">is_leap</span> <span class="o">==</span> <span class="n">expected</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"year 是 </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2"> 时，is_leap 应该是 </span><span class="si">{</span><span class="n">expected</span><span class="si">}</span><span class="s2">，现在是 </span><span class="si">{</span><span class="n">is_leap</span><span class="si">}</span><span class="s2">——对照 TODO 里的闰年规则检查一下"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ 自检通过：</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2"> 年的闰年判断正确！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Passed — 自检通过：</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2"> 年的闰年判断正确！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 1 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8439,24 +8437,24 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： year 是 2024 时，is_leap 应该是 True，现在是 False——对照 TODO 里的闰年规则检查一下
+<pre>❌ Not quite — 还差一点： year 是 2024 时，is_leap 应该是 True，现在是 False——对照 TODO 里的闰年规则检查一下
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=981d6d2d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d69f1eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 2：星星三角形。</strong> 提示：<code>"⭐" * i</code> 把星星重复 i 次。补全循环，打印 5 行，每行比上一行多一个。</p>
+<p><strong>Exercise 2: a triangle of stars.</strong> Hint: <code>"⭐" * i</code> repeats the star i times. Complete the loop so it prints 5 lines, each with one more star than the line above.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b374cc2e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0e4f464">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8491,17 +8489,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eca7d5b3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abfb3c26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 3（挑战）：</strong> 打印 1 到 20 之间所有偶数。提示：<code>n % 2 == 0</code> 就是 n 是偶数。</p>
+<p><strong>Exercise 3 (challenge):</strong> Print every even number from 1 to 20. Hint: <code>n % 2 == 0</code> means n is even.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ce95ace8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7e81b178">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8521,7 +8519,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af2319ef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=33351039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8533,13 +8531,13 @@ a.anchor-link {
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">evens</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"evens 现在是 </span><span class="si">{</span><span class="n">evens</span><span class="si">}</span><span class="s2">，应该是 1 到 20 的全部偶数——检查 if 判断是不是只放行偶数、append 有没有写在判断里面"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：1 到 20 的偶数一个不少！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：1 到 20 的偶数一个不少！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 3 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认练习 3 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认练习 3 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8552,24 +8550,24 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>❌ 还差一点： evens 现在是 []，应该是 1 到 20 的全部偶数——检查 if 判断是不是只放行偶数、append 有没有写在判断里面
+<pre>❌ Not quite — 还差一点： evens 现在是 []，应该是 1 到 20 的全部偶数——检查 if 判断是不是只放行偶数、append 有没有写在判断里面
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17e494c8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87afa478">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 4（挑战）：</strong> 用负步长把 20 到 2 的偶数从大到小打印。先想清：开始、结束、步长各填什么？</p>
+<p><strong>Exercise 4 (challenge):</strong> Use a negative step to print the even numbers from 20 down to 2, largest first. Think first: what goes in start, stop and step?</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dd0f3895">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1050101a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8601,17 +8599,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce521ca0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=094c4d71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 5：三条边能拼成三角形吗？</strong> 规矩：任意一条边都必须比另外两条边之和短，有一条不满足就拼不成。先用给定的 3、4、9 跑，再把 c 换成 5 跑一次。</p>
+<p><strong>Exercise 5: can three sides make a triangle?</strong> The rule: every side must be shorter than the sum of the other two; if even one side fails, there's no triangle. Run it first with the given 3, 4, 9, then change c to 5 and run again.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3573f727">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7d47230">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8645,7 +8643,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ca0daef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea5af79e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8657,13 +8655,13 @@ a.anchor-link {
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">ok</span> <span class="o">==</span> <span class="p">((</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">b</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">c</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)),</span> <span class="sa">f</span><span class="s2">"ok 现在是 </span><span class="si">{</span><span class="n">ok</span><span class="si">}</span><span class="s2">，和三条边的检查结果对不上——每条边都要比另外两条之和短，三条检查用 and 连起来"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：三角形判断正确！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：三角形判断正确！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 5 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8676,24 +8674,24 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>✅ 自检通过：三角形判断正确！
+<pre>✅ Passed — 自检通过：三角形判断正确！
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39b34edd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1eb9519f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 6：费马大定理验一验。</strong> 费马说：当 n 大于 2 时，aⁿ + bⁿ = cⁿ 没有正整数解。拿 a=2、b=3、c=4、n=3 验一下：等式成立吗？</p>
+<p><strong>Exercise 6: check Fermat's Last Theorem.</strong> Fermat said: when n is greater than 2, aⁿ + bⁿ = cⁿ has no positive whole-number solutions. Test it with a=2, b=3, c=4, n=3: does the equation hold?</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c950c911">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9467c5e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8728,7 +8726,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b56b0e76">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=362d2a9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8740,13 +8738,13 @@ a.anchor-link {
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">equal</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">**</span> <span class="n">n</span> <span class="o">+</span> <span class="n">b</span> <span class="o">**</span> <span class="n">n</span> <span class="o">==</span> <span class="n">c</span> <span class="o">**</span> <span class="n">n</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"equal 现在是 </span><span class="si">{</span><span class="n">equal</span><span class="si">}</span><span class="s2">，对不上——判断的是 a ** n + b ** n 是不是等于 c ** n"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ 自检通过：35 ≠ 64，费马大定理这次成立！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：35 ≠ 64，费马大定理这次成立！"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行练习 6 那一格，再回来运行自检。"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8759,24 +8757,24 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>✅ 自检通过：35 ≠ 64，费马大定理这次成立！
+<pre>✅ Passed — 自检通过：35 ≠ 64，费马大定理这次成立！
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=900e52e4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8034d43f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>练习 7（挑战）：倒计时发射。</strong> 用 while 把 10 到 1 一个个打印出来，最后打印「发射！」。照本讲前面 while 倒数的例子改。</p>
+<p><strong>Exercise 7 (challenge): countdown to launch.</strong> Use <code>while</code> to print 10 down to 1, one by one, and finally print 「发射！」. Adapt the while countdown example from earlier in this module.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d4fab517">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a68df9b9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8796,82 +8794,82 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73e83a9c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c88b25e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">常见报错<a class="anchor-link" href="#%E5%B8%B8%E8%A7%81%E6%8A%A5%E9%94%99">¶</a></h2><ul>
-<li><code>IndentationError</code>：缩进没对齐。同一层级左边必须对齐。</li>
-<li>条件后忘冒号：<code>if temp &lt; 0</code> 后面必须跟 <code>:</code>。</li>
-<li><code>=</code> 和 <code>==</code> 搞混：条件里永远用 <code>==</code>。</li>
+<h2 id="Common-errors">Common errors<a class="anchor-link" href="#Common-errors">¶</a></h2><ul>
+<li><code>IndentationError</code>: the indentation doesn't line up. Code at the same level must line up on the left.</li>
+<li>A missing colon after a condition: <code>if temp &lt; 0</code> must be followed by <code>:</code>.</li>
+<li>Mixing up <code>=</code> and <code>==</code>: inside a condition, always use <code>==</code>.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e307fcf6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d99824d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">自查清单<a class="anchor-link" href="#%E8%87%AA%E6%9F%A5%E6%B8%85%E5%8D%95">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会写 if / elif / else，知道冒号和缩进</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我分得清 <code>=</code> 和 <code>==</code></li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会 for + range 累加，会步长和 enumerate</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>我会 while，知道死循环怎么停</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>出错时我会调试三步</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>七个练习做完了</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>（选做）我跑了自检格</li>
+<h2 id="Checklist">Checklist<a class="anchor-link" href="#Checklist">¶</a></h2><ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can write if / elif / else, and I know about the colon and indentation</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can tell <code>=</code> and <code>==</code> apart</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can add up with for + range, and I can use a step and enumerate</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can use while, and I know how to stop an infinite loop</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>When something breaks, I use the three debugging steps</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished all seven exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cells</li>
 </ul>
-<p>下一讲：模块 3，列表与字典。</p>
+<p>Next module: Module 3, lists and dictionaries.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45e83181">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bbc7102">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">参考答案（先自己做，再看）<a class="anchor-link" href="#%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88%EF%BC%88%E5%85%88%E8%87%AA%E5%B7%B1%E5%81%9A%EF%BC%8C%E5%86%8D%E7%9C%8B%EF%BC%89">¶</a></h2><p>卡住 10 分钟再展开，看完合上，自己重写一遍。照抄等于没练。</p>
+<h2 id="Reference-answers-(try-it-yourself-first,-then-look)">Reference answers (try it yourself first, then look)<a class="anchor-link" href="#Reference-answers-(try-it-yourself-first,-then-look)">¶</a></h2><p>If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.</p>
 <details>
-<summary>点开看参考答案</summary>
-<p><strong>练习 1</strong>：</p>
+<summary>Click to see the reference answers</summary>
+<p><strong>Exercise 1</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">year</span> <span class="o">=</span> <span class="mi">2024</span>
 <span class="n">is_leap</span> <span class="o">=</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">400</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">year</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2"> 年是闰年吗？</span><span class="si">{</span><span class="n">is_leap</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<p>检验：2000 → True；1900 → False（能被 100 整除但不能被 400 整除）；2024 → True。</p>
-<p><strong>练习 2</strong>：</p>
+<p>Check: 2000 → True; 1900 → False (divisible by 100 but not by 400); 2024 → True.</p>
+<p><strong>Exercise 2</strong>:</p>
 <div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"⭐"</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
 </pre></div>
-<p><strong>练习 3</strong>：</p>
+<p><strong>Exercise 3</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">evens</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
         <span class="n">evens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 </pre></div>
-<p>也可以用前面学过的步长写法一行搞定：<code>range(2, 21, 2)</code>。</p>
-<p><strong>练习 4</strong>：</p>
+<p>You can also do it in one line with the step from earlier: <code>range(2, 21, 2)</code>.</p>
+<p><strong>Exercise 4</strong>:</p>
 <div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">):</span>   <span class="c1"># 从 20 开始，步长 -2，到 0 之前停（所以最后一个是 2）</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
 </pre></div>
-<p><strong>练习 5</strong>：</p>
+<p><strong>Exercise 5</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">b</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">c</span> <span class="o">&lt;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
 </pre></div>
-<p>三条检查缺一不可：只查最长边也行（最长边比另两条之和短，其余两条自动满足），但三条都写更稳。</p>
-<p><strong>练习 6</strong>：</p>
+<p>All three checks are needed. Checking only the longest side also works (if the longest is shorter than the sum of the other two, the rest follow automatically), but writing all three is steadier.</p>
+<p><strong>Exercise 6</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">equal</span> <span class="o">=</span> <span class="n">a</span> <span class="o">**</span> <span class="n">n</span> <span class="o">+</span> <span class="n">b</span> <span class="o">**</span> <span class="n">n</span> <span class="o">==</span> <span class="n">c</span> <span class="o">**</span> <span class="n">n</span>
 </pre></div>
-<p>2³ + 3³ = 35，4³ = 64，不相等。人类找了三百多年反例，一个都没找到，这个定理最后被证明是对的。</p>
-<p><strong>练习 7</strong>：</p>
+<p>2³ + 3³ = 35 and 4³ = 64 — not equal. People searched for a counterexample for over three hundred years and never found one; in the end the theorem was proved true.</p>
+<p><strong>Exercise 7</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
