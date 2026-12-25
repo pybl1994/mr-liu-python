@@ -2,7 +2,7 @@
 
 Hi, I'm Binghan. I wrote this course for complete beginners. It has 8 modules, one Jupyter Notebook each; open one in the browser and you can start — no software to install first. In each module you read a short explanation, run a few cells of code, then do a few exercises you write yourself.
 
-Downloads and questions live in the GitHub repository: [github.com/pybl1994/mr-liu-python](https://github.com/pybl1994/mr-liu-python). The course is also on my website: [Binghan & Friends](https://pybl1994.github.io/), under Learning Resources → Computing.
+Downloads and questions live in the GitHub repository: [github.com/pybl1994/mr-liu-python](https://github.com/pybl1994/mr-liu-python). The course is also on my website: [Binghan & Friends](https://binghanliu.com/), under Learning Resources → Computing.
 
 ## How to start
 
@@ -16,7 +16,7 @@ Three things to remember first. Study on a computer, in Chrome — a phone scree
 4. Once it's open, save your own copy first: menu "File → Save a copy in Drive". From then on you study in the copy, and your changes save automatically. No copy, and your changes are gone when the page closes. This is the step people miss most easily — don't miss it.
 5. Start at the very top cell and work down. Read the text cells; run code cells by clicking the ▶ on the left, or pressing `Shift + Enter`. Don't run cells out of order — later cells use results the earlier ones worked out, and skipping ahead gets you a "variable doesn't exist" error.
 6. When you reach a "Try it yourself" exercise, write it yourself first, then run it. Run the self-check cell right after it and you'll know whether it's right: ⏳ means not finished yet, ❌ means not quite — the message says what's missing — and ✅ means passed. Don't read the self-check cell's code first.
-7. If the video area at the start of a module still shows placeholder text like "[Video link to be replaced]", skip it and start from the explanations. No need to wait.
+7. If the video area at the start of a module still shows "No recording for this module yet", skip it and start from the explanations. No need to wait.
 8. It's fine to take a break. Note which cell you got to. Next time you open the copy, run again from the top down to that cell, then carry on. After the cloud computer restarts, results worked out earlier are cleared — that's normal, you didn't break anything.
 9. Every module ends with a checklist. You don't tick it off in the file; just go through it in your head and confirm "I can do this" for each line. Anything you can't do, write it down for your feedback.
 
