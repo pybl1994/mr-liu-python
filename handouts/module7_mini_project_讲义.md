@@ -4,7 +4,7 @@ No new syntax. Get data, tidy it, do statistics, plot it, write conclusions — 
 
 ## Lesson video
 
-> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
+> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
 
 ## Project background
 
@@ -141,7 +141,7 @@ The skeleton of a data scientist's daily work is these five steps: **question �
 
 Where to go next — talk it over with the teacher: practise on a real CSV; learn more chart types and data cleaning; or start the machine-learning introduction.
 
-And don't forget to send the teacher feedback, as the README asks: which module got you stuck, which sentence you couldn't follow. The more specific you are, the more precisely the next version gets fixed.
+And don't forget to send the teacher feedback, as the README asks: which module got you stuck, which sentence you couldn't follow. The more specific you are, the more precisely the teacher can point you to what needs fixing.
 
 ## One step further (optional)
 

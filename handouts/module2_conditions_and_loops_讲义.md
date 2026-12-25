@@ -4,7 +4,7 @@ Conditions （条件） let a program decide; loops （循环） let it repeat w
 
 ## Lesson video
 
-> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
+> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
 
 ## Warm-up: five quick questions from Lesson 1
 
@@ -261,7 +261,7 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完range 练习 1后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 range 练习 1 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert not (last is None or how_many is None), "last 或 how_many 还是 None——循环还没写完（None 表示还没做）"
@@ -269,7 +269,7 @@ try:
     assert how_many == 6, f"how_many 现在是 {how_many}，应是 6——range(6) 一共吐 6 个数（0 到 5）"
     print("✅ Passed — 自检通过：range(6) 的头、尾、个数都对了！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行range 练习 1那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 range 练习 1 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -290,14 +290,14 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完range 练习 2后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 range 练习 2 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert total is not None, "total 还是 None——先把它换成 0，再在循环里逐个加（None 表示还没做）"
     assert total == 56, f"total 现在是 {total}，应是 56——range(5, 12) 是 5 到 11（12 不包含在内），加起来是 56"
     print("✅ Passed — 自检通过：5 + 6 + … + 11 = 56，对了！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行range 练习 2那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 range 练习 2 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -325,7 +325,7 @@ print()
 ```
 
 ```python
-# 🧪 自检（选做）：做完range 练习 3后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 range 练习 3 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert not (first is None or last is None or how_many is None), "预测还没填完——三个都要写上你的猜测（None 表示还没做）"
@@ -334,7 +334,7 @@ try:
     assert how_many == 7, f"how_many 现在是 {how_many}，应是 7——3,4,5,6,7,8,9 一共 7 个"
     print("✅ Passed — 自检通过：预测全中！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行range 练习 3那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 range 练习 3 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -392,7 +392,7 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完range 练习 4后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 range 练习 4 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert not (last_up is None or last_down is None), "last_up 或 last_down 还是 None——两个循环还没写完（None 表示还没做）"
@@ -400,7 +400,7 @@ try:
     assert last_down == 2, f"last_down 现在是 {last_down}，应是 2——range(10, 0, -2) 是 10,8,6,4,2（到 0 之前停）"
     print("✅ Passed — 自检通过：正步长和负步长的落点都对了！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行range 练习 4那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 range 练习 4 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -433,14 +433,14 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完enumerate 练习后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 enumerate 练习 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert position is not None, "position 还是 None——循环还没写完（None 表示还没做）"
     assert position == 5, f"position 现在是 {position}，应是 5——木星是第 5 颗（从 1 数）；如果你得到 4，是忘了把从 0 开始的 i 加 1"
     print("✅ Passed — 自检通过：木星在第 5 个位置！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行enumerate 练习那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 enumerate 练习 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -523,14 +523,14 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完break 练习后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 break 练习 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert stopped_at is not None, "stopped_at 还是 None——循环还没写完（None 表示还没做）"
     assert stopped_at == 10 and total == 55, f"现在 stopped_at 是 {stopped_at}、total 是 {total}，应是 10 和 55——1 加到 9 是 45，再加 10 变 55，刚超过 50 就停"
     print("✅ Passed — 自检通过：加到 10 停下，total = 55，对了！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行break 练习那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 break 练习 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -552,14 +552,14 @@ pass
 ```
 
 ```python
-# 🧪 自检（选做）：做完continue 练习后运行这一格，它会帮你检查对不对
+# 🧪 自检（选做）：做完 continue 练习 后运行这一格，它会帮你检查对不对
 # 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过
 try:
     assert count is not None, "count 还是 None——先把它换成 0，再写循环（None 表示还没做）"
     assert count == 14, f"count 现在是 {count}，应是 14——1 到 20 里能被 3 整除的有 6 个（3,6,9,12,15,18），跳过它们，剩下 14 个"
     print("✅ Passed — 自检通过：跳过 6 个，数出 14 个，对了！")
 except NameError:
-    print("⏳ Not yet — 还没完成：先运行continue 练习那一格，再回来运行自检。")
+    print("⏳ Not yet — 还没完成：先运行 continue 练习 那一格，再回来运行自检。")
 except AssertionError as e:
     if "还没做" in str(e):
         print("⏳ Not yet — 还没完成：", e)
@@ -742,7 +742,7 @@ If you're stuck for 10 minutes, expand this. After reading, close it and rewrite
 ```python
 a = 7            # 我的幸运数字
 b = 3.5
-c = "Nico"
+c = "小宇"
 d = True
 print(type(a), type(b), type(c), type(d))
 ```
@@ -758,7 +758,7 @@ power = 2 ** 10                 # 1024
 **Warm-up 3**:
 
 ```python
-name = "Nico"
+name = "小宇"
 cheer = "加油" * 3
 line = f"我叫{name}，{cheer}！"
 ```

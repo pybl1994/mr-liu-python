@@ -4,7 +4,7 @@ Treat a string as a row of characters, then get clear on what a file is — the 
 
 ## Lesson video
 
-> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
+> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
 
 ## A string is a row of characters
 

@@ -2,7 +2,7 @@
 
 No software to install — run your first line of code right in the browser. Time needed: about 1 hour.
 
-> [Reserved: the teacher's welcome message, to be added]
+> A welcome note from the teacher will be added here.
 
 What to hand in after each module: see "学完一讲，交回什么" in the README. If you don't have the README, ask the teacher for it.
 

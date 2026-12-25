@@ -4,7 +4,7 @@ A list （列表） stores a row of data by position; a dictionary stores it by 
 
 ## Lesson video
 
-> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
+> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
 
 ## Lists: a row of numbered boxes
 

@@ -4,7 +4,7 @@ Package code you use again and again into a function （函数）, give it a nam
 
 ## Lesson video
 
-> [Video link to be replaced] `[Paste our meeting / recording link here]`. If it hasn't been sent yet, skip this cell and keep going.
+> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
 
 ## What a function is
 
