@@ -1,6 +1,7 @@
 # Module 3: Lists and Dictionaries
 
 A list （列表） stores a row of data by position; a dictionary stores it by label. Time needed: about 1.5–2 hours.
+How this module is laid out: every new tool gets a small **Example** right after it is introduced — do those as you go. At the end, **In-class practice （课堂练习）** is done in the lesson, and **Homework practice （课后作业）** is about 30 minutes after class.
 
 ## Lesson video
 
@@ -27,6 +28,42 @@ print(temps[:2])      # 从头取到编号 2 之前：[21, 23]
 print(temps[3:])      # 从编号 3 取到最后：[25, 22]
 ```
 
+### Example 1: indexing and slicing — predict first, then run
+
+**Problem:** `days = ["Mon", "Tue", "Wed", "Thu", "Fri"]`. Before you run anything, guess in a comment: what is `days[0]`, what is `days[-1]`, and what does `days[1:4]` give? Then fill in the scaffold and run it to check your guesses.
+
+```python
+# ✏️ Example 1：取元素和切片（先在注释里写下你的预测，再动手）
+# 我的预测：first_day 是 ___，last_day 是 ___，middle_three 是 ___
+# TODO 1：把 days 的第一个元素存进 first_day（提示：编号从 0 开始）
+# TODO 2：把最后一个元素存进 last_day（提示：-1 就是最后一个）
+# TODO 3：把中间三个存进 middle_three（提示：切片含头不含尾）
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+first_day = None      # ← 改这一行
+last_day = None       # ← 改这一行
+middle_three = None   # ← 改这一行
+print(first_day, last_day, middle_three)
+```
+
+```python
+# 🧪 自检：做完 Example 1 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if first_day is None or last_day is None or middle_three is None:
+        print("⏳ Not yet — 还没完成：三个变量里还有 None，先把 Example 1 的三个 TODO 补完。")
+    else:
+        assert first_day == "Mon", f"first_day 现在是 {first_day}，应是 'Mon'——编号从 0 开始，第一个是 days[0]"
+        assert last_day == "Fri", f"last_day 现在是 {last_day}，应是 'Fri'——最后一个用 days[-1]"
+        assert middle_three == ["Tue", "Wed", "Thu"], f"middle_three 现在是 {middle_three}，应是 ['Tue', 'Wed', 'Thu']——切片 [1:4] 含头不含尾，取编号 1、2、3"
+        print("✅ Passed — 自检通过：取元素和切片对了！")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 1 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 1 那一格能正常运行，再回来运行自检。")
+```
+
 Changing a list: replace what's in a box, `append` adds at the end, `in` asks whether something is in there:
 
 ```python
@@ -48,6 +85,42 @@ print(queue)                 # ['小明', '小华', '小刚']
 first = queue.pop(0)         # 取出编号 0 的元素并删除，返回值就是它
 print("先出来的是：", first) # 小明
 print(queue)                 # ['小华', '小刚']
+```
+
+### Example 2: changing a list — append, insert, remove, pop
+
+**Problem:** Start with `fruits = ["apple", "banana"]`. Do four moves in order: add `"orange"` at the end; put `"grape"` at position 1; delete `"banana"` by value; take out the first item with `pop` and store it in `taken`. Predict the final list before you run.
+
+```python
+# ✏️ Example 2：改列表四招
+# TODO 1：fruits.append(...) 在末尾加上 "orange"
+# TODO 2：fruits.insert(1, ...) 在编号 1 处插入 "grape"，后面的往后挪
+# TODO 3：fruits.remove(...) 按内容删掉 "banana"（remove 删的是值，不是编号）
+# TODO 4：taken = fruits.pop(0) 取出第一个并删掉，返回值存进 taken
+fruits = ["apple", "banana"]
+taken = None          # ← TODO 4 里改这一行
+# 在下面写 TODO 1–4 的四行代码：
+
+print("拿走的：", taken)
+print("剩下的：", fruits)
+```
+
+```python
+# 🧪 自检：做完 Example 2 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if taken is None:
+        print("⏳ Not yet — 还没完成：taken 还是 None，先把 Example 2 的四个 TODO 补完。")
+    else:
+        assert taken == "apple", f"taken 现在是 {taken}，应是 'apple'——四步做完后第一个是 apple，pop(0) 取出的就是它"
+        assert fruits == ["grape", "orange"], f"fruits 现在是 {fruits}，应是 ['grape', 'orange']——按 append → insert → remove → pop 的顺序一步步对"
+        print("✅ Passed — 自检通过：四招都对了！")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 2 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 2 那一格能正常运行，再回来运行自检。")
 ```
 
 ### sort and sorted
@@ -162,6 +235,38 @@ print(planet.get("发现年份", "未知"))    # 没有这个键，返回"未知
 # 对比：planet["发现年份"] 会直接报 KeyError
 ```
 
+### Example 3: nested lookup and `.get()`
+
+**Problem:** `student = {"名字": "小宇", "成绩": {"数学": 92, "英语": 85}}`. Get the maths score by walking in two layers. Then look up the science score with `.get(..., 0)` — science is not in there, so it should come back as 0 instead of raising an error.
+
+```python
+# ✏️ Example 3：嵌套取值和 .get()
+# TODO 1：math_score 取数学成绩（提示：一层是编号/键进 "成绩"，再一层取 "数学"）
+# TODO 2：science_score 用 .get("科学", 0) 取科学成绩（提示：对里层字典用 .get，键不在返回默认值）
+student = {"名字": "小宇", "成绩": {"数学": 92, "英语": 85}}
+math_score = None     # ← 改这一行
+science_score = None  # ← 改这一行
+print(math_score, science_score)
+```
+
+```python
+# 🧪 自检：做完 Example 3 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if math_score is None or science_score is None:
+        print("⏳ Not yet — 还没完成：两个变量里还有 None，先把 Example 3 的两个 TODO 补完。")
+    else:
+        assert math_score == 92, f"math_score 现在是 {math_score}，应是 92——两层走：student[\"成绩\"][\"数学\"]"
+        assert science_score == 0, f"science_score 现在是 {science_score}，应是 0——'科学'不在字典里，用 .get('科学', 0) 返回默认值 0，不会报错"
+        print("✅ Passed — 自检通过：嵌套取值和 .get() 都对了！")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 3 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 3 那一格能正常运行，再回来运行自检。")
+```
+
 ## List comprehensions (learn to read them first)
 
 Squeezing "build a list with a loop" into one line is called a list comprehension （列表推导式）. Other people's code is full of them, so first just learn to read one. The shape: `[expression for variable in sequence]`. Module 7 uses one to generate 14 days of dates.
@@ -206,7 +311,9 @@ print(len(unique))           # 3
 print("地球" in unique)      # True
 ```
 
-## Try it yourself
+## In-class practice （课堂练习）
+
+Do these in the lesson, with the teacher nearby (Exercises 1, 2 and 3, about 25 minutes in total).
 
 **Exercise 1:** Rainfall for 7 days (in millimetres). Work out the total rainfall, and find which day was the wettest. Hint: `rain.index(max(rain))` finds the position of the largest value; numbering starts at 0, so remember to add 1 when reporting it to a person.
 
@@ -267,6 +374,10 @@ observed = ["火星", "金星", "火星", "木星", "金星", "土星"]
 uniq = observed             # ← 改这一行
 print(uniq)
 ```
+
+## Homework practice （课后作业）
+
+After class, on your own — about 30 minutes in total (Exercises 4, 5 and 6). If one exercise keeps you stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.
 
 **Exercise 4: running totals.** Turn `[1, 2, 3, 4]` into "the total up to each number": `[1, 3, 6, 10]`. Keep a `total` starting at 0; each round, add one number and store the total into a new list (the same idea as the adding-up in Module 2, except this time you keep every step's result). On each of the two lines you fill in inside the loop, write a comment saying what it's doing.
 
@@ -362,7 +473,8 @@ except Exception:
 - [ ] I can build a dictionary, fetch by key, and add a new key
 - [ ] I've seen "dictionaries in a list", nested lookups, and `.get()`
 - [ ] I can read a comprehension; I know tuples can't change and sets remove duplicates
-- [ ] I finished all six exercises
+- [ ] I finished the in-class practice (Exercises 1–3)
+- [ ] I finished the homework practice (Exercises 4–6, about 30 minutes)
 - [ ] (Optional) I ran the self-check cells
 
 Next module: Module 4, functions.
@@ -432,5 +544,32 @@ print(counts)   # {'e': 2, 'x': 1, 'o': 1, 'p': 1, 'l': 1, 'a': 1, 'n': 1, 't': 
 ```
 
 A dictionary of "thing → count" like this has a name: a histogram （直方图）. Module 5 uses exactly this to count word frequencies.
+
+**Example 1**:
+
+```python
+days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+first_day = days[0]          # "Mon"
+last_day = days[-1]          # "Fri"
+middle_three = days[1:4]     # ["Tue", "Wed", "Thu"]，含头不含尾
+```
+
+**Example 2**:
+
+```python
+fruits = ["apple", "banana"]
+fruits.append("orange")      # ["apple", "banana", "orange"]
+fruits.insert(1, "grape")    # ["apple", "grape", "banana", "orange"]
+fruits.remove("banana")      # ["apple", "grape", "orange"]
+taken = fruits.pop(0)        # taken = "apple"，fruits 剩 ["grape", "orange"]
+```
+
+**Example 3**:
+
+```python
+student = {"名字": "小宇", "成绩": {"数学": 92, "英语": 85}}
+math_score = student["成绩"]["数学"]        # 92，一层一层往里走
+science_score = student["成绩"].get("科学", 0)   # 0，键不在也不报错
+```
 
 </details>
