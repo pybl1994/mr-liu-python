@@ -2,6 +2,8 @@
 
 NumPy handles calculations on batches of numbers; Pandas handles tables with labels. In this module you'll use them to analyse a small set of exoplanet data. Time needed: about 1.5–2 hours. Both are already installed in Colab.
 
+How this module is laid out: the main examples are **Examples** (try first, then compare); `groupby` is recognition only, with one predict-first Example. At the end, **In-class practice （课堂练习）** is done in the lesson, and **Homework practice （课后作业）** is about 15 minutes after class, plus two optional challenges.
+
 ## Lesson video
 
 > 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
@@ -101,6 +103,34 @@ print(grouped)
 ```
 
 Just remember the sentence shape: `groupby("group by which column")["do statistics on which column"].statistic()`.
+
+### Example: read a `groupby` line — predict first （认脸练习）
+
+This one is recognition only — no new code to write. The `groupby` cell above grouped the planets by `是近邻` and averaged `距离_光年`. The near group is by definition all within 50 light-years; the far group is all beyond 50. **Problem:** before you scroll up to look — which group's average distance must be bigger? Store your answer in `bigger_group`: `True` for the near group, `False` for the far group. Then run the self-check.
+
+```python
+# ✏️ Example：读懂一行 groupby（先预测，再运行自检对答案）
+# 预测：平均距离更大的，是近邻组（True）还是远处组（False）？
+bigger_group = None   # ← 把 None 改成 True 或 False
+print(bigger_group)
+```
+
+```python
+# 🧪 自检：做完 Example 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if bigger_group is None:
+        print("⏳ Not yet — 还没完成：bigger_group 还是 None，先写下你的预测（True 或 False）。")
+    else:
+        assert bigger_group == False, "再想想：近邻组的行星按定义都在 50 光年以内，它们的平均距离不可能比远处组更大"
+        print("✅ Passed — 自检通过：读对了——groupby 先按标签分组，再对每组算统计；远处组的平均距离更大。")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 那一格能正常运行，再回来运行自检。")
+```
 
 ## Plotting: turn data into pictures
 
@@ -209,7 +239,9 @@ plt.show()
 print("图里的数字是：", digits.target[0])
 ```
 
-## Try it yourself
+## In-class practice （课堂练习）
+
+Do these in the lesson, with the teacher nearby (Exercises 1, 2 and 3, about 25 minutes in total).
 
 **Exercise 1:** From `planets`, filter out the planets with an orbital period under 100 days, and work out their average radius.
 
@@ -290,6 +322,10 @@ except AssertionError as e:
 except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
+
+## Homework practice （课后作业）
+
+After class, on your own: Exercises 4 and 6 are the must-do ones (about 15 minutes in total); Exercises 5 and 7 are optional challenges （选做）. If one exercise keeps you stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.
 
 **Exercise 4: add a column 「周期_年」.** Orbital periods are in days right now. Add a column: the period divided by 365, turned into years; then print just the name and 周期_年 columns.
 
@@ -421,9 +457,10 @@ except Exception:
 - [ ] I can calculate on a whole array at once, and use mean / max / min
 - [ ] I can build a DataFrame from a dictionary and look at it
 - [ ] I can filter rows, sort, and add a new column
-- [ ] I've seen the groupby sentence shape
+- [ ] I've seen the groupby sentence shape, and I can read a groupby line and predict what it works out (the Example)
 - [ ] I can draw a line chart, a bar chart and a scatter plot, and show an image with imshow
-- [ ] I finished all seven exercises
+- [ ] I finished the in-class practice (Exercises 1–3)
+- [ ] I finished the homework practice (Exercises 4 and 6; Exercises 5 and 7 optional)
 - [ ] (Optional) I ran the self-check cells
 
 The last module of the basics: Module 7, a mini project.
@@ -433,6 +470,14 @@ The last module of the basics: Module 7, a mini project.
 If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
 <summary>Click to see the reference answers</summary>
+
+**Example (groupby)**:
+
+```python
+bigger_group = False
+```
+
+The near group is by definition all within 50 light-years, so its average distance must be smaller than the far group's.
 
 **Exercise 1**:
 

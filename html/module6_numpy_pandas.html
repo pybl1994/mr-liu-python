@@ -3,7 +3,8 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>module6_numpy_pandas</title><style type="text/css">
+<title>Notebook</title>
+<style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,6 +7292,7 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
+
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7801,6 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Module-6:-First-Steps-with-NumPy-and-Pandas">Module 6: First Steps with NumPy and Pandas<a class="anchor-link" href="#Module-6:-First-Steps-with-NumPy-and-Pandas">¶</a></h1><p>NumPy handles calculations on batches of numbers; Pandas handles tables with labels. In this module you'll use them to analyse a small set of exoplanet data. Time needed: about 1.5–2 hours. Both are already installed in Colab.</p>
+<p>How this module is laid out: the main examples are <strong>Examples</strong> (try first, then compare); <code>groupby</code> is recognition only, with one predict-first Example. At the end, <strong>In-class practice （课堂练习）</strong> is done in the lesson, and <strong>Homework practice （课后作业）</strong> is about 15 minutes after class, plus two optional challenges.</p>
 </div>
 </div>
 </div>
@@ -7842,7 +7845,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：让一整排数字一起算</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：让一整排数字一起算</span>
 <span class="c1"># 提示 1：先 import numpy as np，再用 np.array([...]) 建数组</span>
 <span class="c1"># 提示 2：换算直接对整个数组写算式：数组 * 9 / 5 + 32</span>
 <span class="c1"># 提示 3：超过 22 度的天数：先得到 (数组 &gt; 22) 这一串 True/False，再 .sum() 数 True</span>
@@ -7871,7 +7874,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>            <span class="c1"># 约定俗成的简写：把 numpy 请进来，起名 np</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>            <span class="c1"># 约定俗成的简写：把 numpy 请进来，起名 np</span>
 
 <span class="n">temps_c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">21</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">22</span><span class="p">])</span>   <span class="c1"># 一周最高温（摄氏）</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">temps_c</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">)</span>   <span class="c1"># 整个数组一起换算成华氏，一行搞定</span>
@@ -7929,7 +7932,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">planets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"名字"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"比邻星 b"</span><span class="p">,</span> <span class="s2">"TRAPPIST-1e"</span><span class="p">,</span> <span class="s2">"开普勒-186f"</span><span class="p">,</span> <span class="s2">"开普勒-452b"</span><span class="p">,</span> <span class="s2">"HD 40307 g"</span><span class="p">,</span> <span class="s2">"LHS 1140 b"</span><span class="p">],</span>
@@ -8043,7 +8046,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>                 <span class="c1"># 看前 3 行</span>
+<div class="highlight hl-python"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>                 <span class="c1"># 看前 3 行</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>              <span class="c1"># 一键统计：每列的平均、最大、最小……</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"距离_光年"</span><span class="p">))</span>  <span class="c1"># 按距离从近到远排序</span>
 </pre></div>
@@ -8103,7 +8106,7 @@ max    1400.000000  385.000000  1.700000
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：筛行星，再加一列</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：筛行星，再加一列</span>
 <span class="c1"># 提示 1：筛选句式：planets[planets["列名"] &lt; 值]</span>
 <span class="c1"># 提示 2：某一列的平均用 .mean()，先取出那一列再算</span>
 <span class="c1"># 提示 3：加列就是给新列名赋值：planets["是近邻"] = planets["距离_光年"] &lt; 50</span>
@@ -8132,7 +8135,7 @@ max    1400.000000  385.000000  1.700000
 <div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">small</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.5</span><span class="p">]</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">small</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.5</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">small</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"候选者平均距离："</span><span class="p">,</span> <span class="n">small</span><span class="p">[</span><span class="s2">"距离_光年"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"光年"</span><span class="p">)</span>
 
@@ -8273,7 +8276,7 @@ max    1400.000000  385.000000  1.700000
 <div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># planets["是近邻"] 是上一节刚加的列（距离 &lt; 50 光年为 True）</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># planets["是近邻"] 是上一节刚加的列（距离 &lt; 50 光年为 True）</span>
 <span class="n">grouped</span> <span class="o">=</span> <span class="n">planets</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"是近邻"</span><span class="p">)[</span><span class="s2">"距离_光年"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">grouped</span><span class="p">)</span>
 <span class="c1"># 读法：False 组（远处行星）的平均距离、True 组（近邻）的平均距离，一次算清</span>
@@ -8310,6 +8313,87 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7bb7f61b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Example:-read-a-groupby-line-%E2%80%94-predict-first-%EF%BC%88%E8%AE%A4%E8%84%B8%E7%BB%83%E4%B9%A0%EF%BC%89">Example: read a <code>groupby</code> line — predict first （认脸练习）<a class="anchor-link" href="#Example:-read-a-groupby-line-%E2%80%94-predict-first-%EF%BC%88%E8%AE%A4%E8%84%B8%E7%BB%83%E4%B9%A0%EF%BC%89">¶</a></h3><p>This one is recognition only — no new code to write. The <code>groupby</code> cell above grouped the planets by <code>是近邻</code> and averaged <code>距离_光年</code>. The near group is by definition all within 50 light-years; the far group is all beyond 50. <strong>Problem:</strong> before you scroll up to look — which group's average distance must be bigger? Store your answer in <code>bigger_group</code>: <code>True</code> for the near group, <code>False</code> for the far group. Then run the self-check.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cae9c3d5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ Example：读懂一行 groupby（先预测，再运行自检对答案）</span>
+<span class="c1"># 预测：平均距离更大的，是近邻组（True）还是远处组（False）？</span>
+<span class="n">bigger_group</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># ← 把 None 改成 True 或 False</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bigger_group</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>None
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=315810dd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检：做完 Example 后运行这一格</span>
+<span class="c1"># ⏳=还没做完，❌=还差一点，✅=通过</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">bigger_group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：bigger_group 还是 None，先写下你的预测（True 或 False）。"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">bigger_group</span> <span class="o">==</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"再想想：近邻组的行星按定义都在 50 光年以内，它们的平均距离不可能比远处组更大"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✅ Passed — 自检通过：读对了——groupby 先按标签分组，再对每组算统计；远处组的平均距离更大。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 还没完成：先运行 Example 那一格，再回来运行自检。"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"❌ Not quite — 还差一点："</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"⏳ Not yet — 自检时遇到问题：先确认 Example 那一格能正常运行，再回来运行自检。"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>⏳ Not yet — 还没完成：bigger_group 还是 None，先写下你的预测（True 或 False）。
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4508aaef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8337,10 +8421,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把气温连成折线</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：把气温连成折线</span>
 <span class="c1"># 提示 1：先 import matplotlib.pyplot as plt，再写两个列表：days 是周一到周五，temps 是 [21, 23, 19, 25, 22]</span>
 <span class="c1"># 提示 2：连线是 plt.plot(days, temps, marker="o")，marker="o" 是在每个点上标个圈</span>
 <span class="c1"># 提示 3：标题 plt.title("一周最高温")，纵轴名 plt.ylabel("温度 (°C)")，最后 plt.show()</span>
@@ -8366,10 +8450,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="c1"># 让图里的中文正常显示（Colab 自带 Noto Sans CJK 字体）</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"font.sans-serif"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Noto Sans CJK SC"</span><span class="p">,</span> <span class="s2">"WenQuanYi Zen Hei"</span><span class="p">,</span> <span class="s2">"DejaVu Sans"</span><span class="p">]</span>
@@ -8415,10 +8499,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把行星半径画成柱子</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：把行星半径画成柱子</span>
 <span class="c1"># 提示 1：柱子是 plt.bar(横轴, 高度)，横轴给 planets["名字"]，高度给 planets["半径_地球倍"]</span>
 <span class="c1"># 提示 2：名字挤在一起就加一行 plt.xticks(rotation=30)，把名字斜过来</span>
 <span class="c1"># 提示 3：标题和纵轴名各一行，最后 plt.show()</span>
@@ -8444,10 +8528,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">planets</span><span class="p">[</span><span class="s2">"名字"</span><span class="p">],</span> <span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">])</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">planets</span><span class="p">[</span><span class="s2">"名字"</span><span class="p">],</span> <span class="n">planets</span><span class="p">[</span><span class="s2">"半径_地球倍"</span><span class="p">])</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"行星半径对比"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"半径（地球倍）"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
@@ -8486,10 +8570,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：画散点看关系</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：画散点看关系</span>
 <span class="c1"># 数据已备好：一周 7 天的最高温和最低温（模块 7 的项目里还会再见到这组天气）</span>
 <span class="n">highs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">]</span>
 <span class="n">lows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
@@ -8517,10 +8601,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">highs</span><span class="p">,</span> <span class="n">lows</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">highs</span><span class="p">,</span> <span class="n">lows</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"最高温和最低温"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"最高温 (°C)"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"最低温 (°C)"</span><span class="p">)</span>
@@ -8571,10 +8655,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 先自己试：把数字方阵显示成图</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 先自己试：把数字方阵显示成图</span>
 <span class="c1"># 数据已备好：img 是 8×8 的数字方阵（load_digits 是把现成数据读进来的工具，模块 9 还会再见到）</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
 <span class="n">digits</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">()</span>
@@ -8603,10 +8687,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<div class="highlight hl-python"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"图里的数字是："</span><span class="p">,</span> <span class="n">digits</span><span class="o">.</span><span class="n">target</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -8641,7 +8725,18 @@ Name: 距离_光年, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> From <code>planets</code>, filter out the planets with an orbital period under 100 days, and work out their average radius.</p>
+<h2 id="In-class-practice-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89">In-class practice （课堂练习）<a class="anchor-link" href="#In-class-practice-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89">¶</a></h2><p>Do these in the lesson, with the teacher nearby (Exercises 1, 2 and 3, about 25 minutes in total).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71a1f049">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Exercise 1:</strong> From <code>planets</code>, filter out the planets with an orbital period under 100 days, and work out their average radius.</p>
 </div>
 </div>
 </div>
@@ -8650,10 +8745,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 1：筛选 + 平均</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 1：筛选 + 平均</span>
 <span class="c1"># TODO 1：把 fast = planets 换成筛选结果：只留「公转周期_天」小于 100 的行</span>
 <span class="c1">#         （筛选句式照本讲前面 small 那一格的样子写）</span>
 <span class="c1"># TODO 2：打印 fast，并打印它的平均半径（半径那一列的 .mean()）</span>
@@ -8688,10 +8783,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 1 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">fast</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">planets</span><span class="p">),</span> <span class="s2">"fast 还是整张表——筛选条件还没加上，看看 TODO 1"</span>
@@ -8738,10 +8833,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 2：NumPy 数组统计</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 2：NumPy 数组统计</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">lows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">])</span>
 <span class="n">avg_low</span> <span class="o">=</span> <span class="mi">0</span>        <span class="c1"># ← 改成 lows 的平均值（数组的 .mean() 本讲用过）</span>
@@ -8772,10 +8867,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 2 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 2 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_low</span> <span class="o">-</span> <span class="mf">14.5714</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_low 现在是 </span><span class="si">{</span><span class="n">avg_low</span><span class="si">}</span><span class="s2">，应约为 14.57——检查是不是对 lows 求了平均"</span>
@@ -8821,10 +8916,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 3：近邻行星</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 3：近邻行星</span>
 <span class="c1"># TODO 1：把 near = planets 换成筛选结果：只留「距离_光年」小于 50 的行</span>
 <span class="c1"># TODO 2：打印近邻有几颗（len），并打印它们的平均公转周期</span>
 <span class="n">near</span> <span class="o">=</span> <span class="n">planets</span>                <span class="c1"># ← 改这一行</span>
@@ -8859,10 +8954,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 3 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"near 现在有 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span><span class="si">}</span><span class="s2"> 行，应是 4 行——检查筛选条件是不是 距离_光年 &lt; 50"</span>
@@ -8893,6 +8988,17 @@ Name: 距离_光年, dtype: float64
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c19afca">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Homework-practice-%EF%BC%88%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%EF%BC%89">Homework practice （课后作业）<a class="anchor-link" href="#Homework-practice-%EF%BC%88%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%EF%BC%89">¶</a></h2><p>After class, on your own: Exercises 4 and 6 are the must-do ones (about 15 minutes in total); Exercises 5 and 7 are optional challenges （选做）. If one exercise keeps you stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9b673a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8908,10 +9014,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 4：加一列周期_年</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 4：加一列周期_年</span>
 <span class="c1"># TODO 1：给 planets 加一列「周期_年」= 公转周期_天 / 365（加列的句式照本讲前面「是近邻」那一格）</span>
 <span class="c1"># TODO 2：打印 planets 的「名字」和「周期_年」两列（打印多列的样子：planets[["名字", "周期_年"]]）</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">planets</span><span class="p">)</span>
@@ -8945,10 +9051,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 4 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="s1">'周期_年'</span> <span class="ow">in</span> <span class="n">planets</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"还没有「周期_年」这一列——先完成 TODO 1"</span>
@@ -8994,10 +9100,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 5：气温换华氏</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 5：气温换华氏</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">highs_c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">])</span>
 <span class="n">highs_f</span> <span class="o">=</span> <span class="n">highs_c</span>             <span class="c1"># ← 改成整排换算的算式</span>
@@ -9029,10 +9135,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 5 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">avg_f</span> <span class="o">-</span> <span class="mf">52.83</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"avg_f 现在是 </span><span class="si">{</span><span class="n">avg_f</span><span class="si">}</span><span class="s2">，应约为 52.83——换算公式 × 9 / 5 + 32 要对整排数组做，再求平均"</span>
@@ -9077,10 +9183,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 6：画一周最低温的折线图</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 6：画一周最低温的折线图</span>
 <span class="c1"># TODO 1：把 lows 画成折线图：横轴是 1 到 7（第几天），纵轴是 lows，点上标 marker="o"</span>
 <span class="c1">#         标题写「一周最低温」，最后 plt.show()</span>
 <span class="c1"># TODO 2：算平均最低温，存进 avg_low 并打印（检验：约 14.57）</span>
@@ -9096,10 +9202,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 6 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="c1"># （图画没画对，自检看不出来——画完对照参考答案检查）</span>
 <span class="k">try</span><span class="p">:</span>
@@ -9146,10 +9252,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ✏️ 练习 7：把 mystery 显示出来，认它像哪个数字</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># ✏️ 练习 7：把 mystery 显示出来，认它像哪个数字</span>
 <span class="c1"># 数据已备好：mystery 是 8×8 的数字方阵，数越大越白</span>
 <span class="n">mystery</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
     <span class="p">[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>  <span class="mi">0</span><span class="p">],</span>
@@ -9174,10 +9280,10 @@ Name: 距离_光年, dtype: float64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 7 后运行这一格，它会帮你检查对不对</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># 🧪 自检（选做）：做完练习 7 后运行这一格，它会帮你检查对不对</span>
 <span class="c1"># 先别读这一格的代码，运行看结果就行：⏳=还没做完，❌=还差一点，✅=通过</span>
 <span class="c1"># （图画没画出来，自检看不出来——没看到图就先检查 TODO 1）</span>
 <span class="k">try</span><span class="p">:</span>
@@ -9238,9 +9344,10 @@ Name: 距离_光年, dtype: float64
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can calculate on a whole array at once, and use mean / max / min</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can build a DataFrame from a dictionary and look at it</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can filter rows, sort, and add a new column</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I've seen the groupby sentence shape</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I've seen the groupby sentence shape, and I can read a groupby line and predict what it works out (the Example)</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I can draw a line chart, a bar chart and a scatter plot, and show an image with imshow</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished all seven exercises</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished the in-class practice (Exercises 1–3)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>I finished the homework practice (Exercises 4 and 6; Exercises 5 and 7 optional)</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional) I ran the self-check cells</li>
 </ul>
 <p>The last module of the basics: Module 7, a mini project.</p>
@@ -9257,6 +9364,10 @@ Name: 距离_光年, dtype: float64
 <h2 id="Reference-answers-(try-it-yourself-first,-then-look)">Reference answers (try it yourself first, then look)<a class="anchor-link" href="#Reference-answers-(try-it-yourself-first,-then-look)">¶</a></h2><p>If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.</p>
 <details>
 <summary>Click to see the reference answers</summary>
+<p><strong>Example (groupby)</strong>:</p>
+<div class="highlight"><pre><span></span><span class="n">bigger_group</span> <span class="o">=</span> <span class="kc">False</span>
+</pre></div>
+<p>The near group is by definition all within 50 light-years, so its average distance must be smaller than the far group's.</p>
 <p><strong>Exercise 1</strong>:</p>
 <div class="highlight"><pre><span></span><span class="n">fast</span> <span class="o">=</span> <span class="n">planets</span><span class="p">[</span><span class="n">planets</span><span class="p">[</span><span class="s2">"公转周期_天"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">fast</span><span class="p">)</span>
