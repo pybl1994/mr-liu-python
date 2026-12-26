@@ -146,18 +146,20 @@ except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
-**Warm-up 5: read the error, fix the error.** The cell below has one mistake on purpose: a name is spelled wrong. Run it, read the last line of the error — the error type is right there — then fill in the type's name and rebuild the sentence with the name spelled right.
+**Warm-up 5: read the error, fix the error.** The next cell has one mistake on purpose: a name is spelled wrong. Run it — it stops with a real error （报错）, shown in red; that is meant to happen. Read the last line of the error: the error type is right there. Then, in the cell after it, fill in the type's name and rebuild the sentence with the name spelled right.
 
 ```python
-# ✏️ Warm-up 5：读报错，修报错
-# 下面先故意把 score 拼成 scroe。运行这一格，看报错最后一行写的是什么类型；
-# 然后：1) error_type 的 None 换成那个类型的名字（字符串，带引号）
-#       2) message 的 None 换成用 f-string 拼对的那句话
+# ✏️ Warm-up 5（第一格）：读报错
+# 下面先故意把 score 拼成 scroe。运行这一格——它会真的报错、停下来（红字），这是故意的，不用修这一格。
+# 看报错的最后一行：错误类型就写在那一行里，记下来，填到下一格。
 score = 88
-try:
-    print(f"我的分数是 {scroe}")        # ← 名字拼错了，故意的
-except NameError:
-    print("（上面那行报错了——报错最后一行写的类型，就是你要填的）")
+print(f"我的分数是 {scroe}")        # ← 名字拼错了，故意的
+```
+
+```python
+# ✏️ Warm-up 5（第二格）：修报错
+# 1) error_type 的 None 换成你刚在报错最后一行读到的类型名（字符串，带引号）
+# 2) message 的 None 换成用 f-string 拼对的那句话（名字拼对，用 score）
 error_type = None     # ← 改这一行
 message = None        # ← 改这一行：用 score 拼出 "我的分数是 88"
 print(error_type, message)
