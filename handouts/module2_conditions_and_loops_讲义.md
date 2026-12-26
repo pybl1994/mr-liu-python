@@ -4,7 +4,9 @@ Conditions （条件） let a program decide; loops （循环） let it repeat w
 
 ## Lesson video
 
-> 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
+> 🎬 Lesson 2 recording (Module 2): https://meeting.tencent.com/crm/lJePzYWP3b
+> Password （密码）: 2AQK
+> The link stays valid until the date shown on the Tencent Meeting page （链接有效期以腾讯会议页面为准）. After it expires, ask the teacher for a new link （过期后找老师要新链接）.
 
 ## Warm-up: five quick questions from Lesson 1
 
