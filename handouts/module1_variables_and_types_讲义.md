@@ -2,6 +2,8 @@
 
 A variable （变量） stores data; the type decides what the data can do. Time needed: about 1–1.5 hours.
 
+How this module is laid out: the main examples are **Examples** (try first, then compare). At the end, **In-class practice （课堂练习）** is done in the lesson, and **Homework practice （课后作业）** is Lesson 1's homework — one challenge exercise, about 15–20 minutes.
+
 ## Lesson video
 
 > 🎬 Lesson 1 recording (Modules 0 and 1 taught together): https://meeting.tencent.com/crm/NXpxgp1w0d
@@ -130,7 +132,9 @@ except EOFError:
 print(f"你好，{my_name}！")
 ```
 
-## Try it yourself
+## In-class practice （课堂练习）
+
+Do these in the lesson, with the teacher nearby (Exercises 1 to 5, about 35 minutes in total).
 
 **Exercise 1: temperature conversion.** `F = C × 9 / 5 + 32`. Complete the code and work out what 37°C is in Fahrenheit.
 
@@ -253,6 +257,10 @@ except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
+## Homework practice （课后作业）
+
+After class, on your own. This is Lesson 1's homework: just this one challenge exercise (about 15–20 minutes; Module 0 has no separate homework, so the two modules together stay within about 30 minutes). If you are stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.
+
 **Exercise 6 (challenge): a bookshop order.** A book's list price is 45 yuan; the bookshop buys at 40% off. Delivery: 8 yuan for the first book, then 3 yuan for each extra book. For an order of 50 books, what's the total?
 
 ```python
@@ -294,7 +302,8 @@ except Exception:
 - [ ] I can use `//`, `%`, `**`
 - [ ] I can use f-strings and `:.1f`
 - [ ] I know `input` gives back a string
-- [ ] I finished all six exercises
+- [ ] I finished the in-class practice (Exercises 1–5)
+- [ ] I finished the homework practice (Exercise 6, about 15–20 minutes)
 - [ ] (Optional) I ran the self-check cells
 
 Next module: Module 2, conditions and loops.
