@@ -2,6 +2,8 @@
 
 Conditions （条件） let a program decide; loops （循环） let it repeat work. Time needed: about 1.5–2 hours.
 
+How this module is laid out: the warm-ups and the small practice right after each new idea (**Examples**) were done in class in Lesson 2. At the end, **In-class practice （课堂练习）** (Exercise 1) was also finished in class; **Homework practice （课后作业）** is tonight's work — about 30 minutes of must-do exercises, the rest are optional （选做）.
+
 ## Lesson video
 
 > 🎬 Lesson 2 recording (Module 2): https://meeting.tencent.com/crm/lJePzYWP3b
@@ -9,6 +11,8 @@ Conditions （条件） let a program decide; loops （循环） let it repeat w
 > The link stays valid until the date shown on the Tencent Meeting page （链接有效期以腾讯会议页面为准）. After it expires, ask the teacher for a new link （过期后找老师要新链接）.
 
 ## Warm-up: five quick questions from Lesson 1
+
+All five warm-ups were done in class in Lesson 2 （已在课堂完成） — if you did them in class, you do not need to redo them tonight.
 
 Before the new material, five short questions on Lesson 1: variable（变量）, the four types, arithmetic, f-strings, `input()` and reading an error（报错）. About ten minutes. Where your answer goes, the scaffold holds `None` — `None` means "not done yet", and the self-checks read it that way.
 
@@ -573,6 +577,10 @@ except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
+## In-class practice （课堂练习）— done in Lesson 2 （已在课堂完成）
+
+Exercise 1 (leap year) was finished in class, together with the warm-ups and the concept practices above (range 1–2, enumerate, break, continue, the while countdown). If you finished it in class, skip it — tonight's work is the Homework practice section below.
+
 ```python
 # ✏️ 练习 1：判断闰年，把 year 换几个年份试试（2000 是闰年，1900 不是，2024 是）
 # TODO：把 is_leap = False 里的 False 换成闰年判断表达式。规则：
@@ -597,6 +605,10 @@ except AssertionError as e:
 except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
+
+## Homework practice （课后作业）— tonight （今晚）
+
+Do these in this order. **Must do （必做）, about 30 minutes in total:** first scroll back and finish **Range practice 3 and 4** (they sit right after the range sections above), then **Exercises 5 and 6** below (triangle, Fermat). **Optional （选做）:** Exercises 2, 3, 4 and 7 — the same skills once more; try them only if you still have energy after the must-do ones. If a must-do exercise keeps you stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.
 
 **Exercise 2: a triangle of stars.** Hint: `"⭐" * i` repeats the star i times. Complete the loop so it prints 5 lines, each with one more star than the line above.
 
@@ -642,6 +654,10 @@ for n in range(0, 0, 1):      # ← 改这一行
     print(n, end=" ")
 print()
 ```
+
+### Must do （必做）
+
+Exercises 5 and 6 are tonight's required homework (together with Range practices 3 and 4 above).
 
 **Exercise 5: can three sides make a triangle?** The rule: every side must be shorter than the sum of the other two; if even one side fails, there's no triangle. Run it first with the given 3, 4, 9, then change c to 5 and run again.
 
@@ -706,6 +722,10 @@ except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认对应练习那一格能正常运行，再回来运行自检。")
 ```
 
+### Optional （选做）
+
+Exercise 7 is optional — it is the same while countdown you already did in class, one size bigger.
+
 **Exercise 7 (challenge): countdown to launch.** Use `while` to print 10 down to 1, one by one, and finally print 「发射！」. Adapt the while countdown example from earlier in this module.
 
 ```python
@@ -730,7 +750,9 @@ while n >= 1:
 - [ ] I can add up with for + range, and I can use a step and enumerate
 - [ ] I can use while, and I know how to stop an infinite loop
 - [ ] When something breaks, I use the three debugging steps
-- [ ] I finished all seven exercises
+- [ ] I finished the in-class work in Lesson 2 (warm-ups, concept practices, Exercise 1)
+- [ ] I finished tonight's homework: Range practices 3–4 and Exercises 5–6 (about 30 minutes)
+- [ ] (Optional) I tried the optional exercises (2, 3, 4 and 7)
 - [ ] (Optional) I ran the self-check cells
 
 Next module: Module 3, lists and dictionaries.
