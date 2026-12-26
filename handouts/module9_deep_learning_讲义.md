@@ -4,6 +4,8 @@ The teacher leads this module. Deep learning （深度学习） is one kind of m
 
 Yesterday's method needed a person to decide in advance which numbers to measure. Today's is different: hand it the whole picture, and it learns how to look by itself.
 
+How this module is laid out: a demonstration lesson like Module 8 — all four exercises are **In-class practice （课堂练习）**, done in the lesson (Exercises 3 and 4 come after the rules sections below). There is no required homework; one optional item sits before the checklist.
+
 ## Look at the data first
 
 We'll use a ready-made dataset of handwritten digits: 1797 small pictures, each 8×8 pixels, of the digits 0 to 9 written by a person.
@@ -87,7 +89,7 @@ plt.show()
 
 The pictures it got wrong are mostly untidily written, or shaped like another digit — the kind a person would hesitate over too.
 
-## Try it yourself
+## In-class practice （课堂练习）— follow along in the lesson （课上跟着做）
 
 **Exercise 1:** Change the number of neurons （神经元） in the middle layer and watch how the accuracy changes.
 
@@ -280,6 +282,10 @@ except NameError:
     print("⏳ Not yet — 还没完成：先运行练习 4 那一格，再回来运行自检。")
 ```
 
+## Homework practice （课后作业）
+
+No required homework for this module. Optional （选做， about 10 minutes): run Exercise 4 once more with `copies = 6` and see whether the gap between the two ways of testing lands between the copies = 10 and copies = 4 results.
+
 ## Checklist
 
 - [ ] I ran every cell, and I know which cells are toolbox code
@@ -288,6 +294,7 @@ except NameError:
 - [ ] In Exercise 2 I picked a picture and checked the answer with my own eyes
 - [ ] In Exercise 3 I tried a two-layer network and saw a new accuracy
 - [ ] In Exercise 4 I changed the number of copies and saw the gap between the two ways of testing get smaller
+- [ ] (Optional) I reran Exercise 4 with copies = 6 and compared the gap
 
 That is the five days' content. First, making the computer calculate, judge and repeat; then handing data to a model and letting it find the pattern itself. Don't get the order backwards: the first days' basics are exactly what lets you understand what the model is doing today.
 
