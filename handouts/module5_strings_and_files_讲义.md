@@ -2,6 +2,8 @@
 
 Treat a string as a row of characters, then get clear on what a file is — the next module handles real tables, and both of these are the groundwork. Time needed: about 1–1.5 hours.
 
+How this module is laid out: every new tool gets a small **Example** right after it is introduced — do those as you go. At the end, **In-class practice （课堂练习）** is done in the lesson, and **Homework practice （课后作业）** is about 15 minutes after class, plus one optional challenge.
+
 ## Lesson video
 
 > 🎬 No recording for this module yet — the link will be added here after it is taught. If there is no link, skip this cell and start from the explanations below.
@@ -16,6 +18,42 @@ print(word[0])      # P
 print(word[-1])     # n
 print(word[0:3])    # Pyt（包含开头，不包含结尾）
 print(len(word))    # 6
+```
+
+### Example 1: indexing and slicing — predict first, then run
+
+**Problem:** `name = "Jupiter"`. Before you run anything, guess in a comment: what is `name[0]`, what is `name[-1]`, and what does `name[0:3]` give? Then fill in the scaffold and run it to check your guesses.
+
+```python
+# ✏️ Example 1：取字符和切片（先在注释里写下你的预测，再动手）
+# 我的预测：first 是 ___，last 是 ___，head3 是 ___
+# TODO 1：把 name 的第一个字符存进 first（提示：编号从 0 开始）
+# TODO 2：把最后一个字符存进 last（提示：-1 就是最后一个）
+# TODO 3：把前三个字符存进 head3（提示：切片含头不含尾）
+name = "Jupiter"
+first = None      # ← 改这一行
+last = None       # ← 改这一行
+head3 = None      # ← 改这一行
+print(first, last, head3)
+```
+
+```python
+# 🧪 自检：做完 Example 1 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if first is None or last is None or head3 is None:
+        print("⏳ Not yet — 还没完成：三个变量里还有 None，先把 Example 1 的三个 TODO 补完。")
+    else:
+        assert first == "J", f"first 现在是 {first}，应是 'J'——编号从 0 开始，第一个是 name[0]"
+        assert last == "r", f"last 现在是 {last}，应是 'r'——最后一个用 name[-1]"
+        assert head3 == "Jup", f"head3 现在是 {head3}，应是 'Jup'——切片 [0:3] 含头不含尾，取编号 0、1、2"
+        print("✅ Passed — 自检通过：取字符和切片对了！")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 1 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 1 那一格能正常运行，再回来运行自检。")
 ```
 
 ## String methods
@@ -36,6 +74,40 @@ print(s.replace("Python", "世界"))
 words = "找数据,学编程,看星星".split(",")
 print(words)                        # 切成了列表
 print(" / ".join(words))           # 再拼回去
+```
+
+### Example 2: string methods — clean it, split it, glue it back
+
+**Problem:** `raw = "  Mars, Venus, Jupiter  "` is messy data: spaces at both ends, items separated by ", ". First `strip()` the ends off and `split` it into a list `planets_list`; then `join` the list back into one string `joined`, with " / " between the items.
+
+```python
+# ✏️ Example 2：字符串方法三连（strip / split / join）
+# TODO 1：先 strip 去掉 raw 两头空格，再用 split(", ") 切开，存进 planets_list
+#         （提示：分隔符是「逗号 + 空格」，少了空格，切出来的每项前面会带空格）
+# TODO 2：用 " / ".join(planets_list) 拼回去，存进 joined
+raw = "  Mars, Venus, Jupiter  "
+planets_list = None   # ← 改这一行
+joined = None         # ← 改这一行
+print(planets_list)
+print(joined)
+```
+
+```python
+# 🧪 自检：做完 Example 2 后运行这一格
+# ⏳=还没做完，❌=还差一点，✅=通过
+try:
+    if planets_list is None or joined is None:
+        print("⏳ Not yet — 还没完成：两个变量里还有 None，先把 Example 2 的两个 TODO 补完。")
+    else:
+        assert planets_list == ["Mars", "Venus", "Jupiter"], f"planets_list 现在是 {planets_list}，应是 ['Mars', 'Venus', 'Jupiter']——若每项前面带空格，是分隔符少了空格：用 split(\", \")，或先 strip 再切"
+        assert joined == "Mars / Venus / Jupiter", f"joined 现在是 {joined}，应是 'Mars / Venus / Jupiter'——用 \" / \".join(planets_list)"
+        print("✅ Passed — 自检通过：strip、split、join 三连对了！")
+except NameError:
+    print("⏳ Not yet — 还没完成：先运行 Example 2 那一格，再回来运行自检。")
+except AssertionError as e:
+    print("❌ Not quite — 还差一点：", e)
+except Exception:
+    print("⏳ Not yet — 自检时遇到问题：先确认 Example 2 那一格能正常运行，再回来运行自检。")
 ```
 
 ## Pulling information out of a sentence
@@ -113,7 +185,9 @@ print("平均最高温：", sum(temps_high) / len(temps_high))
 
 Taking a file apart = splitting strings + loops + type conversion — all things you've learned. Next module, Pandas turns this whole routine into a ready-made tool that reads an entire table in one line.
 
-## Try it yourself
+## In-class practice （课堂练习）
+
+Do these in the lesson, with the teacher nearby (Exercises 1 and 2, about 25 minutes in total).
 
 **Exercise 1:** Count how many times each word appears in the sentence below, store the counts in a dictionary and print it. Hint: `split()` the words first, then loop and count into the dictionary.
 
@@ -175,6 +249,10 @@ except AssertionError as e:
 except Exception:
     print("⏳ Not yet — 自检时遇到问题：先确认练习 2 那一格能正常运行，再回来运行自检。")
 ```
+
+## Homework practice （课后作业）
+
+After class, on your own (Exercises 3 and 4, about 15 minutes in total). Exercise 5 is an optional challenge （选做）. If one exercise keeps you stuck for more than 10 minutes, check the hints, write down where you got stuck, and bring the question to the next lesson.
 
 **Exercise 3: slicing three ways.** Practise on `"astronomy"`: take the first 3 letters, the last 2 letters, and the middle that's left after removing both ends; store each in a variable and print them.
 
@@ -271,7 +349,8 @@ except Exception:
 - [ ] I can use strip / replace / split / join
 - [ ] I know what a file is and what CSV looks like
 - [ ] I can parse a mock CSV into numbers and do statistics on it
-- [ ] I finished all five exercises
+- [ ] I finished the in-class practice (Exercises 1–2)
+- [ ] I finished the homework practice (Exercises 3–4; Exercise 5 optional)
 - [ ] (Optional) I ran the self-check cells
 
 Next module: Module 6, NumPy and Pandas.
@@ -281,6 +360,21 @@ Next module: Module 6, NumPy and Pandas.
 If you're stuck for 10 minutes, expand this. After reading, close it and rewrite it yourself. Copying is not practice.
 <details>
 <summary>Click to see the reference answers</summary>
+
+**Example 1**:
+
+```python
+first = name[0]     # J
+last = name[-1]     # r
+head3 = name[0:3]   # Jup
+```
+
+**Example 2**:
+
+```python
+planets_list = raw.strip().split(", ")   # ['Mars', 'Venus', 'Jupiter']
+joined = " / ".join(planets_list)        # Mars / Venus / Jupiter
+```
 
 **Exercise 1**:
 
