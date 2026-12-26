@@ -4,6 +4,8 @@ The teacher leads this module — you don't write it from scratch yourself. Watc
 
 Machine learning （机器学习） means letting the computer find the pattern in examples by itself. The more examples you give it, the more reliable the pattern it finds usually is.
 
+How this module is laid out: this is a demonstration lesson — the toolbox cells are run through in class, and the Try-it-yourself exercises are **In-class practice （课堂练习）**, done in the lesson by changing one thing at a time. There is no required homework; the checklist has one optional item.
+
 ## Look at the data first
 
 We'll use a ready-made dataset: 150 iris flowers, each with 4 numbers measured (the lengths and widths of the sepals and petals), and each labelled with which kind of flower it is.
@@ -82,7 +84,7 @@ plt.show()
 
 Every box on the tree is a question. If you can't follow it, that's fine — remember one thing: the model isn't memorising answers; it worked out its own sequence of judgements.
 
-## Try it yourself
+## In-class practice （课堂练习）— follow along in the lesson （课上跟着做）
 
 **Exercise 1:** Make the tree's maximum depth （深度） smaller and watch how the accuracy changes. The depth is the most questions the tree is allowed to ask.
 
@@ -126,6 +128,10 @@ A flower with short, narrow petals is basically a setosa; one with especially lo
 
 The training set is for learning, the test set is for testing, and the two piles must never mix. And an accuracy can be too high to trust: if the test set comes back all correct, first ask yourself whether the answers leaked to it somehow.
 
+### In-class practice, one more （课堂练习）: the split, in your hands
+
+This is the `train_test_split` （训练集/测试集划分） from the start of the lesson — the rule above says why the two piles must never mix; now change the split yourself and watch the accuracy.
+
 **Exercise 3:** Change the number of test questions from 40 flowers to 80 and see whether the accuracy changes. Write the splitting and training code by copying the earlier cells, and change `test_size` to 80.
 
 ```python
@@ -159,6 +165,7 @@ except NameError:
 - [ ] In Exercise 1 I changed the depth and saw a new accuracy
 - [ ] In Exercise 2 I changed a number and the model gave me an answer
 - [ ] In Exercise 3 I changed the number of test questions and saw a new accuracy
+- [ ] (Optional homework, about 10 minutes) I redid Exercise 1 with another depth and Exercise 3 with another test size, and compared the accuracies
 
 The model in this module used only 4 numbers and 150 flowers. Real projects have many more numbers and much messier data — the method is the same set of moves.
 

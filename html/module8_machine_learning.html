@@ -3,7 +3,8 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>module8_machine_learning</title><style type="text/css">
+<title>Notebook</title>
+<style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,6 +7292,7 @@ a.anchor-link {
 }
 </style>
 <!-- Load mathjax -->
+
 <!-- MathJax configuration -->
 <script type="text/x-mathjax-config">
     init_mathjax = function() {
@@ -7802,6 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Module-8:-First-Steps-in-Machine-Learning">Module 8: First Steps in Machine Learning<a class="anchor-link" href="#Module-8:-First-Steps-in-Machine-Learning">¶</a></h1><p>The teacher leads this module — you don't write it from scratch yourself. Watch the teacher's demonstration first, run it through once, then change one thing and see how the result moves.</p>
 <p>Machine learning （机器学习） means letting the computer find the pattern in examples by itself. The more examples you give it, the more reliable the pattern it finds usually is.</p>
+<p>How this module is laid out: this is a demonstration lesson — the toolbox cells are run through in class, and the Try-it-yourself exercises are <strong>In-class practice （课堂练习）</strong>, done in the lesson by changing one thing at a time. There is no required homework; the checklist has one optional item.</p>
 </div>
 </div>
 </div>
@@ -8040,21 +8043,21 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 33457 (\N{CJK UNIFIED IDEOGRAPH-82B1}) missing from font(s) DejaVu Sans.
+<pre>/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 33457 (\N{CJK UNIFIED IDEOGRAPH-82B1}) missing from font(s) DejaVu Sans.
   ann.update_bbox_position_size(renderer)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 29923 (\N{CJK UNIFIED IDEOGRAPH-74E3}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 29923 (\N{CJK UNIFIED IDEOGRAPH-74E3}) missing from font(s) DejaVu Sans.
   ann.update_bbox_position_size(renderer)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 23485 (\N{CJK UNIFIED IDEOGRAPH-5BBD}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 23485 (\N{CJK UNIFIED IDEOGRAPH-5BBD}) missing from font(s) DejaVu Sans.
   ann.update_bbox_position_size(renderer)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
   ann.update_bbox_position_size(renderer)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 33852 (\N{CJK UNIFIED IDEOGRAPH-843C}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/tree/_export.py:723: UserWarning: Glyph 33852 (\N{CJK UNIFIED IDEOGRAPH-843C}) missing from font(s) DejaVu Sans.
   ann.update_bbox_position_size(renderer)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 33457 (\N{CJK UNIFIED IDEOGRAPH-82B1}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 33457 (\N{CJK UNIFIED IDEOGRAPH-82B1}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 29923 (\N{CJK UNIFIED IDEOGRAPH-74E3}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 29923 (\N{CJK UNIFIED IDEOGRAPH-74E3}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 23485 (\N{CJK UNIFIED IDEOGRAPH-5BBD}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 23485 (\N{CJK UNIFIED IDEOGRAPH-5BBD}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
 </pre>
 </div>
@@ -8062,9 +8065,9 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/home/hatch/.venv-v79/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 33852 (\N{CJK UNIFIED IDEOGRAPH-843C}) missing from font(s) DejaVu Sans.
+<pre>/home/hatch/.venvs/nb/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 33852 (\N{CJK UNIFIED IDEOGRAPH-843C}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
-/home/hatch/.venv-v79/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
+/home/hatch/.venvs/nb/lib/python3.12/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 38271 (\N{CJK UNIFIED IDEOGRAPH-957F}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
 </pre>
 </div>
@@ -8095,7 +8098,7 @@ Name: count, dtype: int64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Try-it-yourself">Try it yourself<a class="anchor-link" href="#Try-it-yourself">¶</a></h2><p><strong>Exercise 1:</strong> Make the tree's maximum depth （深度） smaller and watch how the accuracy changes. The depth is the most questions the tree is allowed to ask.</p>
+<h2 id="In-class-practice-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89%E2%80%94-follow-along-in-the-lesson-%EF%BC%88%E8%AF%BE%E4%B8%8A%E8%B7%9F%E7%9D%80%E5%81%9A%EF%BC%89">In-class practice （课堂练习）— follow along in the lesson （课上跟着做）<a class="anchor-link" href="#In-class-practice-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89%E2%80%94-follow-along-in-the-lesson-%EF%BC%88%E8%AF%BE%E4%B8%8A%E8%B7%9F%E7%9D%80%E5%81%9A%EF%BC%89">¶</a></h2><p><strong>Exercise 1:</strong> Make the tree's maximum depth （深度） smaller and watch how the accuracy changes. The depth is the most questions the tree is allowed to ask.</p>
 </div>
 </div>
 </div>
@@ -8212,7 +8215,7 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/home/hatch/.venv-v79/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but DecisionTreeClassifier was fitted with feature names
+<pre>/home/hatch/.venvs/nb/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but DecisionTreeClassifier was fitted with feature names
   warnings.warn(
 </pre>
 </div>
@@ -8242,7 +8245,18 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e54c0d6e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a60fe0f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="In-class-practice,-one-more-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89:-the-split,-in-your-hands">In-class practice, one more （课堂练习）: the split, in your hands<a class="anchor-link" href="#In-class-practice,-one-more-%EF%BC%88%E8%AF%BE%E5%A0%82%E7%BB%83%E4%B9%A0%EF%BC%89:-the-split,-in-your-hands">¶</a></h3><p>This is the <code>train_test_split</code> （训练集/测试集划分） from the start of the lesson — the rule above says why the two piles must never mix; now change the split yourself and watch the accuracy.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=737cf25a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8252,7 +8266,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff7ff640">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=caf0211f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8285,7 +8299,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f9a7ea52">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=450b1cc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8335,6 +8349,7 @@ Name: count, dtype: int64
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 1 I changed the depth and saw a new accuracy</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 2 I changed a number and the model gave me an answer</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>In Exercise 3 I changed the number of test questions and saw a new accuracy</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>(Optional homework, about 10 minutes) I redid Exercise 1 with another depth and Exercise 3 with another test size, and compared the accuracies</li>
 </ul>
 <p>The model in this module used only 4 numbers and 150 flowers. Real projects have many more numbers and much messier data — the method is the same set of moves.</p>
 </div>
