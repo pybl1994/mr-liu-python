@@ -143,9 +143,9 @@ Where to go next — talk it over with the teacher: practise on a real CSV; lear
 
 And don't forget to send the teacher feedback, as the README asks: which module got you stuck, which sentence you couldn't follow. The more specific you are, the more precisely the teacher can point you to what needs fixing.
 
-## One step further (optional)
+## Optional extension （选做）— not part of the lesson
 
-Same data, two more questions from a different angle. Nothing new to learn.
+Steps 1–5 above are the in-class part of this project module — finish those first, in the lesson. The two extension exercises below are optional （选做）: same data, two more questions from a different angle, nothing new to learn. Try them only if you finish early or want more practice after class.
 
 **Extension exercise 1: the day with the biggest temperature swing.** Add a column 「温差」 = high − low (Module 6 covered adding columns to a table), and find the day with the biggest swing.
 
