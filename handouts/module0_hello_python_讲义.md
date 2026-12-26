@@ -6,6 +6,8 @@ No software to install — run your first line of code right in the browser. Tim
 
 What to hand in after each module: see "学完一讲，交回什么" in the README. If you don't have the README, ask the teacher for it.
 
+How this module is laid out: the main examples are **Examples** — you try first, then compare with the reference way. The exercises at the end are **In-class practice （课堂练习）**, done in the lesson.
+
 ## Lesson video
 
 > 🎬 Lesson 1 recording (Modules 0 and 1 taught together): https://meeting.tencent.com/crm/NXpxgp1w0d
@@ -82,6 +84,10 @@ The three errors beginners hit most:
 | `TypeError` | Wrong type | Adding text and a number directly |
 
 When you ask for help, send three things: the code in the failing cell, the last line of the error, and what you wanted it to do.
+
+## In-class practice （课堂练习）
+
+All four exercises in this module are done in the lesson (Lesson 1, together with Module 1), with the teacher nearby. This module has no separate homework — Lesson 1's homework is at the end of Module 1 (Exercise 6); the two modules together come to about 30 minutes of homework.
 
 ## Try it yourself
 
@@ -172,7 +178,8 @@ except Exception:
 - [ ] I know: quotes for text, no quotes for calculations
 - [ ] I know what's after `#` is a comment; I wrote comments on key lines in my exercises
 - [ ] Exercise 1 now has my own sentence in it
-- [ ] I finished all four exercises
+- [ ] I finished the in-class practice (Exercises 1–4)
+- [ ] I know Lesson 1's homework is Module 1's Exercise 6 (about 30 minutes for Modules 0 and 1 together)
 - [ ] (Optional) I ran the self-check cells
 
 Next module: Module 1, variables and data types.
